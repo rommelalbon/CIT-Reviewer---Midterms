@@ -90,7 +90,7 @@ const AU={rate:S.get("cx-rate",1.8),auto:S.get("cx-auto",true),el:new Audio(),to
 AU.el.preload="auto";try{AU.el.preservesPitch=true}catch(e){}
 const RATES=[1,1.25,1.5,1.8,2];
 function pickVoice(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)US/i.test(v.lang));
- const pref=["Samantha","Ava","Allison","Susan","Aria","Jenny","Zira","Google US English","Female"];for(const n of pref){const v=vs.find(v=>v.name.includes(n));if(v)return v}return vs[0]||null}
+ const pref=["Samantha","Ava","Allison","Aria","Jenny","Google US English","Susan","Zira","Female"];for(const n of pref){const v=vs.find(v=>v.name.includes(n));if(v)return v}return vs[0]||null}
 if("speechSynthesis" in window){AU.voice=pickVoice();speechSynthesis.onvoiceschanged=()=>{AU.voice=pickVoice()}}
 const spokenText=t=>String(t).replace(/\*\*/g,"").replace(/…/g,"...").replace(/___+/g," blank ").replace(/→/g," leads to ").replace(/≥/g," at least ").replace(/±/g," plus or minus ").replace(/×/g," times ").replace(/·/g,", ");
 function stopAudio(){AU.token++;try{AU.el.pause()}catch(e){}if("speechSynthesis" in window)speechSynthesis.cancel();document.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));setPlayBtn(false)}
