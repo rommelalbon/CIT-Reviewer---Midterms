@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 while true; do
   sleep 600
   ./build.sh >/dev/null
-  git add audio/*.mp3 index.html sw.js 2>/dev/null
+  git add audio index.html sw.js 2>/dev/null
   if ! git diff --cached --quiet; then
     n=$(ls audio | grep -Ec '^[0-9a-f]{16}\.mp3$')
     git -c user.name="Rommel Albon" -c user.email="rommelalbon@users.noreply.github.com" commit -q -m "Audio: $n clips recorded
