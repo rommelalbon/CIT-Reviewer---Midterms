@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIT Exam Practice</title>
+<meta name="description" content="Exam-style multiple-choice practice for the CIT midterms: PCK 1, PEC 111 and PEC 112.">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CIT Practice">
+<script>try{var t=localStorage.getItem("cx-theme"),z=localStorage.getItem("cx-size");if(t==="dim")document.documentElement.dataset.theme="dim";if(z==="lg")document.documentElement.dataset.size="lg"}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one card-sized screen at a time, like a phone quiz app. Home → subject → set (quick notes, then one question per screen) → result. */
+:root{
+ /* Warm white default: paper-toned background, soft brown-black text, no pure white or pure black */
+ --bg:#f6f1e7; --panel:#fffbf3; --ink:#2e2923; --muted:#675d52; --line:#e3d9c9; --soft:#eee6d8;
+ --accent:#8a4b1f; --onc:#fffbf3;
+ --pck:#6a4796; --pck-soft:#efe7f3; --pec:#94540f; --pec-soft:#f6e8d3; --ict:#1d6f67; --ict-soft:#e0efe9;
+ --good:#2f7a47; --good-soft:#e3f0e2; --bad:#ad3d2c; --bad-soft:#f8e3dc; --gold:#b98114;
+ --display:"Bricolage Grotesque","Inter",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+ --fs:16px; color-scheme:light;
+}
+/* Dim: warm dark for night study, never pure black */
+:root[data-theme="dim"]{
+ --bg:#1d1a16; --panel:#27231e; --ink:#ebe3d6; --muted:#b3a898; --line:#3b352d; --soft:#322c25;
+ --accent:#e0a46c; --onc:#1d1a16;
+ --pck:#c7abea; --pck-soft:#352b3f; --pec:#e8ad6a; --pec-soft:#3c2d1b; --ict:#7fcabd; --ict-soft:#1d3532;
+ --good:#93d29f; --good-soft:#213322; --bad:#f19d89; --bad-soft:#3e2520; --gold:#e8c26c; color-scheme:dark}
+:root[data-size="lg"]{--fs:18.5px}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 var(--body);-webkit-text-size-adjust:100%}
+#app{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 48px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,38px);font-weight:800}
+h2{font-size:24px;font-weight:800}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px;min-height:40px}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumb{font:600 13px var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.subj{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;cursor:pointer;text-align:left;width:100%}
+.subj:hover{border-color:var(--c)}
+.cal{width:56px;border-radius:12px;overflow:hidden;text-align:center;border:1px solid var(--line)}
+.cal b{display:block;font:600 11px var(--mono);letter-spacing:.06em;color:var(--onc);background:var(--c);padding:3px 0}
+.cal span{display:block;font:800 24px var(--display);padding:3px 0 5px}
+.prio{font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--cs);color:var(--c)}
+.ring{width:48px;height:48px;flex:none}
+.ring circle{fill:none;stroke-width:5}
+.ring .bgc{stroke:var(--soft)} .ring .fg{stroke:var(--c);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring text{font:700 12px var(--mono);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.setrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;cursor:pointer;text-align:left;width:100%}
+.setrow:hover{border-color:var(--c)}
+.stars{font-size:16px;letter-spacing:2px;color:var(--soft);white-space:nowrap}
+.stars i{font-style:normal}
+.stars .on{color:var(--gold)}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:99px}
+.special{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:520px){.special{grid-template-columns:1fr}}
+.special .card{cursor:pointer;text-align:left;width:100%}
+.special .card[disabled]{opacity:.55;cursor:default}
+.evalbox ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:calc(var(--fs) - 1px)}
+.notes ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:calc(var(--fs) - .5px)}
+.notes li b{color:var(--c)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 18px;font-weight:700;cursor:pointer;background:var(--c,var(--accent));color:var(--onc);min-height:48px}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.wide{width:100%}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.btnrow .btn{flex:1 1 160px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.qnum{font:600 13px var(--mono);color:var(--muted)}
+.streak{font:600 13px var(--mono);color:var(--gold)}
+.timer{font:700 15px var(--mono);font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:9px;background:var(--soft)}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.stem{font-size:calc(var(--fs) + 2px);font-weight:600;line-height:1.45;margin:14px 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:var(--fs);line-height:1.5;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;font:600 13px var(--mono);color:var(--muted)}
+.opt.sel{border-color:var(--c)} .opt.sel .k{background:var(--c);border-color:var(--c);color:var(--onc)}
+.opt.right{border-color:var(--good);background:var(--good-soft)} .opt.right .k{background:var(--good);border-color:var(--good);color:var(--onc)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)} .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--onc)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:calc(var(--fs) - .5px)}
+.fb.ok{background:var(--good-soft)} .fb.no{background:var(--bad-soft)}
+.fb b{display:block;margin-bottom:2px}
+.fb.ok b{color:var(--good)} .fb.no b{color:var(--bad)}
+.next{margin-top:16px}
+.score{font:800 56px var(--display);line-height:1;color:var(--c)}
+.big-stars{font-size:34px;letter-spacing:6px;color:var(--soft)} .big-stars .on{color:var(--gold)}
+.review{display:flex;flex-direction:column;gap:10px}
+.review .card{padding:12px 14px}
+.review .q{font-weight:600;font-size:15px}
+.review .a{font-size:14.5px;margin-top:4px}
+.review .a span{color:var(--good);font-weight:700}
+.review .y{font-size:14px;color:var(--muted);margin-top:2px}
+.pill{display:inline-block;font:600 11px var(--mono);letter-spacing:.04em;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.prefs{display:flex;gap:8px;justify-content:flex-end;margin-bottom:6px}
+.prefs button{height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:600 13px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.prefs button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prefs button[aria-pressed="true"]{color:var(--ink);border-color:var(--muted)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:no-preference){.screen{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<script>
+const APP={subjects:[],updated:"2 Dec 2026"};
+APP.subjects.push({key:"pck",code:"PCK 1",short:"Facilitating",name:"Facilitating Learner-Centered Teaching",priority:1,date:"2026-12-04",when:"Fri 4 Dec · 4–8 pm Vientiane",format:"70 to 100 multiple-choice items",mock:{n:70,min:70},
+eval:[
+"**Certain:** Lessons 1 to 6. The syllabus puts the midterm after Module 2, and Quiz 2 already covered Lessons 5 and 6.",
+"**Very likely:** Lessons 7 (IPT) and 8 (Gestalt). Both were taught before the exam and the case study is due the same day.",
+"**Not included:** Bloom's Taxonomy and Gagné. They are in the syllabus but haven't been taught.",
+"**Question style:** situation-based items asking for the MOST appropriate or BEST answer, as in Quiz 1. Several options sound right; pick the learner-centred one that keeps the learning goal.",
+"**Free points:** the 'Try this!' questions on Sir Marvin's slides (Lessons 3 and 4). They are in these sets almost word for word."],
+sets:[
+{id:"l1",tag:"Lesson 1",title:"Metacognition",notes:[
+"**Metacognition** = thinking about thinking; learning how to learn. Term coined by **John Flavell**.",
+"**Cyril Houle:** teach WHAT to learn → prepare for the past; teach HOW to learn → prepare for the future.",
+"**Person variable:** knowing your own strengths and best conditions. **Task variable:** knowing what the task demands. **Strategy variable:** knowing the strategy you use and whether it works.",
+"**Meta-attention:** strategies to keep focus. **Meta-memory:** memory strategies that work for you.",
+"**TQLR** (younger, listening): Tune in, Question, Listen, Remember. **PQ4R** (older, reading): Preview, Question, Read, Recite, Review, Reflect.",
+"**7 ways to teach metacognition:** monitor learning (peer dyads), teach study strategies, predict, relate to prior knowledge, ask questions, know when to ask for help, teach transfer.",
+"**Novice vs expert:** novices rush, use rigid strategies and don't check; experts understand the problem first, plan and check their work."],
+q:[
+["Who coined the term metacognition?",["Jean Piaget","John Flavell","Howard Gardner","B. F. Skinner"],1,"John Flavell coined the term (Slide 6)."],
+["Metacognition is BEST described as…",["memorising large amounts of information","thinking about one's own thinking and learning","following the teacher's instructions exactly","learning through rewards and punishments"],1,"Metacognition is awareness and control of one's own cognitive processes."],
+["'If you teach a person what to learn, you are preparing that person for the past. If you teach a person how to learn, you are preparing that person for the future.' Who said this?",["Cyril Houle","John Flavell","David Ausubel","Edward Tolman"],0,"Cyril Houle, quoted on Slide 5 to show why learning how to learn matters."],
+["'I understand lessons better when I study early in the morning because I can focus more.' Which variable is shown?",["Task variable","Strategy variable","Person variable","Meta-memory"],2,"Knowing your own strengths and best learning conditions is the person variable (Slide 11)."],
+["A student says a research task 'will require more time and deeper reading compared to my other assignments.' Which variable?",["Person variable","Task variable","Strategy variable","Meta-attention"],1,"Analysing what a task demands is the task variable (Slide 13)."],
+["'I can easily understand narrative texts, but I need more time and different approaches for technical materials.' Which variables are combined?",["Person and task","Task and strategy","Person and strategy","Strategy only"],0,"Knowing yourself (person) and the type of text (task) together (Slide 15)."],
+["A student switches from her usual method to diagrams and self-explanation when a concept is hard. Which variable is MOST dominant?",["Person","Task","Strategy","None of the above"],2,"Choosing a better approach is the strategy variable (Slide 19)."],
+["A teacher advises students to preview, generate questions and monitor understanding while reading. Which variable is emphasised?",["Person","Task","Strategy","Meta-attention only"],2,"Guiding students on how to learn is the strategy variable (Slide 17)."],
+["Awareness of the memory strategies that work best for you is called…",["meta-attention","meta-memory","the task variable","transfer"],1,"Meta-memory (Slide 10). Meta-attention is about keeping focus."],
+["A Grade 2 teacher wants pupils ready to listen to a story she will read aloud. Which strategy fits BEST?",["PQ4R","TQLR","SQ3R","KWL"],1,"TQLR is a listening strategy for younger learners; PQ4R is for reading chapters."],
+["In PQ4R, the four Rs stand for…",["Read, Recite, Review, Reflect","Read, Repeat, Review, Remember","Read, Respond, Revise, Reflect","Recall, Recite, Review, Remember"],0,"Preview, Question, Read, Recite, Review, Reflect."],
+["Pairs of students watch each other solve problems and point out where their partner's reasoning goes off track. This applies which way of teaching metacognition?",["Teach transfer","Let students monitor learning","Make predictions","Teach study strategies"],1,"Having students monitor a peer's learning in dyads."],
+["A teacher asks students to try a problem on their own and show their attempt before asking for help. She is teaching students…",["to depend on classmates","to know when to ask for help","to memorise answers","to compete with others"],1,"Help them know when to ask for help, after showing how they tried."],
+["Which behaviour is typical of an EXPERT learner?",["Rushes to give a solution","Uses one rigid strategy for every task","Understands the problem first and checks the work","Tries to process all information at once"],2,"Experts plan, monitor and check; novices rush and use rigid strategies (Slide 31)."],
+["A student uses what she learned about budgeting in maths to plan her own allowance. The teacher has successfully taught…",["prediction","transfer","meta-attention","rehearsal"],1,"Transfer: applying knowledge and skills to other situations."]]},
+{id:"l2",tag:"Lesson 2",title:"Learner-Centered Psychological Principles",notes:[
+"**14 principles** from the **American Psychological Association (APA)**, in **4 groups**: cognitive and metacognitive (6), motivational and affective (3), developmental and social (2), individual differences (3).",
+"**Successful learners** are active, goal-oriented and self-regulating.",
+"**1–6:** nature of learning (intentional construction of meaning) · goals (coherent knowledge over time) · **construction of knowledge (link new to old)** · strategic thinking · thinking about thinking · context of learning.",
+"**7–9:** motivational and emotional influences · **intrinsic motivation** (optimal novelty and difficulty, relevance, choice and control) · effects of motivation on effort.",
+"**10–11:** developmental influences · social influences.",
+"**12–14:** individual differences · **learning and diversity** (linguistic, cultural, social backgrounds) · **standards and assessment** (diagnostic, process, outcome)."],
+q:[
+["How many Learner-Centered Psychological Principles are there?",["10","12","14","16"],2,"Fourteen principles in four groups."],
+["The Learner-Centered Psychological Principles were developed by…",["UNESCO","the American Psychological Association","the Department of Education","Howard Gardner"],1,"APA, 1997."],
+["Successful learners are described in the LCPs as…",["passive, obedient and quiet","active, goal-oriented and self-regulating","competitive, fast and accurate","creative, social and musical"],1,"Slide 4."],
+["Which is the correct grouping of the 14 principles?",["Cognitive and metacognitive, motivational and affective, developmental and social, individual differences","Cognitive, emotional, physical, spiritual","Knowledge, skills, attitudes, values","Planning, teaching, assessing, reflecting"],0,"Four groups: 6, 3, 2 and 3 principles."],
+["A teacher opens a fractions lesson by asking how students share pizza at home. Which principle is MOST directly applied?",["Construction of knowledge","Standards and assessment","Developmental influences","Effects of motivation on effort"],0,"Principle 3: linking new information with existing knowledge."],
+["'Learning complex subject matter is most effective when it is an intentional process of constructing meaning from information and experience' describes…",["Principle 1: Nature of the learning process","Principle 6: Context of learning","Principle 9: Effects of motivation on effort","Principle 12: Individual differences"],0,"Principle 1."],
+["A teacher gives tasks of moderate difficulty, lets students choose topics linked to their interests and gives them control over how to present. Which principle?",["Social influences on learning","Intrinsic motivation to learn","Context of learning","Strategic thinking"],1,"Principle 8: optimal novelty and difficulty, relevance, choice and control."],
+["Which principle states that higher-order strategies for selecting and monitoring mental operations support creative and critical thinking?",["Strategic thinking","Thinking about thinking","Goals of the learning process","Learning and diversity"],1,"Principle 5, which is metacognition."],
+["Students learn better when the classroom culture, technology and teaching practices support them. This is…",["Context of learning","Developmental influences","Individual differences","Construction of knowledge"],0,"Principle 6."],
+["A student is too anxious after being laughed at to take part in class. Which principle explains why her learning suffers?",["Motivational and emotional influences on learning","Standards and assessment","Strategic thinking","Developmental influences"],0,"Principle 7: emotions, beliefs and interests shape what and how much is learned."],
+["Without motivation, students are unlikely to put in the extended effort complex skills need unless forced. This is…",["Principle 7","Principle 8","Principle 9","Principle 10"],2,"Principle 9: effects of motivation on effort."],
+["A teacher plans group work because students learn through interaction and relationships. Which principle?",["Developmental influences","Social influences on learning","Individual differences","Context of learning"],1,"Principle 11."],
+["A school adapts materials so they respect students' languages and cultural backgrounds. Which principle?",["Learning and diversity","Context of learning","Intrinsic motivation","Thinking about thinking"],0,"Principle 13: linguistic, cultural and social backgrounds."],
+["A teacher gives a pre-test, checks progress during the unit and gives a final test. Under Principle 14 these are…",["formative, summative and peer assessment","diagnostic, process and outcome assessment","norm-, criterion- and self-referenced tests","entry, exit and transfer tests"],1,"Standards and assessment: diagnostic, process and outcome."],
+["Which group of principles includes intrinsic motivation?",["Cognitive and metacognitive","Motivational and affective","Developmental and social","Individual differences"],1,"Principles 7 to 9."]]},
+{id:"l3a",tag:"Lesson 3",title:"Student diversity and Multiple Intelligences",notes:[
+"**Factors of diversity (not limited to):** socioeconomic status, cultural background, thinking/learning styles, exceptionalities.",
+"**Diversity helps:** critical thinking and new perspectives, engagement and collaboration, less bullying and more belonging, empathy and intercultural competence.",
+"**Howard Gardner (1983):** IQ is too narrow; people are intelligent in different ways, and the intelligences work together.",
+"**Nine intelligences:** verbal-linguistic, logical-mathematical, visual-spatial, bodily-kinesthetic, musical, **interpersonal (others)**, **intrapersonal (self)**, naturalist (classify nature), existential (meaning of life).",
+"**Teaching for MI:** vary methods across a unit; avoid one-size-fits-all because learners differ in strategies and capabilities; keep a common learning objective."],
+q:[
+["Which is NOT listed as a factor that brings about student diversity?",["Socioeconomic status","Cultural background","Exceptionalities","Teacher's salary"],3,"The four listed: SES, culture, thinking/learning styles, exceptionalities."],
+["A quiet student from a culture that values deference never questions the teacher. The MOST appropriate interpretation is that the student…",["is not interested in the lesson","may be showing respect shaped by cultural background","lacks intrapersonal intelligence","has a speech disorder"],1,"Culture shapes how learners participate and view authority."],
+["Who developed the theory of Multiple Intelligences?",["Jean Piaget","Howard Gardner","B. F. Skinner","Lev Vygotsky"],1,"Howard Gardner, 1983."],
+["Which statement BEST reflects Gardner's theory?",["Intelligence is a single ability measured by IQ","Each learner has one fixed intelligence","People have several intelligences that can work together","Logical-mathematical intelligence matters most"],2,"IQ is too narrow; intelligences differ and contribute together."],
+["Which activity is NOT appealing to bodily-kinesthetic learners?",["Solving maths problems","Illustrating events","Doing simple calisthenics","Joining extramural events"],0,"Slide 23 'Try this!': solving maths problems suits logical-mathematical learners."],
+["Miss Adrielle uses vocabulary cards, fill-in-the-blanks, dictation and writing. A valid conclusion is that she is…",["reinforcing learning through a variety of methods","applying Bloom's hierarchy","trying to talk less","emphasising only listening and speaking"],0,"Slide 24 'Try this!'."],
+["Which group tends to be good readers?",["Linguistically intelligent","Existentially intelligent","Spatially intelligent","Kinesthetically intelligent"],0,"Slide 25 'Try this!'."],
+["Students build a physical model of an atom. Which intelligence is enhanced?",["Linguistic","Interpersonal","Mathematical","Kinesthetic"],3,"Slide 26 'Try this!': hands-on building."],
+["Why should teachers avoid a one-size-fits-all approach?",["Learners have fixed intelligence","Learners differ in strategies and capabilities","Assessment becomes difficult","It reduces content coverage"],1,"Slide 27 'Try this!'."],
+["A student organises classmates, reads their moods and settles disagreements. Which intelligence is strongest?",["Intrapersonal","Interpersonal","Existential","Verbal-linguistic"],1,"Interpersonal: understanding others."],
+["A learner keeps a journal on her goals and how her beliefs shape her decisions. Which intelligence?",["Intrapersonal","Interpersonal","Naturalist","Existential"],0,"Intrapersonal: understanding oneself."],
+["A student classifies local plants and insects easily. Which intelligence?",["Visual-spatial","Naturalist","Existential","Logical-mathematical"],1,"Naturalist."],
+["A student keeps asking, 'Why are we here? What is the meaning of life?' Which intelligence?",["Intrapersonal","Existential","Linguistic","Interpersonal"],1,"Existential: big questions about human existence."],
+["A teacher offers four ways to show learning on climate change but grades all with the same criteria on the same objective. This is justified because…",["students' preferred intelligences should decide what they must learn","different forms of expression can measure a common objective with equivalent criteria","each intelligence develops independently","conventional tests only measure two intelligences"],1,"Quiz 1: flexibility is fine when the objective and criteria stay common."]]},
+{id:"l3b",tag:"Lesson 3",title:"Learning styles and exceptionalities",notes:[
+"**Visual iconic:** pictures, film, graphics. **Visual symbolic:** formulas, written symbols. **Auditory listener:** replays what was heard. **Auditory talker:** learns by discussing. **Tactile-kinesthetic:** hands-on.",
+"**Global (right brain, simultaneous):** big picture first, faces, less sequential. **Analytic (left brain, successive):** details first, sequential, names, plans ahead.",
+"**Disability:** measurable impairment. **Handicap:** the disadvantage that results, often from the environment.",
+"**Dyslexia** reading · **dyscalculia** numbers · **dysgraphia** writing (grip, spacing, legibility) · **dyspraxia** coordination · **ADHD** attention and impulsivity · **autism** social communication and routine.",
+"**Teacher's role:** observe and refer; don't diagnose. Accommodate the mode while keeping the learning criteria.",
+"**Gifted learners** need **enrichment** (depth, complexity, inquiry), not more of the same.",
+"**People-first language:** 'a child with autism', not 'the autistic child'."],
+q:[
+["A visual learner comfortable with formulas and written words is…",["visual iconic","visual symbolic","an auditory talker","tactile-kinesthetic"],1,"Slide 30."],
+["A pupil understands only after the teacher gives the whole picture first. This learner is…",["analytic","global","auditory","symbolic"],1,"Global learners need the big picture (Slide 35)."],
+["Which description fits an ANALYTIC learner?",["Recalls faces, works randomly, impulsive","Sequential, logical, plans ahead, recalls names","Learns only by moving","Prefers pictures and films"],1,"Analytic (left brain, successive) processing."],
+["A student understands a lesson best by talking it through with classmates. This learner is MOST likely…",["a visual iconic learner","an auditory talker","an auditory listener","an analytic learner"],1,"Talkers learn by discussing; listeners replay what they heard."],
+["A disadvantage resulting from a disability is a…",["handicap","disorder","impairment","exceptionality"],0,"Slide 43."],
+["Which action BEST removes a handicap for a student who uses a wheelchair?",["Excusing the student from field trips","Installing a ramp to the classroom","Moving the student to a separate class","Lowering the student's grade requirements"],1,"The handicap comes from the barrier; remove the barrier."],
+["Cramped grip, frequent erasing and poor letter spacing suggest…",["dyslexia","dyscalculia","dysgraphia","dyspraxia"],2,"Dysgraphia affects writing (Slide 54)."],
+["A child struggles with balance, buttons, scissors and riding a bike. Which condition should the teacher consider?",["Dyspraxia","Dyslexia","Dysgraphia","Dyscalculia"],0,"Dyspraxia: movement and coordination."],
+["A pupil reads well but struggles with number relationships, graphs, money and measurement. Which condition?",["Dyslexia","Dyscalculia","Dysgraphia","ADHD"],1,"Dyscalculia: numbers and mathematical processing."],
+["A student with dysgraphia has a written science test. The MOST appropriate accommodation is to…",["excuse the student from the test","allow typing or speech-to-text while grading the science content","grade handwriting more strictly","give the same test with no changes to be fair"],1,"Change the mode, keep the criteria on content."],
+["A child repeatedly shows aggression for months, disturbing learning. The teacher's BEST first step is to…",["diagnose an emotional disorder","refer the child to the guidance counsellor for assessment","suspend the child","ignore it until it stops"],1,"Teachers observe and refer; they don't diagnose."],
+["A student has a mobility impairment, limited muscle control and a hearing impairment. This BEST fits…",["severe and multiple disabilities","physical impairment only","sensory impairment only","speech disorder"],0,"Two or more different disabilities together."],
+["Which uses people-first language?",["She's learning disabled.","She has a learning disability.","The disabled girl","The handicapped"],1,"Person first, then the condition (Slide 71)."],
+["Giftedness is BEST described in Lesson 3 as…",["not an exceptionality","an exceptionality needing challenge and enrichment","a learning disability","a behaviour disorder"],1,"Gifted learners are far above average and need enrichment."],
+["A learner with autism becomes distressed when the schedule changes suddenly. The BEST support is to…",["remove all transitions from the day","keep routines and preview changes with visual schedules","change the schedule often to build flexibility","let the learner decide the whole class schedule"],1,"Gradual, previewed change with visual supports."],
+["A student interrupts, starts before instructions finish and loses focus in seatwork, but focuses for long periods on games. The MOST professional conclusion is that…",["the student is simply unmotivated","it may be consistent with attention and impulse difficulties, but assessment is needed before identifying ADHD","the student has a conduct disorder","the student has a language disability"],1,"Quiz 1: observe, then refer; don't label."]]},
+{id:"q1",tag:"Quiz 1",title:"Quiz 1 replay (actual items)",notes:[
+"These are the 15 real Quiz 1 items, rewritten only slightly. You scored 14/15.",
+"Sir Marvin's pattern: a situation, then the MOST appropriate, BEST or STRONGEST option.",
+"Wrong options usually overreach: 'primarily', 'entirely', 'permanent', 'eliminate', 'only'.",
+"The one you missed: a gifted learner needs **curriculum enrichment**, not a permanent peer-tutor role."],
+q:[
+["A teacher keeps class discussions where students interpret a historical event differently because of their cultures. Which rationale MOST strongly supports this?",["Differences let learners negotiate meaning and critically examine the assumptions behind their views","Historical knowledge is primarily subjective and depends on culture","Multiple interpretations reduce the teacher's influence","Different views simply provide more examples"],0,"Diversity is valuable because it builds critical thinking."],
+["A student is excellent at mathematical problem solving but struggles to explain procedures verbally. Which interpretation is MOST consistent with Gardner?",["Maths shows general intelligence; speaking is a separate weakness","Logical-mathematical intelligence may be more developed than linguistic, and both contribute to learning","Independent work shows intrapersonal intelligence explains the result","Maths ability appears only during independent investigation"],1,"Intelligences differ in strength and work together."],
+["Students show four strengths: I classifies local plants; II mediates others' disagreements; III reflects on personal beliefs; IV ponders the meaning of life. Which sequence is correct?",["Naturalistic – Intrapersonal – Interpersonal – Existential","Logical-mathematical – Interpersonal – Intrapersonal – Existential","Naturalistic – Interpersonal – Existential – Intrapersonal","Naturalistic – Interpersonal – Intrapersonal – Existential"],3,"Plants = naturalist, others = interpersonal, self = intrapersonal, meaning = existential."],
+["After a lesson, Student I remembers the animated diagrams, Student II the written equations, Student III the teacher's explanations. Which classification is MOST accurate?",["Visual iconic – Visual symbolic – Auditory listener","Visual symbolic – Visual iconic – Auditory talker","Visual iconic – Auditory listener – Visual symbolic","Tactile – Visual symbolic – Auditory listener"],0,"Pictures = iconic, symbols = symbolic, replaying explanations = listener."],
+["Student A looks at a chapter's structure and central argument first; Student B starts with vocabulary and paragraph details. Which BEST explains this?",["A successive, B simultaneous","A global, B analytic","A visual iconic, B visual symbolic","A auditory, B visual"],1,"Big picture first = global; details first = analytic."],
+["Learner I reverses sounds and spells poorly; Learner II has poor spacing and illegible handwriting; Learner III has poor balance and coordination. Which sequence?",["Dysgraphia – Dyslexia – Dyspraxia","Dyslexia – Dyspraxia – Dysgraphia","Dyspraxia – Dysgraphia – Dyslexia","Dyslexia – Dysgraphia – Dyspraxia"],3,"Reading, writing, movement."],
+["A student who stutters must explain a science concept orally. Which decision BEST preserves the intended outcome?",["Replace it with a written exam because writing is more reliable","Keep the oral format, add time and lower the fluency weight","Provide an alternative or accommodated mode while keeping the criteria on scientific understanding","Accept a recording but grade it with different criteria"],2,"Accommodate the mode; keep the learning criteria."],
+["A gifted learner masters competencies early, gets extra exercises and becomes disengaged. Which intervention BEST addresses the problem?",["More exercises on the same competencies until the class catches up","Make the learner a permanent peer tutor","Advance the learner a grade immediately","Curriculum enrichment that adds depth, complexity and independent inquiry"],3,"Enrichment, not more of the same."],
+["A teacher calls students 'the autistic child' and 'the learning-disabled student'. The colleague's correction is BEST explained by…",["descriptions of exceptionalities should be avoided","naming the person before the condition so identity isn't reduced to a diagnosis","medical terms should be replaced with positive words","focusing only on strengths"],1,"People-first language."],
+["A school finds that learners of different backgrounds, preferences and exceptionalities are not equally engaged. Which proposal shows the MOST complete understanding of diversity?",["A common framework with extra help only for low performers","Learner profiles that sort students by dominant intelligence","Differentiated plans using backgrounds, abilities and needs, with varied participation and common expectations","Separate programmes for students with exceptionalities"],2,"Differentiate while keeping common expectations."]]},
+{id:"l4a",tag:"Lesson 4",title:"Pavlov and Thorndike",notes:[
+"**Behaviorism:** learning is a change in observable behaviour shaped by stimuli and consequences.",
+"**Ivan Pavlov, classical conditioning** (stimulus substitution): food (UCS) → salivation (UCR); bell (CS) paired with food → bell alone → salivation (CR).",
+"**Generalisation:** respond to similar stimuli. **Discrimination:** respond only to the specific one. **Extinction:** CS without UCS → response fades. **Spontaneous recovery:** after rest, response returns.",
+"**Edward Thorndike, connectionism:** S–R bonds; cats in a puzzle box learned by trial and error.",
+"**Law of Effect:** satisfying result strengthens the bond. **Law of Exercise:** practice strengthens, disuse weakens. **Law of Readiness:** a ready learner forms stronger bonds."],
+q:[
+["Pavlov is best known for…",["operant conditioning","connectionism","classical conditioning","social learning"],2,"Slide 7."],
+["Classical conditioning is also called…",["stimulus substitution","response shaping","sign learning","subsumption"],0,"A neutral stimulus comes to substitute for a natural one."],
+["In Pavlov's experiment, the bell after conditioning is the…",["unconditioned stimulus","conditioned stimulus","unconditioned response","conditioned response"],1,"The bell becomes the conditioned stimulus."],
+["In Pavlov's experiment, the food is the…",["conditioned stimulus","unconditioned stimulus","conditioned response","reinforcer"],1,"Food naturally causes salivation: unconditioned stimulus."],
+["A child frightened by a large brown dog becomes afraid of other large dogs. This is…",["stimulus discrimination","stimulus generalisation","extinction","spontaneous recovery"],1,"Slide 13 'Try this!'."],
+["The bell is rung repeatedly without food until the dog stops salivating. This is…",["generalisation","discrimination","extinction","spontaneous recovery"],2,"Slide 15 'Try this!'."],
+["After a rest period, the bell again makes the dog salivate. This is…",["generalisation","discrimination","extinction","spontaneous recovery"],3,"Slide 17 'Try this!'."],
+["A student responds only to the real class bell, not to a similar sound from the street. This is…",["generalisation","discrimination","extinction","spontaneous recovery"],1,"Slide 19 'Try this!'."],
+["Thorndike's theory of learning is called…",["connectionism","operant conditioning","purposive behaviorism","social learning"],0,"Connections between stimuli and responses."],
+["Thorndike's cats in the puzzle box learned mainly by…",["insight","trial and error","observation","imitation"],1,"Successful responses were kept; failures dropped."],
+["Reviewing division before teaching fractions applies the Law of…",["Effect","Exercise","Readiness","Extinction"],2,"Slide 26 'Try this!'."],
+["Daily reading aloud to improve fluency applies the Law of…",["Effect","Exercise","Readiness","Generalisation"],1,"Slide 28 'Try this!'."],
+["Praise makes a shy student more willing to join discussions. Which law?",["Readiness","Exercise","Effect","Extinction"],2,"Slide 30 'Try this!'."],
+["Students forget formulas they have not used for months. Which law explains this?",["Law of Effect","Law of Exercise (disuse)","Law of Readiness","Spontaneous recovery"],1,"Bonds weaken with disuse."]]},
+{id:"l4b",tag:"Lesson 4",title:"Watson and Skinner",notes:[
+"**John B. Watson:** brought Pavlov's ideas to America; humans are born with a few reflexes and emotions (love, rage); 'give me a dozen healthy infants…'.",
+"**B. F. Skinner, operant conditioning:** behaviour is shaped by consequences that FOLLOW a response.",
+"**Positive reinforcement:** ADD something pleasant → behaviour increases.",
+"**Negative reinforcement:** REMOVE something unpleasant → behaviour increases. It is NOT punishment.",
+"**Punishment:** a consequence meant to DECREASE behaviour.",
+"**Extinction:** no reinforcement → behaviour fades."],
+q:[
+["Who said he could take a dozen healthy infants and train any one to become any type of specialist?",["Pavlov","Thorndike","Watson","Skinner"],2,"John B. Watson (Slide 33)."],
+["Watson believed humans are born with a few reflexes and the emotional reactions of…",["joy and sadness","love and rage","fear and trust","pride and shame"],1,"Slide 33."],
+["In operant conditioning, behaviour is shaped mainly by…",["stimuli that come before a reflex","consequences that follow a response","insight","mental maps"],1,"Skinner: consequences after a voluntary response."],
+["The key element of Skinner's theory is…",["insight","reinforcement","modelling","subsumption"],1,"A reinforcer strengthens the desired response."],
+["Extra points for submitting assignments on time is…",["negative reinforcement","positive reinforcement","positive punishment","extinction"],1,"Slide 43 'Try this!': adding something pleasant."],
+["A teacher stops giving extra remedial work once students show mastery, so they keep performing well. This is…",["positive reinforcement","negative reinforcement","positive punishment","extinction"],1,"Slide 41 'Try this!': removing something unpleasant."],
+["Classmates stop responding to a student's attention-seeking noises, and the noises stop. This is…",["positive reinforcement","negative reinforcement","punishment","extinction"],3,"Slide 39 'Try this!'."],
+["A teacher stops nagging once a student starts submitting homework on time, and the student keeps doing it. This is…",["positive reinforcement","negative reinforcement","punishment","extinction"],1,"Removing the nagging increases the behaviour."],
+["A consequence intended to REDUCE a behaviour is…",["negative reinforcement","punishment","positive reinforcement","generalisation"],1,"Punishment decreases behaviour; reinforcement increases it."],
+["Which statement about negative reinforcement is correct?",["It is another word for punishment","It decreases unwanted behaviour","It removes something unpleasant to increase a behaviour","It adds something unpleasant"],2,"Negative = remove; reinforcement = increase."],
+["Which is the key difference between classical and operant conditioning?",["Classical uses consequences after behaviour; operant pairs stimuli before a reflex","Classical pairs stimuli before an automatic response; operant uses consequences after a voluntary behaviour","Both depend only on insight","Operant was developed by Pavlov"],1,"Pavlov: stimulus before; Skinner: consequence after."]]},
+{id:"l5",tag:"Lesson 5",title:"Neobehaviorism: Tolman and Bandura",notes:[
+"**Neobehaviorism:** Tolman's Purposive Behaviorism and Bandura's Social Learning Theory.",
+"**Tolman:** Purposive Behaviorism = **Sign Learning Theory**; the link between behaviorism and cognitive theory; founded on **Gestalt psychology and Watson's behaviorism**.",
+"**Sign → significate:** a new stimulus (sign) linked to an already meaningful one (significate); no reinforcement needed.",
+"**Learning is purposive and goal-oriented.** **Cognitive maps:** rats learned the maze layout. **Intervening variables:** unseen factors (expectations, needs) between stimulus and response.",
+"**Reinforcement** is not essential for learning, but an incentive for performance (latent learning).",
+"**Bandura, Social Learning Theory:** observational learning, imitation, modelling; learning can happen without behaviour change; bridge between behaviorist and cognitive theories.",
+"**ARMM:** Attention, Retention, Motor reproduction, Motivation. **Expose students to varied models** to break down stereotypes."],
+q:[
+["Tolman's Purposive Behaviorism is also called…",["Social Learning Theory","Sign Learning Theory","Operant conditioning","Connectionism"],1,"Slide 7."],
+["Tolman's purposive behaviorism is founded on…",["Gestalt psychology and Watson's behaviorism","Piaget and Vygotsky","Skinner and Thorndike","Freud and Erikson"],0,"Slide 7."],
+["In sign learning, the already meaningful stimulus is called the…",["sign","significate","reinforcer","model"],1,"Slide 9."],
+["Tolman's key concept is that learning is…",["always reinforced","purposive and goal-oriented","purely mechanical","based on punishment"],1,"Slide 10."],
+["Rats that explored a maze without food ran it quickly once food was added. Tolman concluded that…",["reinforcement is essential for learning","learning can happen without reinforcement, which mainly affects performance","rats learn only by trial and error","learning is a chain of S–R bonds"],1,"Latent learning; reinforcement is an incentive for performance."],
+["A new student finds a shortcut to the canteen that nobody showed her. This BEST illustrates…",["a cognitive map","stimulus generalisation","the Law of Exercise","negative reinforcement"],0,"A mental layout lets her find new routes."],
+["Expectations, perceptions and needs that affect behaviour but can't be readily seen are…",["intervening variables","cognitive maps","reinforcers","significates"],0,"Slide 13."],
+["Social Learning Theory says people learn mainly through…",["trial and error","observation, imitation and modelling","punishment","insight"],1,"Bandura (Slides 15–16)."],
+["Social Learning Theory is described as a bridge between…",["behaviorist and cognitive theories","Piaget and Kohlberg","nature and nurture","teaching and assessment"],0,"Slide 17."],
+["Which is a general principle of Social Learning Theory?",["Learning always shows as behaviour change","Learning can occur without a change in behaviour","Cognition plays no role","Reinforcement must be immediate"],1,"Slide 17."],
+["Which is NOT a condition for effective modelling?",["Attention","Retention","Motor reproduction","Punishment"],3,"ARMM: attention, retention, motor reproduction, motivation."],
+["A student watched a dance demonstration and remembers every step but can't yet perform them. Which condition is missing?",["Attention","Retention","Motor reproduction","Motivation"],2,"She attended and retained, but can't yet reproduce."],
+["A student copies a classmate's extra multimedia work and also enjoys doing it. This shows modelling reinforced by…",["the model","a third person","the imitated behaviour's own consequences","punishment"],2,"Slide 20."],
+["Teachers should expose students to a variety of models, especially to…",["save time","break down stereotypes","reduce grades","avoid group work"],1,"Slide 25."]]},
+{id:"l6",tag:"Lesson 6",title:"Ausubel's Meaningful Verbal Learning",notes:[
+"**David Ausubel:** knowledge is hierarchically organised; new information is meaningful when it relates to what is already known.",
+"**Most important factor in learning:** what the learner already knows (**cognitive structure**: quantity, clarity, organisation).",
+"**Meaningful learning:** new idea related sensibly to existing ideas. **Rote learning:** memorised without connection.",
+"**Subsumption:** new material related to existing ideas. **Derivative:** new example of a known concept. **Correlative:** existing concept must be changed or extended. **Superordinate:** learn the bigger concept for things you know. **Combinatorial:** new idea combines with prior ideas at the same level.",
+"**Advance organizers:** big-picture preview before details. Types: **expository, narrative, skimming, graphic organizer**.",
+"**Graphic organizers:** pictographs, descriptive patterns, concept patterns, concept maps, Venn diagrams."],
+q:[
+["For Ausubel, the most important factor influencing learning is…",["the teacher's voice","what the learner already knows","rewards","class size"],1,"Slide 7: the learner's cognitive structure."],
+["Ausubel's main theme is that knowledge is…",["random","hierarchically organised","purely visual","learned only through rewards"],1,"Slide 6."],
+["Meaningful learning occurs when…",["information is memorised word for word","a new idea is related sensibly to ideas the learner already has","the learner is rewarded","the teacher repeats it often"],1,"Slide 9."],
+["A tool that gives a bird's-eye view of a topic before the details is a/an…",["advance organizer","reinforcer","schema","rubric"],0,"Slide 10."],
+["The process of relating new material to relevant ideas in the existing cognitive structure is…",["subsumption","conditioning","modelling","chunking"],0,"Slide 11."],
+["Students who know 'mammals' learn that a whale is also a mammal; the concept stays the same. This is…",["derivative subsumption","correlative subsumption","superordinate learning","combinatorial learning"],0,"A new example of a known concept."],
+["Students learn that some mammals lay eggs, so they must extend their idea of a mammal. This is…",["derivative subsumption","correlative subsumption","superordinate learning","rote learning"],1,"The existing concept is changed or extended."],
+["Learning the concept 'verbs' for words you already use is…",["derivative subsumption","correlative subsumption","superordinate learning","combinatorial learning"],2,"Slide 18: the bigger concept for things you already know."],
+["Children who know carrots, cabbage and squash learn they are all 'vegetables'. This is…",["combinatorial learning","superordinate learning","derivative subsumption","discrimination"],1,"Superordinate learning."],
+["New knowledge combines with prior knowledge to enrich understanding of both. This is…",["combinatorial learning","derivative subsumption","superordinate learning","extinction"],0,"Slide 21."],
+["An advance organizer that presents new information as a story is…",["expository","narrative","skimming","graphic"],1,"Slide 25."],
+["An advance organizer that DESCRIBES the new content is…",["expository","narrative","skimming","graphic"],0,"Slide 25."],
+["A Venn diagram is an example of a/an…",["graphic organizer","narrative organizer","reinforcer","cognitive map"],0,"Slide 31."],
+["Before a unit on ecosystems, a teacher shows a one-page concept map of the whole unit. She is applying…",["Ausubel's advance organizer","Skinner's reinforcement","Pavlov's conditioning","Thorndike's Law of Exercise"],0,"A big-picture preview."]]},
+{id:"l7",tag:"Lesson 7",title:"Information Processing Theory",notes:[
+"**IPT** models how the brain takes in and stores information: **sensory → short-term → long-term memory**.",
+"**George A. Miller (1956):** 'The Magical Number Seven, Plus or Minus Two'; short-term memory holds about 7 chunks.",
+"**Atkinson and Shiffrin (1968):** multi-store model; encoding, rehearsal, retrieval.",
+"**Sensory memory:** 0.5 to 3 seconds; only what gets **attention** moves on. **Short-term memory:** 20 to 30 seconds; lost by **decay or interference**.",
+"**Working memory (Baddeley and Hitch, 1974):** central executive + visuospatial sketchpad (visual) + phonological loop (sound, language) + episodic buffer.",
+"**Long-term memory:** unlimited; procedural, emotional, semantic (facts), episodic (events; Tulving).",
+"**Four design implications:** attention, encoding, cognitive load, schema activation. **Limits:** too linear; ignores individual differences like ADHD."],
+q:[
+["Who wrote 'The Magical Number Seven, Plus or Minus Two' (1956)?",["Atkinson and Shiffrin","George A. Miller","Baddeley and Hitch","Endel Tulving"],1,"Miller explored short-term memory's limits."],
+["The multi-store model of memory (1968) was proposed by…",["Baddeley and Hitch","Miller","Atkinson and Shiffrin","Köhler"],2,"Sensory, short-term and long-term memory."],
+["About how long does sensory memory last?",["0.5 to 3 seconds","20 to 30 seconds","5 minutes","A lifetime"],0,"It filters what is useful and what is forgotten."],
+["About how long does short-term memory last without rehearsal?",["0.5 to 3 seconds","20 to 30 seconds","2 hours","Unlimited"],1,"About 20 to 30 seconds."],
+["What moves information from sensory memory into short-term memory?",["Retrieval","Attention","Decay","Reinforcement"],1,"Unattended information is forgotten."],
+["Grouping 09171234567 as 0917-123-4567 is…",["chunking","decay","interference","closure"],0,"Smaller meaningful chunks fit short-term memory."],
+["A teacher gives ten instructions at once and most students follow only the first few. IPT explains this MOST directly through…",["the limited capacity of short-term memory","the Law of Effect","stimulus generalisation","superordinate learning"],0,"About 7 ± 2 items."],
+["A thought is lost because a classmate interrupts. In IPT this is…",["decay","interference","encoding","retrieval"],1,"The reading's 'interrupting cow' example."],
+["Working memory was proposed in 1974 by…",["Miller","Baddeley and Hitch","Tulving","Wertheimer"],1,"An alternative to short-term memory."],
+["Which part of working memory handles sounds and language?",["Visuospatial sketchpad","Episodic buffer","Phonological loop","Central executive"],2,"The sketchpad handles visuals; the central executive combines."],
+["Remembering your own graduation day is which type of long-term memory?",["Semantic","Procedural","Episodic","Emotional"],2,"Episodic memory (Tulving)."],
+["Knowing that Manila is the capital of the Philippines is…",["episodic memory","semantic memory","procedural memory","sensory memory"],1,"Semantic memory: facts."],
+["Which is NOT one of IPT's four instructional design implications?",["Attention","Encoding","Reinforcement","Schema activation"],2,"The four: attention, encoding, cognitive load, schema activation."],
+["A common criticism of IPT is that it is…",["too focused on rewards","overly simple and linear","only about animals","only about perception"],1,"Real cognition runs many processes at once."],
+["Students remember the animations but can't explain what they meant. In IPT terms, the information was…",["noticed but not meaningfully encoded","never in sensory memory","stored as procedural memory","perfectly retrieved"],0,"Weak encoding: the meaning never reached long-term memory."]]},
+{id:"l8",tag:"Lesson 8",title:"Gestalt psychology and Lewin",notes:[
+"**Gestalt** = German for 'whole' or 'configuration'. The whole is greater than (not equal to) the sum of its parts. Opposed to behaviorism.",
+"**Max Wertheimer (1923), Laws of Organization:** Prägnanz (simplest form), Similarity, Proximity, Closure (fill gaps), Common fate (move together).",
+"**Insight:** understanding the structure of a problem; sudden 'aha!'; not blindly following rules. **Wolfgang Köhler (1925)** studied insight in apes.",
+"**Reward of insight:** joyful feeling of enlightenment; external reinforcement unnecessary or counterproductive.",
+"**Transfer:** insightful learning transfers and does not extinguish; mechanical learning rarely transfers.",
+"**Kurt Lewin, life space:** a person's world as they perceive it now. **Valence:** attractiveness. **Vector:** direction and strength.",
+"**Conflicts:** approach-approach (two goods) · approach-avoidance (one thing, good and bad) · avoidance-avoidance (two bads)."],
+q:[
+["The German word 'Gestalt' means…",["insight","whole or configuration","stimulus","memory"],1,"A whole whose parts are interrelated."],
+["Gestalt psychology's basic assumption is that…",["the whole equals the sum of its parts","the whole is different from and greater than the sum of its parts","learning is a chain of reinforced responses","memory has three stores"],1,"Diametrically opposed to behaviorism."],
+["Who formulated the Laws of Organization in 1923?",["Kurt Lewin","Wolfgang Köhler","Max Wertheimer","George Miller"],2,"Prägnanz, Similarity, Proximity, Closure, Common fate."],
+["Desks pushed close together are seen as a group. Which law?",["Similarity","Proximity","Closure","Common fate"],1,"Items close together form a unit."],
+["You still see a circle even when it is drawn with gaps. Which law?",["Closure","Prägnanz","Proximity","Similarity"],0,"We complete the pattern."],
+["A flock of birds flying the same direction is seen as one group. Which law?",["Similarity","Proximity","Common fate","Closure"],2,"Objects that change together form a unit."],
+["A teacher colour-codes all nouns blue so students see them as one group. Which law?",["Similarity","Closure","Prägnanz","Common fate"],0,"Similar items are grouped."],
+["Wolfgang Köhler studied insightful learning using…",["cats in puzzle boxes","dogs and bells","apes","pigeons"],2,"His 1925 experiments with apes."],
+["According to Gestalt theory, the reward for insightful learning is…",["a grade","praise","the joyful feeling of enlightenment","avoiding punishment"],2,"Insight is its own reward."],
+["A student who memorised 'area = length × width' can't work out how many tiles cover a floor. Gestalt says the learning lacked…",["reinforcement","insight, so it doesn't transfer","rehearsal","a conditioned stimulus"],1,"Mechanical learning rarely transfers."],
+["Gestalt theory says true understanding is shown when learning…",["is repeated many times","is transferred to a new situation","is rewarded","is memorised word for word"],1,"Insightful learning transfers."],
+["In Lewin's theory, a person's world as he or she perceives it at a given moment is the…",["foreign hull","life space","valence","schema"],1,"Motives, goals, obstacles and environment as perceived."],
+["In Lewin's theory, the attractiveness of an area of the life space is its…",["vector","boundary","valence","region"],2,"Positive valence attracts; negative repels."],
+["Wanting to join a contest but fearing failure in public is…",["approach-avoidance","approach-approach","avoidance-avoidance","common fate"],0,"One goal both attracts and repels."],
+["Choosing between a toothache and going to the dentist is…",["approach-approach","approach-avoidance","avoidance-avoidance","no conflict"],2,"Two unpleasant options."]]}
+]});
+
+(function(){const S=APP.subjects.find(s=>s.key==="pck");
+S.plan=[
+"**Wed evening (about 3 hours):** Lessons 1, 2 and 3. For each: read the quick notes (5 min), do the set, then do the matching scenario drill. Stop and look at every explanation you got wrong.",
+"**Thu morning or after work:** Lessons 4, 5 and 6, same routine, then Drills C and D.",
+"**Thu evening:** Lessons 7 and 8, Drills E and F, then the three assignment sets (Mr Garcia, disabilities and LCPs, Ms Santos) and the lecture set. Finish with Retry missed.",
+"**Thu night, last thing:** one full mock exam (70 items, 70 min). Then sleep at least 7 hours. Sleep is when the brain moves today's learning into long-term memory (Lesson 7 in action).",
+"**Fri morning:** Retry missed until it's empty, then a second mock. Re-read the notes only for sets with fewer than 2 stars.",
+"**Fri afternoon:** no new material. Skim this page and the mnemonics below, eat, and rest your eyes before 4 pm.",
+"**How to make it stick:** test yourself instead of re-reading (retrieval practice); come back to each lesson on both days (spacing); use the mixed drills and mocks so you practise choosing the right theory (interleaving); and for each concept, picture one GIS classroom example of your own (elaboration).",
+"**Mnemonics:** Metacognition variables = **PTS** (Person, Task, Strategy). Modelling = **ARMM** (Attention, Retention, Motor reproduction, Motivation). Gestalt laws = **Please See People Close Common** (Prägnanz, Similarity, Proximity, Closure, Common fate). IPT design = **A-E-C-S** (Attention, Encoding, Cognitive load, Schema activation). Subsumption = **D**erivative adds an example, **C**orrelative changes the concept.",
+"**In the exam:** find the clue in the scenario first (a feeling linked to a bell → Pavlov; a reward that increases behaviour → reinforcement; 'aha' → insight). For MOST/BEST items, drop options that punish, label or skip the learner, then pick the one that keeps the learning goal and fits this learner."];
+S.sets.push(
+{id:"sxa",tag:"Drill A",title:"Scenarios: Lessons 1 and 2",notes:[
+"Name the **variable**, **strategy** or **principle** hiding in each situation.",
+"**TQLR** = listening (younger pupils). **PQ4R** = reading a chapter (older students).",
+"**LCP groups:** cognitive and metacognitive (1–6), motivational and affective (7–9), developmental and social (10–11), individual differences (12–14)."],
+q:[
+["Before a read-aloud, a Grade 2 teacher asks pupils to sit ready, think of what they want to find out, listen carefully, then retell the story. Which strategy is this?",["PQ4R","TQLR","KWL","Think-pair-share"],1,"Tune in, Question, Listen, Review: a listening strategy for younger learners."],
+["Grade 9 students scan a chapter's headings and summary, write questions, read, answer their questions aloud, then go back over the weak parts. Which strategy?",["TQLR","PQ4R","Advance organizer","Chunking"],1,"Preview, Question, Read, Reflect, Recite, Review."],
+["In pairs, one student solves a problem aloud while the partner watches the thinking and points out skipped steps. Which way of teaching metacognition is this?",["Teaching transfer","Letting students monitor learning (dyads)","Predicting","Seeking help"],1,"Monitoring a peer's learning in pairs."],
+["Halfway through a story the teacher asks, 'What do you think will happen next?' Which metacognitive strategy?",["Predicting","Transfer","Seeking help","Rehearsal"],0,"Making predictions keeps students thinking actively."],
+["After learning percentages, students work out real discounts from a supermarket flyer. Which strategy is the teacher using?",["Teaching transfer","TQLR","Predicting","Monitoring"],0,"Using knowledge in a new situation."],
+["A student tries the problem, checks her notes, asks a classmate, and only then asks the teacher. This shows…",["knowing when and how to seek help","rote learning","the task variable","novice behaviour"],0,"Seek help after showing your own attempt ('ask three before me')."],
+["A student rushes into a problem, uses the same method as always and never checks his answer. He is behaving like…",["an expert learner","a novice learner","a metacognitive learner","a global learner"],1,"Novices rush, use rigid strategies and don't check."],
+["'I focus better when I study early in the morning.' Which metacognitive variable?",["Person","Task","Strategy","Meta-attention"],0,"Knowing yourself as a learner."],
+["'This research paper will need more time and deeper reading than my usual homework.' Which variable?",["Person","Task","Strategy","Meta-memory"],1,"Knowing what the task demands."],
+["Re-reading isn't working, so a student switches to quizzing himself with flashcards. Which variable?",["Person","Task","Strategy","Context"],2,"Choosing and evaluating a strategy."],
+["A student moves away from the window and turns her phone face down so she won't get distracted. This is…",["meta-memory","meta-attention","task variable","transfer"],1,"Strategies to keep attention focused."],
+["A student always uses a silly sentence to remember the order of the planets because she knows it works for her. This is…",["meta-memory","meta-attention","person variable only","schema activation"],0,"Knowing which memory strategies work for you."],
+["A teacher lets students choose a project topic linked to their own interests so they become curious. Which LCP is MOST applied?",["7 Motivational and emotional influences","8 Intrinsic motivation to learn","9 Effects of motivation on effort","11 Social influences"],1,"Curiosity, choice and personal relevance build intrinsic motivation."],
+["A teacher notices anxious students freeze in recitation, so she builds a safe, no-ridicule classroom. Which LCP?",["7 Motivational and emotional influences","10 Developmental influences","13 Learning and diversity","14 Standards and assessment"],0,"Emotions such as fear affect what and how much is learned."],
+["A teacher gives a pre-test, checks progress during the unit, and gives a final test. Which LCP?",["12 Individual differences","14 Standards and assessment","2 Goals of the learning process","6 Context of learning"],1,"Diagnostic, process and outcome assessment."],
+["A teacher plans activities that suit her pupils' physical, emotional and social maturity. Which LCP?",["10 Developmental influences","11 Social influences","5 Thinking about thinking","8 Intrinsic motivation"],0,"Consider development across domains."],
+["Students learn more when they discuss ideas with peers in groups. Which LCP?",["11 Social influences on learning","9 Effects of motivation on effort","6 Context of learning","3 Construction of knowledge"],0,"Interaction and communication support learning."],
+["A teacher links today's lesson on fractions to sharing pizza, which students already know. Which LCP is MOST applied?",["3 Construction of knowledge","14 Standards and assessment","10 Developmental influences","13 Learning and diversity"],0,"Linking new information to existing knowledge."],
+["A teacher uses examples from her students' different cultures and home languages. Which LCP?",["12 Individual differences","13 Learning and diversity","11 Social influences","7 Motivational and emotional"],1,"Learning is most effective when linguistic, cultural and social backgrounds are considered."],
+["A Grade 10 student keeps going on a tough science project only because she wants to master it. Which LCP explains why she puts in extended effort?",["9 Effects of motivation on effort","4 Strategic thinking","1 Nature of the learning process","6 Context"],0,"Complex skills need effort; motivation drives it."]]},
+{id:"sxb",tag:"Drill B",title:"Scenarios: Lesson 3 diversity",notes:[
+"Name the **intelligence**, **style** or **exceptionality**, then pick the support that fits.",
+"**Dyslexia** reading · **dyscalculia** numbers · **dysgraphia** writing · **dyspraxia** movement and coordination.",
+"**Disability** = the limitation. **Handicap** = the disadvantage the environment creates."],
+q:[
+["A pupil loves sorting leaves, rocks and insects and notices patterns in nature. Which activity suits her BEST?",["A nature journal classifying plants around school","A timed spelling bee","Solo silent reading","A drumming circle"],0,"Naturalist intelligence."],
+["A quiet student prefers working alone, keeps a reflective journal and knows her own feelings well. Which intelligence?",["Interpersonal","Intrapersonal","Existential","Linguistic"],1,"Self-knowledge and reflection."],
+["A student keeps asking 'Why are we here?' and 'What happens after death?' Which intelligence?",["Existential","Naturalist","Intrapersonal","Logical-mathematical"],0,"Big questions about life and existence."],
+["A student understands best when he can talk ideas through with others. Which kind of learner and which activity?",["Auditory talker: think-pair-share","Visual iconic: films","Tactile: building models","Analytic: outlines"],0,"Auditory learners can be listeners or talkers."],
+["A student remembers faces not names, learns best with pictures and the big picture first, and is often late. Which style?",["Analytic","Global","Auditory listener","Visual symbolic"],1,"Global: visual, random, recalls faces, less punctual."],
+["A student has a cramped grip, poor spacing and frequent erasing. What is the BEST support?",["More handwriting drills","Allow typing or oral answers and grade ideas, not handwriting","Lower his grade for neatness","Seat him alone"],1,"Signs of dysgraphia."],
+["A pupil struggles to link '3' to three objects and to handle money. Which support fits BEST?",["Manipulatives and number lines","Longer reading passages","Faster mental-maths drills","No maths homework ever"],0,"Signs of dyscalculia."],
+["A child is clumsy, struggles with scissors, buttons and riding a bike. This suggests…",["dyslexia","dyspraxia","dyscalculia","ADHD"],1,"Movement and coordination."],
+["A student with autism gets very upset when the timetable changes suddenly. What should the teacher do?",["Give a visual schedule and warn before changes","Ignore the reaction","Change the routine daily so he gets used to it","Send him out"],0,"Need for routine and predictability."],
+["Which is people-first language?",["'The epileptic girl'","'A student who has epilepsy'","'The disabled'","'A wheelchair-bound boy'"],1,"Put the person first."],
+["A gifted student finishes early and gets bored. What is the BEST response?",["Give the same worksheet again","Provide enrichment with more challenging, deeper tasks","Make her help clean","Ask her to wait quietly"],1,"Enrichment, not more of the same (your missed Quiz 1 item)."],
+["A student in a wheelchair can't reach the second-floor science lab. The school builds a ramp and moves the class. This shows that…",["a disability became a handicap because of the environment, and removing the barrier reduces it","handicap and disability mean the same","the student has a learning disability","people-first language was used"],0,"Disability is the limitation; handicap is the disadvantage."],
+["A pupil taps rhythms on the desk and remembers facts best when they're set to a tune. Which activity suits him BEST?",["Turning the times tables into a chant or song","Silent individual reading","A written essay","A map-drawing task"],0,"Musical/rhythmic intelligence."],
+["A student has significantly below-average intelligence and difficulty with daily living and social skills. This describes…",["intellectual disability","dyslexia","giftedness","ADHD"],0,"Below-average intelligence plus deficits in adaptive behaviour."],
+["A student with a hearing impairment sits at the back. What should the teacher do FIRST?",["Seat him near the front, face him when speaking and use visuals","Speak more quickly","Rely only on audio recordings","Excuse him from lessons"],0,"Sensory impairments: visual and hearing."],
+["One visual learner likes films and diagrams; another is comfortable with formulas and written words. These are…",["visual iconic and visual symbolic","auditory listener and talker","global and analytic","tactile and kinesthetic"],0,"Slide 30."],
+["A student can't sit still, blurts out answers and loses focus quickly. Which support is MOST appropriate?",["Short tasks, movement breaks and clear routines","Longer lectures","Removing all breaks","Publicly scolding him"],0,"Signs of ADHD."],
+["Several students have no internet at home. Which response BEST addresses this SES factor?",["Mark them late","Give printed materials and school device time","Assign more online homework","Ignore it as it's their problem"],1,"SES affects access to resources."]]},
+{id:"sxc",tag:"Drill C",title:"Scenarios: Lesson 4 behaviorism",notes:[
+"**Pavlov** = a reflex/feeling linked to a signal. **Thorndike** = laws of effect, exercise, readiness. **Skinner** = consequences after behaviour.",
+"**Positive** = add. **Negative** = remove. **Reinforcement** increases behaviour; **punishment** decreases it."],
+q:[
+["Students feel nervous whenever they hear the bell that once signalled surprise quizzes. Which theory explains this?",["Operant conditioning","Classical conditioning","Social learning","Insight learning"],1,"A neutral stimulus now triggers an emotional response."],
+["A child who was scolded by one strict teacher now fears every adult in a uniform. This is…",["discrimination","stimulus generalisation","extinction","spontaneous recovery"],1,"Responding to similar stimuli."],
+["Pupils learn that the long bell means recess and the siren means a fire drill. This is…",["generalisation","discrimination","extinction","shaping"],1,"Responding only to the specific stimulus."],
+["After many enjoyable maths lessons with no embarrassment, a student's fear of maths fades. This is…",["extinction","spontaneous recovery","negative reinforcement","discrimination"],0,"The conditioned response weakens."],
+["The fear seemed gone, but after the long holiday it suddenly returns on the first day. This is…",["generalisation","spontaneous recovery","punishment","law of readiness"],1,"Returns after a rest period."],
+["Thorndike: a student who gets a satisfying result from a strategy keeps using it. Which law?",["Law of Effect","Law of Exercise","Law of Readiness","Law of Closure"],0,"Satisfying results strengthen the bond."],
+["A teacher has students practise multiplication facts every morning so they stick. Which law?",["Law of Effect","Law of Exercise","Law of Readiness","Law of Proximity"],1,"Practice strengthens the bond."],
+["Before starting a new topic, the teacher makes sure students have the prior knowledge and are eager. Which law?",["Law of Readiness","Law of Effect","Law of Exercise","Law of Similarity"],0,"Readiness strengthens the bond."],
+["'If you finish your work in class, you'll have no homework tonight.' Students finish more often. This is…",["positive reinforcement","negative reinforcement","punishment","extinction"],1,"Removing something unpleasant to increase behaviour."],
+["A student loses five minutes of break time for disrupting class. This is…",["negative reinforcement","punishment","extinction","shaping"],1,"A consequence intended to reduce behaviour."],
+["The teacher stops reacting to a student's shouting out, and over time the shouting stops. This is…",["operant extinction","punishment","discrimination","spontaneous recovery"],0,"Unreinforced behaviour fades."],
+["A teacher praises a student for one sentence, then a short paragraph, then a full paragraph. This is…",["shaping","generalisation","modelling","insight"],0,"Reinforcing small steps toward the target."],
+["Who claimed he could turn any of a dozen healthy infants into any kind of specialist by controlling their environment?",["Watson","Pavlov","Thorndike","Tolman"],0,"John B. Watson."]]},
+{id:"sxd",tag:"Drill D",title:"Scenarios: Lessons 5 and 6",notes:[
+"**Tolman:** purposive, goal-oriented, cognitive maps, intervening variables, learning without reinforcement.",
+"**Bandura:** learning by watching; ARMM; reinforced by the model, a third person, or the behaviour itself.",
+"**Ausubel:** derivative (new example), correlative (concept changes), superordinate (new bigger category), combinatorial (same-level link). Advance organizers: expository, narrative, skimming, graphic."],
+q:[
+["A new student wanders the campus with no reward, then next week finds the clinic quickly when a friend is hurt. Which idea?",["Reinforcement is not essential for learning (Tolman)","Law of Exercise","Spontaneous recovery","Shaping"],0,"Learning happened earlier; it showed when needed."],
+["A student can picture the school layout and find a new shortcut to the canteen. This is a…",["cognitive map","schema of Gestalt","conditioned response","graphic organizer"],0,"Tolman's cognitive maps."],
+["Two students get the same lesson but learn differently because of their expectations, needs and beliefs. Tolman calls these…",["intervening variables","conditioned stimuli","advance organizers","reinforcers"],0,"Hidden factors between stimulus and response."],
+["A student sees her older brother succeed through daily review and starts doing it too. Which theory?",["Social Learning Theory","Classical conditioning","Connectionism","Gestalt"],0,"Learning by observing others and outcomes."],
+["A student watched the teacher's demonstration but can't recall the steps later. Which condition failed?",["Attention","Retention","Motor reproduction","Motivation"],1,"Remembering what was observed."],
+["A student remembers every step of a dance but lacks the coordination to do it yet. Which condition is missing?",["Attention","Retention","Motor reproduction","Motivation"],2,"Physically reproducing the behaviour."],
+["A student can do the skill perfectly but sees no reason to. Which condition is missing?",["Motivation","Retention","Attention","Reproduction"],0,"Without a reason, the behaviour isn't performed."],
+["A student copies a classmate's neat notebook layout and the teacher praises him for it. How is he reinforced?",["By a third person","By the model","By the behaviour itself","Not at all"],0,"Reinforced by a third person (the teacher)."],
+["Which is the BEST implication of SLT for teachers?",["Model the behaviour you want students to show","Punish mistakes quickly","Avoid demonstrations","Only reward the top student privately"],0,"Students learn a lot by observing."],
+["Before a unit on ecosystems, the teacher shows a concept map of how all the parts connect. Which advance organizer?",["Graphic organizer","Narrative","Skimming","Expository"],0,"A visual outline of the new content."],
+["The teacher opens a lesson on the water cycle with a short story of a raindrop's journey. Which type?",["Narrative","Expository","Skimming","Graphic"],0,"Presented as a story."],
+["Students look over the chapter's headings and pictures before reading. Which type?",["Skimming","Narrative","Expository","Graphic"],0,"A quick overview."],
+["The teacher gives a short overview describing what the new topic is about. Which type?",["Expository","Narrative","Skimming","Combinatorial"],0,"Describes the new content."],
+["A student already knows what a fruit is and learns that rambutan is a fruit. Which type of subsumption?",["Derivative","Correlative","Superordinate","Combinatorial"],0,"A new example; the concept doesn't change."],
+["A student thought all birds can fly, then learns penguins are birds that can't. She expands her idea of 'bird'. This is…",["derivative subsumption","correlative subsumption","rote learning","discrimination"],1,"The existing concept must change."],
+["A student knows mangoes, tomatoes and cucumbers, and then learns they all belong to the concept 'fruit' in botany. This is…",["superordinate learning","derivative subsumption","combinatorial learning","rote learning"],0,"Learning the bigger concept above known examples."],
+["A student memorises definitions word for word without understanding them. Ausubel would call this…",["meaningful learning","rote learning","subsumption","insight"],1,"The opposite of meaningful learning."]]},
+{id:"sxe",tag:"Drill E",title:"Scenarios: Lesson 7 IPT",notes:[
+"Journey: **sensory memory → attention → short-term/working memory → encoding → long-term memory → retrieval**.",
+"STM holds about **7 ± 2** items (Miller). Lost through **decay** or **interference**.",
+"Four design checks: **Attention, Encoding, Cognitive load, Schema activation**."],
+q:[
+["A teacher claps a rhythm and shows a surprising picture before explaining. Which IPT design implication?",["Attention","Encoding","Cognitive load","Retrieval"],0,"Nothing gets past sensory memory without attention."],
+["A teacher teaches a 10-digit number as 091-755-2340. Which process?",["Chunking","Decay","Retrieval","Closure"],0,"Grouping into meaningful units."],
+["A student is about to answer, a classmate interrupts to borrow a pen, and the answer is gone. This is…",["decay","interference","encoding","proximity"],1,"An interruption pushes the information out."],
+["A fact learned in class but never reviewed fades within days. This is…",["decay","interference","chunking","insight"],0,"Fading through disuse."],
+["A teacher uses one idea per slide and splits the lesson into short parts. Which design implication?",["Cognitive load","Attention","Schema activation","Encoding"],0,"Don't overload limited short-term memory."],
+["Before teaching photosynthesis the teacher asks, 'What does a plant need to grow?' This is…",["schema activation","rehearsal","decay","common fate"],0,"Connecting to what learners already know."],
+["Students make up a song to remember the parts of a cell. Which process does this help MOST?",["Encoding","Attention","Decay","Sensory memory"],0,"Getting information into long-term memory."],
+["Remembering how to ride a bike without thinking. Which long-term memory?",["Procedural","Semantic","Episodic","Emotional"],0,"How to do things."],
+["Remembering your own graduation day clearly. Which long-term memory?",["Episodic","Procedural","Semantic","Emotional"],0,"Personal events (Tulving)."],
+["Knowing that 7 × 8 = 56. Which long-term memory?",["Semantic","Episodic","Procedural","Emotional"],0,"Facts and knowledge."],
+["A student feels anxious every time she walks into the maths room because of a past bad experience. Which long-term memory?",["Emotional","Semantic","Procedural","Episodic"],0,"Feelings attached to experiences."],
+["Adding 23 + 48 in your head while picturing the numbers lined up uses…",["working memory (Baddeley and Hitch)","sensory memory only","long-term memory only","the Law of Closure"],0,"The central executive and visuospatial sketchpad."],
+["Repeating a phone number under your breath until you dial it uses…",["the phonological loop / rehearsal","episodic memory","insight","the episodic buffer only"],0,"Rehearsal keeps it alive in STM."],
+["Who proposed the multi-store model with sensory memory, STM and LTM?",["Atkinson and Shiffrin","Baddeley and Hitch","George Miller","Köhler"],0,"Atkinson and Shiffrin."],
+["On exam day a student recalls a definition she studied. Which process?",["Retrieval","Encoding","Attention","Decay"],0,"Bringing information back from LTM."],
+["Which study habit BEST supports retrieval on exam day?",["Self-quizzing without notes","Highlighting the whole reading","Re-reading slides passively","Studying with the TV on"],0,"Practising recall strengthens retrieval."]]},
+{id:"sxf",tag:"Drill F",title:"Scenarios: Lesson 8 Gestalt and Lewin",notes:[
+"Laws: **Prägnanz** (simplest form), **Similarity**, **Proximity**, **Closure**, **Common fate**.",
+"Insight: look, pause, try, try again, 'aha!', repeat easily, attend to essentials, ignore non-essentials. Insightful learning **transfers**.",
+"Lewin: **life space** (person + psychological environment), **valence** (attraction +/−), **vector** (force/direction), three conflicts."],
+q:[
+["Dots spaced closely in columns are seen as columns, not rows. Which law?",["Proximity","Similarity","Closure","Common fate"],0,"Things close together seem to belong together."],
+["On a slide, all key terms are in red and are read as one group. Which law?",["Similarity","Proximity","Prägnanz","Closure"],0,"Similar things are grouped."],
+["A circle with a small gap is still seen as a full circle. Which law?",["Closure","Common fate","Proximity","Similarity"],0,"The mind fills in gaps."],
+["A flock of birds flying the same way is seen as one group. Which law?",["Common fate","Closure","Prägnanz","Proximity"],0,"Things that move together are grouped."],
+["People see the simplest, most regular form in a complex picture. Which law?",["Prägnanz","Similarity","Closure","Common fate"],0,"Good form, simplicity."],
+["A student stares at a puzzle, pauses, tries a piece, tries another, then suddenly sees the solution and finishes quickly. This is…",["insight learning","trial-and-error only (Thorndike)","classical conditioning","rote learning"],0,"Köhler's criteria for insight."],
+["Köhler's chimpanzee stacks boxes to reach a banana after a pause. This shows…",["insight","law of effect","shaping","spontaneous recovery"],0,"Sudden understanding of the structure."],
+["A student rewrites a confusing word problem as a table, and the answer becomes clear. This is…",["reorganisation","decay","generalisation","rote learning"],0,"Seeing the same problem in a new way."],
+["A student who understands why area = length × width can find the area of a garden, floor and poster. This shows…",["transfer of insightful learning","rote memorisation","extinction","the Law of Exercise"],0,"Insightful learning transfers; mechanical learning rarely does."],
+["Which teaching approach BEST fits Gestalt?",["Show the whole problem first and help students see its structure","Drill isolated facts out of context","Reward every correct answer with candy","Teach parts only, never the whole"],0,"The whole is more than the sum of its parts."],
+["A student wants to join the speech contest but fears speaking in front of everyone. Which conflict?",["Approach-avoidance","Approach-approach","Avoidance-avoidance","No conflict"],0,"The same goal attracts and repels."],
+["A student must choose between the coding club and the football team, both on Friday, and wants both. Which conflict?",["Approach-approach","Approach-avoidance","Avoidance-avoidance","Common fate"],0,"Two attractive goals."],
+["A student must either finish a boring project or get a failing mark. Which conflict?",["Avoidance-avoidance","Approach-approach","Approach-avoidance","Closure"],0,"Two unpleasant options."],
+["A student believes the teacher hates her. It isn't true, but it shapes her behaviour. Which characteristic of life space?",["It is relativistic: defined by the person's perception","It never changes","It is measured in distance","It ignores feelings"],0,"Life space is what the person perceives."],
+["A goal that attracts a student has a…",["positive valence","negative valence","vector of zero","closure"],0,"Valence is attraction (+) or repulsion (−)."],
+["A teacher notices a usually active student is quiet, learns her parents are separating, and adjusts support. Which idea does this apply?",["Understanding the student's life space (Lewin)","Law of Exercise","Derivative subsumption","Chunking"],0,"Teachers need to understand students' life spaces."]]},
+{id:"cs",tag:"Assignment",title:"Mr Garcia case study (actual case)",notes:[
+"**The case:** Mr Garcia (Grade 8 maths) explains formulas, demonstrates steps, gives practice. Students get right answers in class but **struggle when problems look unfamiliar**.",
+"**The problem:** 'Three consecutive integers have a sum of 72.' Students first guessed or used memorised steps. He asked them to draw a **simple visual model** and look at **how the numbers relate**. After discussion, one student **suddenly saw** that the **middle number** could represent the others (n − 1, n, n + 1 → 3n = 72 → 23, 24, 25), then **solved another consecutive-integer problem** the same way.",
+"**Map it:** limitation = rote procedures, no transfer · visual model = perception of the whole · seeing it in terms of the middle number = reorganisation · sudden recognition = insight · solving a new problem = transfer.",
+"**Your five answers:** problem identification, theoretical analysis, application, instructional intervention, transfer of learning."],
+q:[
+["What is the MAIN limitation of Mr Garcia's usual approach (explain formulas, demonstrate steps, give practice)?",["Students follow procedures but can't solve problems presented in unfamiliar ways","Students get too little practice","He uses too many visuals","Students don't get enough rewards"],0,"Rote procedures don't transfer."],
+["From a Gestalt view, why do students who memorised procedures get stuck on the 'sum of 72' problem?",["They learned parts mechanically without seeing the structure of the whole problem","Their short-term memory is full","They lack reinforcement","They have dyscalculia"],0,"Mechanical learning without insight rarely transfers."],
+["Mr Garcia asks students to represent the three integers with a simple visual model. Which Gestalt idea is he using?",["Perception: helping students see the whole and its relationships","Law of Exercise","Negative reinforcement","Rehearsal"],0,"Learning depends on perception."],
+["A student realises the three numbers can all be written around the middle one (n − 1, n, n + 1). This change in how the problem is seen is…",["reorganisation","decay","generalisation","derivative subsumption"],0,"Restructuring the perceptual field."],
+["After discussion, a student SUDDENLY recognises the solution. This is…",["insight (the 'aha!' moment)","trial-and-error learning","classical conditioning","chunking"],0,"Sudden, direct solution after reorganisation."],
+["The student then solves another consecutive-integer problem with the same reasoning. This shows…",["transfer of insightful learning","spontaneous recovery","rote recall","common fate"],0,"Insightful learning transfers readily."],
+["Before the insight, students guessed numbers and tried memorised steps. In Köhler's criteria this matches…",["trying a response and, if it fails, trying another","attending only to non-essential parts","immediate solution without effort","extinction"],0,"Criteria 3 and 4."],
+["Which intervention BEST fits Gestalt for Mr Garcia?",["Pose unfamiliar problems first, let students explore with diagrams and discussion, and guide them to see relationships before formalising","Give more worksheets of the same type","Demonstrate every step before students try","Reward speed with points"],0,"Discovery of structure leads to insight."],
+["How can Mr Garcia BEST check genuine understanding?",["Give a new problem that looks different but has the same structure, and ask students to explain their reasoning","Ask students to recite the formula","Check notebooks for neatness","Repeat the same textbook example"],0,"Transfer plus explanation shows insight."],
+["Why does insightful learning need less external reward, according to Gestalt?",["The 'aha!' itself is intrinsically rewarding","Students forget it quickly","It depends on punishment","It only works with candy"],0,"Insight is its own reward."],
+["Which Wertheimer implication matches 'help students discover how the middle number determines the other two'?",["Learning is about 'what leads to what'","Learning is about repetition","Learning needs reinforcement","Learning is passive"],0,"Cause-and-effect relationships."],
+["Why is the group's answer about 'understanding rather than rote memorisation' central to the case?",["Gestalt holds the whole is more than the sum of its parts, so seeing structure beats memorising steps","Rote memorisation is always forbidden","Gestalt rejects all practice","Memorisation improves transfer"],0,"Core Gestalt claim."]]},
+{id:"csb",tag:"Assignment",title:"Disabilities discussion and LCP takeaways",notes:[
+"**Discussion task (Module 2):** choose one disability, read articles on how to support it, share insights with citations, and comment on two classmates' posts. Expect 'BEST support' items for each disability.",
+"**Lesson 2 task:** five key takeaways from the 14 LCPs for a class sharing. Know each principle by its scenario.",
+"Supports: dyslexia → audio, extra time, multisensory phonics · dyscalculia → manipulatives · dysgraphia → typing · dyspraxia → fine-motor support · ADHD → short tasks, movement · autism → routine, visual schedules · hearing → front seat, visuals · speech → patience, time to respond."],
+q:[
+["A student with dyslexia struggles to read the worksheet instructions. What is the BEST support?",["Read instructions aloud, give extra time and use audio or multisensory reading support","Make him read aloud to the class daily","Give a longer passage","Lower his grade for slow reading"],0,"Dyslexia: difficulty with reading."],
+["A student with a speech and communication disorder takes a long time to answer. What should the teacher do?",["Wait patiently, give time to respond and allow other ways to show answers","Finish his sentences for him","Skip him in recitation","Correct every sound in front of the class"],0,"Respect and time to communicate."],
+["A student with an emotional or conduct disorder often lashes out. Which approach is MOST appropriate?",["Clear routines and expectations, calm de-escalation and positive reinforcement of appropriate behaviour","Public scolding","Exclude him from all group work","Ignore all behaviour"],0,"Structure plus positive behaviour support."],
+["A student with low vision sits at the back. What is the BEST adjustment?",["Seat her near the front and give enlarged print or digital text","Ask her to borrow a classmate's notes","Use smaller fonts to save paper","Give no visuals at all"],0,"Visual impairment support."],
+["A student with an intellectual disability learns slowly. Which strategy fits BEST?",["Break tasks into small steps with concrete examples and repetition","Give the same pace as everyone","Only lecture","Skip practical life skills"],0,"Adaptive, step-by-step instruction."],
+["In the discussion forum, which post would best meet the task?",["One disability, insights from cited articles on how to support it, plus meaningful replies to two classmates","A personal story with no sources","A list of all disabilities with definitions only","A single reply saying 'I agree'"],0,"Choose one, cite sources, respond to two."],
+["'Successful learners link new information with existing knowledge in meaningful ways.' Which LCP?",["3 Construction of knowledge","6 Context of learning","10 Developmental influences","14 Standards and assessment"],0,"A common Lesson 2 takeaway."],
+["'Learning is influenced by environmental factors, including culture, technology and instructional practices.' Which LCP?",["6 Context of learning","1 Nature of the learning process","9 Effects of motivation on effort","12 Individual differences"],0,"Context."],
+["A learner creates and uses a repertoire of thinking and reasoning strategies to reach complex goals. Which LCP?",["4 Strategic thinking","5 Thinking about thinking","2 Goals of the learning process","11 Social influences"],0,"Strategic thinking."],
+["Which pair of LCP groups is correct?",["Cognitive and metacognitive (6) and individual differences (3)","Motivational (6) and social (6)","Developmental (4) and assessment (4)","Behavioural (5) and cultural (5)"],0,"6 + 3 + 2 + 3 = 14."]]},
+{id:"santos",tag:"Report",title:"'Why Do Students Forget?' (IPT case)",notes:["From your Ms Santos report. Name the IPT cause, then the BEST fix."],
+q:[
+["Ms Santos' students forget lessons within a week and she never reviews. Which IPT reason is MOST likely?",["Decay","Common fate","Generalisation","Correlative subsumption"],0,"Unreviewed information fades."],
+["Her slides are crowded and she talks fast. Which IPT problem?",["Cognitive overload","Too much schema activation","Insight","Extinction"],0,"Short-term memory is limited."],
+["Students say the lesson 'has nothing to do with real life'. Which process is weakest, and the BEST fix?",["Encoding: use real-life examples and link to what they know","Attention: shout louder","Decay: give longer tests","Sensory memory: dim the lights"],0,"Meaningful connections strengthen encoding."],
+["Students chat at the start and miss the explanation. Which fix fits IPT?",["Gain attention with a hook before teaching","Skip the introduction","Give a quiz with no teaching","Lecture over the noise"],0,"Attention comes first."],
+["Which plan BEST stops forgetting, according to IPT?",["Hook, link to prior knowledge, teach in chunks, use memory aids, then short retrieval quizzes over time","One long lecture and a final exam","Reading the textbook aloud once","Homework only"],0,"Attention, schema activation, cognitive load, encoding, retrieval."]]},
+{id:"lec",tag:"Lectures",title:"From Sir Marvin's recorded lectures",notes:[
+"Taken from the transcripts of the **Lesson 4, Lesson 5 and Lesson 6** recordings. These are his own examples, class activities and comments, which aren't all on the slides.",
+"**L4:** before conditioning the bell is a **neutral stimulus**; food = **unconditioned stimulus**, salivation = **unconditioned response**; after conditioning bell = **conditioned stimulus**, salivation = **conditioned response**. His examples: perfect midterm → no final (**negative reinforcement**); door closed after 15 minutes (**punishment**); a late rule nobody enforces (**extinction**). Don't ask 'Do you understand?', ask specific questions. **Constructive alignment** of objectives, strategies and assessment.",
+"**L5:** maze 1 by trial and error (behaviouristic); maze 2 easier because of a **cognitive map**. Purposive behaviorism draws on **Gestalt** and **Watson**. Rats with no food for 10 days, food on day 11, then fastest = **latent learning**. Intervening variable in the rat study = **hunger**. 'Reward is not necessary for learning, but it can **boost** it.' Studies: Agito et al. 2025 (social support lowers academic anxiety), Herman 2025 (augmented reality builds young children's social skills), Wu et al. 2025 (observation shapes decisions).",
+"**L6:** what most influences learning = **quantity, clarity and organisation** of present knowledge. Hierarchy: **facts → concepts → principles → theories**. Blue jay = derivative; big bird that can't fly = correlative; apple, mango, banana → 'fruits' = superordinate; plant growth + human growth = combinatorial."],
+q:[
+["In Pavlov's experiment, BEFORE conditioning, the bell is a…",["neutral stimulus","conditioned stimulus","unconditioned stimulus","conditioned response"],0,"It produces no salivation yet."],
+["In Pavlov's experiment, the food is the…",["unconditioned stimulus","neutral stimulus","conditioned stimulus","conditioned response"],0,"It naturally causes salivation."],
+["AFTER conditioning, the dog salivates at the bell alone. The salivation is now a…",["conditioned response","unconditioned response","neutral response","reinforcer"],0,"Learned response to the bell."],
+["Sir Marvin described classical conditioning as associating one stimulus with another, also called…",["stimulus substitution","stimulus discrimination","operant shaping","latent learning"],0,"Pavlov's term in the lecture."],
+["Sir Marvin showed a bouquet, books and a playground, and students named people they reminded them of. Which idea was he introducing?",["Association of stimuli (classical conditioning)","Law of Exercise","Cognitive load","Common fate"],0,"Opening activity for Pavlov."],
+["The class mostly disagreed with Watson's 'dozen healthy infants' claim. What was the MAIN reason given?",["It overemphasises nurture and ignores nature and individual differences","It ignores the environment","It relies on insight","It rejects conditioning"],0,"Nature vs nurture."],
+["In Watson's experiment, a child saw a white rat while hearing a loud noise and later feared the rat. This shows…",["classical conditioning of an emotional response","latent learning","insight","positive reinforcement"],0,"Fear became associated with the rat."],
+["Thorndike's cat escaped the puzzle box faster over many trials after pressing a lever led to food. Learning here was…",["trial and error strengthened by a satisfying result","insight on the first try","latent learning","observational learning"],0,"Basis of the Law of Effect."],
+["A teacher tells a student, 'Your answer is wrong,' in front of the class. The student stops reciting. Which law explains this?",["Law of Effect","Law of Exercise","Law of Readiness","Law of Closure"],0,"An unpleasant consequence weakens the response."],
+["A lesson plan starts with a song or game before the lesson. Sir Marvin linked this to the…",["Law of Readiness","Law of Effect","Law of Exercise","Law of Prägnanz"],0,"Get learners ready first."],
+["'If you get a perfect score in the midterm, you don't need to take the final.' This is…",["negative reinforcement","punishment","positive reinforcement","extinction"],0,"Removing something unpleasant to increase effort."],
+["A teacher closes the door 15 minutes after class starts, and lateness drops. This is…",["punishment","negative reinforcement","extinction","shaping"],0,"A consequence intended to reduce a behaviour."],
+["A teacher sets a lateness rule but never enforces it, and students keep coming late. Sir Marvin called this…",["extinction (non-reinforcement)","negative reinforcement","generalisation","shaping"],0,"Not reinforced, so it loses effect."],
+["Skinner's operant conditioning focuses on…",["overt, observable behaviour","hidden mental maps","perception of wholes","memory stores"],0,"Learning shows as observable change."],
+["Instead of asking 'Do you understand?', Sir Marvin advised teachers to…",["ask specific questions that test understanding","move on quickly","give a long lecture","only ask the top students"],0,"His assessment tip."],
+["The objective is 'explain the three phases of matter', but the test only asks students to identify them. What is missing?",["Constructive alignment between objectives, strategies and assessment","Positive reinforcement","A cognitive map","Common fate"],0,"Assessment must measure the objective."],
+["In the maze activity, why did most students find maze 2 easier?",["They had formed a cognitive map from maze 1","They were rewarded","Maze 2 was shorter","They memorised the answer key"],0,"The mazes were identical with start and exit swapped."],
+["Solving maze 1 by trial and error is described as…",["behaviouristic","insightful","latent","combinatorial"],0,"Trial and error = behaviourist."],
+["Tolman's purposive behaviorism is founded on…",["Gestalt psychology and Watson's behaviorism","Pavlov and Skinner","Piaget and Vygotsky","Ausubel and Bruner"],0,"From the lecture."],
+["Neobehaviorism is BEST described as…",["the bridge between behaviorism and cognitivism","pure behaviorism","pure Gestalt","a memory model"],0,"Keeps some behaviourist ideas, adds mental processes."],
+["Rats ran a maze for 10 days with no food, then got food on day 11 and became the fastest group. This shows…",["latent learning","spontaneous recovery","stimulus generalisation","punishment"],0,"Learning appeared once there was an incentive."],
+["A toddler watches adults use the TV remote and later uses it correctly when he wants to watch. This is…",["latent learning","classical conditioning","extinction","superordinate learning"],0,"Sir Marvin's example."],
+["In Tolman's rat experiment, the intervening variable was…",["hunger","the bell","the maze colour","praise"],0,"Needs drive behaviour."],
+["Complete Sir Marvin's line: 'Reward is not necessary for learning, but it can…'",["boost learning","replace learning","stop learning","only work for animals"],0,"So he gave participation points."],
+["A teacher always gives bonus points to the three fastest solvers, and slower students stop trying. Which Tolman idea does this show?",["Learners act on beliefs and attitudes, not just stimuli","Law of Exercise","Common fate","Correlative subsumption"],0,"Sir Marvin's own maths class story."],
+["A child sees the teacher praise a classmate for reciting and starts reciting too. How is the child reinforced?",["By a third model (the teacher)","By the model only","By punishment","Not reinforced"],0,"Bandura."],
+["According to Agito et al. (2025), social learning combined with social support…",["reduces students' academic anxiety","increases cheating","replaces teachers","only works online"],0,"Research slide."],
+["Herman (2025) found that augmented reality…",["significantly improved young children's social skills compared with traditional instruction","harmed reading","had no effect","only helped adults"],0,"Research slide."],
+["A classmate said tolerating misbehaviour teaches other pupils it's acceptable. Which theory supports this?",["Social Learning Theory","Ausubel","Gestalt","IPT"],0,"Students learn by observing what is allowed."],
+["To break down stereotypes, SLT suggests teachers should…",["expose students to a variety of models","use only one model","avoid group work","punish differences"],0,"Educational implication."],
+["According to Ausubel, the most important factors influencing learning are the quantity, clarity and…",["organisation of the learner's present knowledge","speed of the teacher","number of rewards","colour of materials"],0,"These form the cognitive structure."],
+["In Ausubel's hierarchy, which order is correct?",["Facts → concepts → principles → theories","Theories → facts → concepts → principles","Concepts → facts → theories → principles","Principles → facts → theories → concepts"],0,"From the lecture."],
+["A child who knows what a bird is sees a blue jay for the first time and calls it a bird. This is…",["derivative subsumption","correlative subsumption","superordinate learning","combinatorial learning"],0,"A new example of a known concept."],
+["A child sees a huge bird with feathers that lays eggs but can't fly, and realises not all birds fly. This is…",["correlative subsumption","derivative subsumption","rote learning","generalisation"],0,"The concept expands."],
+["A student links how plants need water, nutrients and sunlight to grow with how humans grow. This is…",["combinatorial learning","derivative subsumption","superordinate learning","latent learning"],0,"Each concept enriches the other."],
+["What are the two major benefits of advance organizers in the lecture?",["Connecting new information to what you know, and seeing how concepts relate","Faster grading and fewer tests","Removing the need for teachers","Memorising word for word"],0,"From Part 2."],
+["Why should teachers vary graphic organizers?",["Learners have different intelligences and learning preferences","Students get bored of one colour","To make lessons longer","Only one type is allowed"],0,"Narrative for story lovers, diagrams for visual learners."],
+["Ausubel became a psychiatrist and earned a doctorate in…",["developmental psychology from Columbia University","physics from Harvard","education from Stanford","linguistics from Oxford"],0,"Lecture background slide."]]}
+);})();
+
+APP.subjects.push({key:"pec",code:"PEC 111",short:"Adolescence",name:"The Child and Adolescent Learners and Learning Principles",priority:2,date:"2026-12-05",when:"Sat 5 Dec · 4–8 pm Vientiane",format:"50 points, likely 50 multiple-choice items",mock:{n:50,min:50},
+eval:[
+"**Covered here:** Modules 1 to 3, as you chose. The CIT rule is 'the first two or three modules', and Modules 1 and 2 had graded activities.",
+"**Module 1:** the slides (domains, nature and nurture, stages, Havighurst, global perspectives) plus the two readings (theories of development, science of learning).",
+"**Module 2:** biological development slides and the two videos (stages of growth, the Science of Teaching).",
+"**Module 3:** Piaget's four stages, grit, Positive Youth Development, the Five Cs and the classroom situations.",
+"**Question style:** no PEC 111 quiz yet, so expect definitions, slide statements and short classroom situations. The 'Situation' slides are prime exam material."],
+sets:[
+{id:"m1a",tag:"Module 1",title:"Nature, nurture and global views",notes:[
+"**UNESCO:** development through educational access and skills for the workforce. **UNICEF:** rights-based; adolescence = **10 to 19**. **WHO:** biological stages from neonatal to adolescence.",
+"**Nature (heredity):** genes shape physical traits, temperament and potential. **Nurture (environment):** family, school and culture shape the path.",
+"**Epigenetics:** development comes from continuous interaction of genes and environment; the environment regulates gene expression.",
+"**Example:** a genetic potential for intelligence needs nutrition, cognitive stimulation and quality education to be reached.",
+"**Conclusion of Module 1:** nature and nurture interact; they are not in conflict."],
+q:[
+["UNICEF defines adolescence as the period between…",["8 and 18 years","10 and 19 years","11 and 21 years","12 and 18 years"],1,"Slide 2: UNICEF's rights-based framework."],
+["Which organisation views development through educational access and skills for the workforce?",["UNESCO","UNICEF","WHO","World Bank"],0,"Slide 2."],
+["Which organisation defines development through biological stages from the neonatal period to adolescence?",["UNESCO","UNICEF","WHO","DepEd"],2,"Slide 2."],
+["UNICEF's view of child development is described as…",["rights-based","workforce-based","biological","religious"],0,"UNICEF uses a rights-based framework."],
+["Biological inheritance from parents that shapes physical traits, temperament and potential is…",["nurture","nature","epigenetics","maturation"],1,"Slide 3: nature (heredity)."],
+["Family, schooling and culture that shape a child's path are…",["nature","nurture","heredity","genotype"],1,"Slide 3: nurture (environment)."],
+["The modern view that development comes from continuous interaction between genes and environment is…",["determinism","epigenetics","behaviourism","maturationism"],1,"Slide 4."],
+["A child has a genetic predisposition for high intelligence. According to Module 1, the child reaches full potential only if…",["the genes are strong enough alone","adequate nutrition, stimulation and quality education are provided","the child joins a gifted class early","both parents are highly intelligent"],1,"Slide 4: the intellectual potential example."],
+["Module 1 concludes that development stems from…",["nature alone","nurture alone","a conflict between nature and nurture","continuous interaction between nature and nurture"],3,"Slide 19."],
+["Miguel's father says his aggression is 'in the blood; you can't change genes.' Based on Module 1, the BEST response is that…",["genes fully decide behaviour","genes and environment interact, so supportive environments can change outcomes","only the environment matters","firm punishment overrides genes"],1,"Module 1 group discussion: nature and nurture interact."],
+["A teacher says Miguel's neighbourhood decides everything, so nothing school does matters. This view is weak because it…",["ignores the role of genes and of the school environment","focuses too much on genes","is the modern view","is based on epigenetics"],0,"It treats one environment as the whole story and ignores interaction."],
+["Which response to Miguel's aggression BEST fits Module 1?",["Firmer punishment only","Accept it as genetic","Understand it as an unmet need or skill gap and build a supportive, responsive environment","Ignore it because of his neighbourhood"],2,"Build responsive, supportive environments (Slide 16)."]]},
+{id:"m1b",tag:"Module 1",title:"Stages, Havighurst and domains",notes:[
+"**Stages (Module 1 slides):** prenatal (most rapid growth) · infancy 0–2 · early childhood 2–6 · middle childhood 6–11 · adolescence 11–21.",
+"**Havighurst's developmental tasks:** early childhood: walk, talk, basic concepts · middle childhood: literacy, arithmetic, peer cooperation, morality · adolescence: emotional independence, career preparation, personal ethics.",
+"**Three domains:** biological (body, brain, motor, hormones) · cognitive (perception, attention, memory, language, reasoning) · socio-emotional (identity, regulation, relationships).",
+"**Holistic view:** the domains are interconnected. Puberty triggers cognitive and social change; bullying impairs cognitive performance.",
+"**Adolescence:** concrete → abstract thinking; identity vs role confusion; desire for autonomy."],
+q:[
+["Which period shows the most rapid growth, forming essential body structures and organs?",["Infancy","Prenatal period","Early childhood","Adolescence"],1,"Slide 6."],
+["According to the Module 1 slides, early childhood covers ages…",["0 to 2","2 to 6","6 to 11","11 to 21"],1,"Slide 6."],
+["Middle childhood (6 to 11) focuses on…",["formal schooling, peer relationships and a stable self-concept","reflexes and attachment","puberty and identity","career preparation"],0,"Slide 7."],
+["According to Module 1, adolescence covers ages…",["10 to 19","11 to 21","12 to 18","13 to 19"],1,"Slide 7 uses 11 to 21; UNICEF uses 10 to 19."],
+["Achieving emotional independence and preparing for a career are Havighurst's tasks for…",["early childhood","middle childhood","adolescence","adulthood"],2,"Slide 8."],
+["Learning literacy and arithmetic plus peer cooperation and morality are Havighurst's tasks for…",["early childhood","middle childhood","adolescence","infancy"],1,"Slide 8."],
+["Mastering walking and talking is a developmental task of…",["early childhood","middle childhood","adolescence","old age"],0,"Slide 8."],
+["Which are the three domains of development in Module 1?",["Biological, cognitive, socio-emotional","Physical, moral, spiritual","Mental, social, economic","Emotional, academic, physical"],0,"Slide 9."],
+["Perception, attention, memory, language and reasoning belong to the…",["biological domain","cognitive domain","socio-emotional domain","moral domain"],1,"Slide 11."],
+["Hormonal puberty changes and nervous system maturation belong to the…",["biological domain","cognitive domain","socio-emotional domain","moral domain"],0,"Slide 10."],
+["A bullied student starts failing tests. This BEST shows that…",["the cognitive domain works alone","the domains are interconnected","bullying affects only feelings","the student lacks ability"],1,"Slides 13–14: socio-emotional stress impairs cognitive performance."],
+["Adolescents navigating 'identity versus role confusion' belongs to which domain?",["Biological","Cognitive","Socio-emotional","Moral"],2,"Slide 12."]]},
+{id:"m1c",tag:"Module 1",title:"Reading: theories of child development",notes:[
+"**Continuous change:** skills grow gradually. **Discontinuous change:** leaps separated by calm periods. **Stage theorists** (like Piaget) see development as discontinuous.",
+"**Piaget:** four stages in a fixed order; preoperational children lack reversibility and conservation; egocentrism (three-mountain task); animism.",
+"**Erikson:** 8 psychosocial stages, each with a crisis; ages 5–6 = initiative vs guilt; virtue = purpose. The first three virtues: hope, will, purpose.",
+"**Vygotsky:** sociocultural theory; language is the main tool of thought; **ZPD** = gap between what a child does alone and with help; **scaffolding** (the bicycle example); private speech.",
+"**Piaget vs Vygotsky:** Piaget: development comes before learning; language follows thought. Vygotsky: learning leads development; language drives thinking; adults guide."],
+q:[
+["Psychologists who see children becoming gradually more skilled view development as…",["continuous","discontinuous","stage-based","genetic"],0,"Lu and Ooi (2024)."],
+["Stage theorists such as Piaget tend to see development as…",["continuous","discontinuous, in leaps","random","purely environmental"],1,"Lu and Ooi (2024)."],
+["In the three-mountain task, young children choose their own view as the doll's view. This shows…",["conservation","egocentrism","reversibility","classification"],1,"Preoperational egocentrism."],
+["A preoperational child doesn't realise that if A = B, then B = A. This is a lack of…",["object permanence","reversibility","symbolic thought","attachment"],1,"Irreversibility of thinking."],
+["A child says the sun follows him when he walks. This is…",["animism","conservation","seriation","hypothetico-deductive reasoning"],0,"Preoperational thinking."],
+["Erikson's theory is called…",["cognitive development theory","psychosocial development theory","sociocultural theory","operant conditioning"],1,"Eight psychosocial stages."],
+["How many stages are in Erikson's theory?",["Four","Six","Eight","Ten"],2,"Eight stages, each with a crisis."],
+["Children aged about 5 to 6 face which Erikson crisis?",["Trust vs mistrust","Initiative vs guilt","Industry vs inferiority","Identity vs role confusion"],1,"Successful resolution gives the virtue of purpose."],
+["In Vygotsky's theory, the gap between what a child can do alone and with guidance is the…",["schema","zone of proximal development","conservation gap","identity crisis"],1,"ZPD."],
+["A parent holds the bicycle, then lets go bit by bit until the child rides alone. Vygotsky calls this…",["scaffolding","assimilation","conditioning","egocentrism"],0,"Support that is gradually removed."],
+["A child talks to herself while solving a puzzle, using questions an adult once asked her. Vygotsky calls this…",["egocentric speech with no purpose","private speech showing internalisation","echolalia","rote memory"],1,"Social guidance becomes inner thinking."],
+["According to Vygotsky, the main tool for children's mental development is…",["rewards","language","heredity","punishment"],1,"Language mediates thought."],
+["Which statement correctly contrasts Piaget and Vygotsky?",["Piaget: learning leads development; Vygotsky: development leads learning","Piaget: development comes before learning; Vygotsky: learning leads development","Both say language plays no role","Both deny that children are active learners"],1,"Both agree children are active learners."],
+["Piaget's theory has four stages, while Erikson's has…",["three","six","eight","ten"],2,"Lu and Ooi compare 4 vs 8 stages."]]},
+{id:"m1d",tag:"Module 1",title:"Reading: the science of learning",notes:[
+"**Darling-Hammond, Flook, Cook-Harvey, Barron and Osher (2020)**, Applied Developmental Science.",
+"**Key insight:** the brain is **malleable**; development is **experience-dependent**. Emotions can trigger or block learning.",
+"**Whole child:** physical, cognitive and affective development interact; children need differentiated support.",
+"**Four principles of practice:** supportive environmental conditions (relationships, belonging, safety) · productive instructional strategies · social and emotional learning · integrated system of supports (MTSS: Tier 1 all, Tier 2 some, Tier 3 intensive).",
+"**Adversity:** adverse childhood experiences and toxic stress call for trauma-sensitive schools.",
+"**Conclusion:** rethink 'factory-model' schools built on standardisation and weak relationships."],
+q:[
+["Darling-Hammond and colleagues (2020) describe brain development as…",["fixed by age 3","experience-dependent and malleable","decided only by genes","finished by adolescence"],1,"Key insight of the science of learning and development."],
+["According to the reading, emotions…",["have no effect on learning","can trigger or block learning","only affect young children","matter only in arts subjects"],1,"Emotions shape attention, memory and transfer."],
+["Which is one of the four principles of practice in the reading?",["Supportive environmental conditions that foster relationships and community","Strict standardised testing","Ability grouping in all subjects","Longer school days"],0,"The others: productive instruction, SEL, integrated supports."],
+["A school gives all students strong teaching, some students small-group help, and a few intensive support. This is…",["a multi-tiered system of supports","a deficit model","a factory model","tracking"],0,"MTSS: Tier 1, 2 and 3."],
+["Abuse, neglect, food insecurity and loss of a parent are examples of…",["adverse childhood experiences","developmental tasks","the Five Cs","learning styles"],0,"ACEs can cause toxic stress."],
+["The reading criticises schools designed on a 'factory model' because they…",["valued relationships too much","privileged standardisation and minimised relationships","used too much technology","gave students too much choice"],1,"Conclusion of the article."],
+["Teaching growth mindset, self-efficacy and executive function falls under which principle?",["Social and emotional development","Supportive environment","System of supports","Productive instructional strategies"],0,"Skills, habits and mindsets."],
+["According to the reading, who is responsible for applying this knowledge at scale?",["Teachers alone","Principals alone","Teachers, leaders and policy together, with preparation, curriculum and resources","Parents alone"],2,"It cannot be the responsibility of teachers and principals alone."]]},
+{id:"m2a",tag:"Module 2",title:"Principles of physical growth",notes:[
+"**Biological development:** systematic physical and neurological changes; timing follows a genetic blueprint; the environment shapes the outcome.",
+"**Cephalocaudal:** head downward (neck control before walking). **Proximodistal:** centre outward (arms before fingers). **Maturation rate:** predictable order, individual timing.",
+"**Gross motor:** large muscles (run, jump, climb). **Fine motor:** small hand muscles (crayons, scissors), the foundation for writing.",
+"**Nature vs nurture (Slide 17):** genes set potential; the environment decides how much becomes achievement. Teachers are 'architects' of that environment."],
+q:[
+["Growth that proceeds from the head downward is the…",["proximodistal principle","cephalocaudal principle","maturation rate principle","conservation principle"],1,"Head to tail."],
+["An infant controls head and neck before learning to walk. This shows the…",["proximodistal principle","cephalocaudal principle","maturation rate principle","fine motor principle"],1,"Growth goes from the head down."],
+["A child can swing the whole arm well but struggles to cut along a line with scissors. Which principle explains this?",["Cephalocaudal","Proximodistal","Object permanence","Synaptic pruning"],1,"Control develops from the centre outward."],
+["Two Year 1 pupils of the same age differ greatly in handwriting control. The BEST explanation is…",["one is lazier","maturation rate varies between children","the teacher favours one","handwriting is purely genetic"],1,"Same order, different timing."],
+["Running, jumping and climbing are…",["fine motor skills","gross motor skills","reflexes","cognitive skills"],1,"Large muscles."],
+["Using crayons and scissors builds…",["gross motor skills","fine motor skills, the foundation for writing","reflexes","balance only"],1,"Slide 6."],
+["Biological development is BEST defined as…",["changes in moral reasoning","systematic physical and neurological changes as a child grows","learning to read and write","changes in friendships"],1,"Slide 2."],
+["'Teachers are architects of the learning environment' BEST reflects which idea?",["Development is purely genetic","The environment helps genetic potential become actual achievement","Intelligence is fixed","Only parents shape development"],1,"Slide 17."],
+["Gross motor skills usually develop before fine motor skills because of the…",["cephalocaudal principle","proximodistal principle","law of effect","conservation principle"],1,"Centre outward: large movements first."],
+["Which is TRUE about the maturation rate principle?",["All children reach milestones at the same age","The pattern is predictable, but timing varies","Children skip stages if they are bright","Timing is set by the school"],1,"Slide 3."]]},
+{id:"m2b",tag:"Module 2",title:"Stages of physical development",notes:[
+"**Prenatal:** germinal (cell division, implantation) → embryonic (vital organs form) → fetal (growth and refinement).",
+"**Infancy (0–2):** reflexes → purposeful actions; sit, crawl, stand by 1; walk steadily, grasp small objects, feed themselves by 2.",
+"**Early childhood (3–6):** better balance and coordination; hand control with crayons and scissors; body leaner.",
+"**Middle childhood (7–11):** steady, predictable growth; strength, speed, endurance; ready for organised sports and teamwork.",
+"**Adolescence:** hormonal shifts trigger rapid change; affects energy, self-awareness and focus."],
+q:[
+["What is the correct order of prenatal development?",["Embryonic, germinal, fetal","Fetal, embryonic, germinal","Germinal, embryonic, fetal","Germinal, fetal, embryonic"],2,"Slide 4."],
+["The prenatal period when vital organs and body systems form is the…",["germinal period","embryonic period","fetal period","neonatal period"],1,"Slide 4."],
+["Rapid cell division and implantation happen in the…",["germinal period","embryonic period","fetal period","infancy"],0,"Slide 4."],
+["By about age 1, most infants can…",["write their name","sit, crawl and stand","ride a bicycle","play organised sports"],1,"Slide 5."],
+["Infancy is marked by a move from…",["play to work","reflexes to purposeful actions","logic to abstraction","dependence to independence"],1,"Slide 5."],
+["Better balance, hopping, catching and using crayons describe…",["infancy","early childhood","middle childhood","adolescence"],1,"Slide 6."],
+["Steady, predictable growth with more strength and endurance, ready for organised sports, describes…",["early childhood","middle childhood","adolescence","infancy"],1,"Slide 7."],
+["According to Slide 8, hormonal shifts in adolescence affect students'…",["energy levels, self-awareness and focus","handwriting only","reflexes","object permanence"],0,"Slide 8."],
+["Which stage is the age of pretend play and constant 'why?' questions, according to Video 1?",["Infancy","Preschool (early childhood)","Middle childhood","Adolescence"],1,"Video 1."],
+["Why is understanding physical development important for a teacher?",["It helps plan activities that fit students' motor, energy and readiness levels","It replaces the need for lesson plans","It lets teachers diagnose disorders","It matters only for PE teachers"],0,"The Module 2 reflection question."]]},
+{id:"m2c",tag:"Module 2",title:"Brain, sleep and teaching each stage",notes:[
+"**Brain size:** about **80% of adult size by age 3**.",
+"**Synaptic pruning:** unused connections removed so used pathways get faster: use it or lose it. **Neuroplasticity:** the brain rewires through practice.",
+"**Sleep (about 10 hours):** memory consolidation and physical recovery.",
+"**Early childhood:** active play, sensory materials (clay, sand, water), social play, simple routines. **Middle childhood:** hands-on materials, structured problem-solving, group projects, achievable challenges (industry). **Adolescents:** abstract problems, identity exploration, safe risk-taking, emotional support.",
+"**Situations:** age-4 restlessness → movement breaks about every 20 minutes · body image → private check-ins, praise inner strengths · groggy students → low-pressure warm-ups first.",
+"**Adapt, Observe, Support:** adapt to the stage · observe for delays and refer early · support the whole child."],
+q:[
+["By age 3, a child's brain has reached about what percentage of adult size?",["25%","50%","80%","100%"],2,"Slide 9."],
+["The brain removing weak or unused connections so used pathways work better is…",["neuroplasticity","synaptic pruning","myelination","conservation"],1,"Use it or lose it."],
+["The brain's ability to rewire itself through practice and experience is…",["neuroplasticity","synaptic pruning","maturation","egocentrism"],0,"Slide 9."],
+["About how many hours of sleep does Slide 9 recommend for memory consolidation?",["6","8","10","12"],2,"About 10 hours."],
+["Sleep matters for learning mainly because it supports…",["synaptic pruning only","memory consolidation and physical recovery","growth from head to toe","puberty"],1,"Slide 9."],
+["A 4-year-old can't sit still during a long story. The MOST appropriate response is to…",["discipline the child","add short movement breaks and transitions","make the story longer to build patience","send the child out"],1,"Slide 12: restlessness is a need for movement."],
+["How often does Slide 12 suggest movement breaks for young children?",["Every 5 minutes","About every 20 minutes","Every hour","Only at recess"],1,"About every 20 minutes."],
+["An early-maturing student becomes self-conscious about her body. The BEST response is to…",["discuss it in front of the class","use private, respectful check-ins and normalise the change","ignore it","exempt her from all activities"],1,"Slide 14."],
+["Many students arrive groggy for the first class. The teacher should FIRST…",["give a long surprise test","open with a low-pressure, interactive warm-up","lecture on the hardest topic","report them for laziness"],1,"Slide 16."],
+["Which approach BEST suits middle childhood (7–11)?",["Abstract proofs only","Hands-on materials and structured problem-solving","Only free play","Debates on ethics"],1,"Slide 13."],
+["Which approach BEST suits adolescents?",["Sensory play with sand","Complex problems needing abstract reasoning and identity exploration","Only rote drills","Nap time"],1,"Slide 15."],
+["'Adapt, Observe, Support' means teachers should observe for…",["misbehaviour to punish","markers of developmental delay and refer early","the fastest learners only","family income"],1,"Slide 19."]]},
+{id:"m2d",tag:"Module 2",title:"Video: the Science of Teaching",notes:[
+"**Great teachers** matter more than class size, technology or uniforms.",
+"**Rob Coe:** ability grouping, unearned praise and unguided discovery of complex ideas don't work.",
+"**Roland Fryer:** teachers improve with precise instructions and regular, specific feedback.",
+"**Doug Lemov:** greet students at the door, wait for full attention, **teach for mastery** before moving on, use storytelling.",
+"**Raj Chetty:** a strong teacher for one year raised lifetime income; great kindergarten teachers build social skills that reappear in adulthood.",
+"**Eric Hanushek:** 10 years with top teachers ≈ 15 years of learning; with poor teachers ≈ 5."],
+q:[
+["According to the Science of Teaching video, what matters most for student learning?",["Class size","New technology","Great teachers","School uniforms"],2,"Video 2."],
+["Lemov's 'teach for mastery' means…",["move on when most students finish","make sure students get it right before moving on","give harder work only to fast students","test every lesson"],1,"Video 2."],
+["According to Hanushek, 10 years of school with poor teachers may equal how many years of learning?",["15","10","5","2"],2,"Top teachers ≈ 15 years; poor ones ≈ 5."],
+["Rob Coe found which widely used practice does NOT work?",["Specific feedback","Unearned praise","Teaching for mastery","Greeting students"],1,"Also ability grouping and unguided discovery."],
+["According to Roland Fryer, teachers improve most with…",["more holidays","precise instructions and regular, specific feedback","bigger classrooms","new devices"],1,"Video 2."],
+["Raj Chetty's research found that great kindergarten teachers…",["have no lasting effect","build social skills whose effects reappear in adulthood","only raise test scores that year","matter less than parents"],1,"Video 2."]]},
+{id:"m3a",tag:"Module 3",title:"Piaget's four stages",notes:[
+"**Jean Piaget:** Swiss psychologist; theory 1936; founder of **constructivism**. Four stages, same order, different rates.",
+"**Schema:** a mental representation stored in memory.",
+"**Sensorimotor (0–2):** senses and actions; **object permanence**.",
+"**Preoperational (2–7):** symbols, pretend play, language; **egocentrism**; animism; no conservation yet.",
+"**Concrete operational (7–11):** logic with real objects; **conservation**, **classification** (plus reversibility, seriation).",
+"**Formal operational (12+):** abstract and hypothetical thinking; **hypothetico-deductive reasoning**; planning for the future.",
+"**Developmental matching (Slide 8):** young learners → physical objects; older students → debates on social justice and ethics."],
+q:[
+["Who developed the four-stage theory of cognitive development?",["Kohlberg","Piaget","Bandura","Erikson"],1,"Jean Piaget."],
+["Piaget is regarded as the founder of…",["behaviourism","constructivism","psychoanalysis","humanism"],1,"Children actively build their own knowledge."],
+["According to Piaget, a mental representation of an object stored in memory is a…",["reflex","schema","symbol","milestone"],1,"Video, 4:10."],
+["A baby searches under a blanket for a hidden toy. This shows…",["conservation","object permanence","egocentrism","reversibility"],1,"Sensorimotor achievement."],
+["A toddler stops looking for a toy once it is covered. The child has not yet achieved…",["conservation","object permanence","classification","abstract reasoning"],1,"Slide 4."],
+["A 4-year-old believes everyone sees the same view she does. This is…",["conservation","egocentrism","classification","seriation"],1,"Preoperational stage."],
+["A toddler 'feeds' a doll with an empty spoon. This shows the beginning of…",["object permanence","symbolic function","conservation","hypothetico-deductive reasoning"],1,"One thing stands for another."],
+["A child says the water is the same amount after it's poured into a taller glass. She has mastered…",["object permanence","conservation","egocentrism","symbolic function"],1,"Concrete operational."],
+["Sorting devices into input, output and storage groups shows which concrete operational skill?",["Conservation","Classification","Egocentrism","Object permanence"],1,"Slide 6."],
+["Year 6 pupils understand fractions best with fraction strips. They are MOST likely in which stage?",["Sensorimotor","Preoperational","Concrete operational","Formal operational"],2,"Logic works with real objects."],
+["Students form a hypothesis about why their code fails and test each idea. This reflects…",["concrete operations","formal operational hypothetico-deductive reasoning","preoperational thought","sensorimotor learning"],1,"Slide 7."],
+["According to the Module 3 slides, the formal operational stage begins at about…",["age 7","age 10","age 12","age 18"],2,"Slide 3: 12 and up."],
+["Which is TRUE about Piaget's stages?",["Bright children skip stages","The order is fixed, but children move at different rates","Every child finishes each stage at the same age","There are six stages"],1,"Video, 2:17."],
+["A Grade 3 teacher introduces fractions. Which approach BEST matches the learners' stage?",["Abstract proofs","Hands-on materials like fraction strips","Debates on ethics","Lecture only"],1,"Slide 8: developmental matching."],
+["To engage older students, Slide 8 suggests…",["physical objects only","debates on complex social justice issues and ethics","nap time","rote copying"],1,"Developmental matching."]]},
+{id:"m3b",tag:"Module 3",title:"How schemas change",notes:[
+"These terms explain how children move between stages. They aren't on the Module 3 slides but are core Piaget vocabulary.",
+"**Assimilation:** fitting new information into an existing schema (a cow called 'doggy').",
+"**Accommodation:** changing the schema when new information doesn't fit ('That's a cow, not a dog').",
+"**Equilibration:** confusion (disequilibrium) → adjusting → balance (equilibrium)."],
+q:[
+["A child calls a cow 'doggy' because it has four legs. This is…",["accommodation","assimilation","conservation","seriation"],1,"Fitting new information into an existing schema."],
+["Changing an existing schema because new information doesn't fit is…",["assimilation","accommodation","egocentrism","classification"],1,"The schema itself changes."],
+["Restoring balance after confusion caused by new information is…",["equilibration","assimilation","conservation","seriation"],0,"Disequilibrium leads to equilibrium."],
+["A student is confused when her code doesn't behave as expected, then figures out why. Her confusion is called…",["equilibrium","disequilibrium","conservation","object permanence"],1,"Confusion signals that a schema needs adjusting."]]},
+{id:"m3c",tag:"Module 3",title:"Grit",notes:[
+"**Grit:** sustained perseverance and effort toward long-term goals despite setbacks; often predicts success better than intelligence measures (Angela Duckworth).",
+"**Two pillars:** perseverance of effort · consistency of interest.",
+"**Passion** keeps students engaged and resilient through complex challenges.",
+"**Filipino context:** duty to family, peer connection, spirituality and optimism, community support."],
+q:[
+["Grit is BEST defined as…",["high intelligence","sustained perseverance and passion for long-term goals despite setbacks","obedience to rules","talent in one subject"],1,"Slide 9."],
+["According to Slide 9, grit often predicts academic success…",["less than IQ","more accurately than standard intelligence measures","only in sports","only for gifted students"],1,"Slide 9."],
+["The two pillars of grit are…",["IQ and memory","perseverance of effort and consistency of interest","talent and luck","competence and caring"],1,"Slide 11."],
+["A student keeps practising for a coding contest for a year despite losing twice. She shows…",["perseverance of effort","egocentrism","object permanence","a deficit mindset"],0,"Working hard through obstacles."],
+["A student stays focused on becoming a nurse for years despite changing trends. This shows…",["consistency of interest","conservation","assimilation","behavioural engagement only"],0,"Staying focused on a long-term goal."],
+["In the Filipino context, students often channel grit through…",["duty to family","competition only","fear of punishment","individual fame"],0,"Slides 10 and 15."],
+["Which helps students stay engaged and resilient when facing complex classroom challenges?",["Deep interest and passion","Fear of failure","Strict silence","Grades alone"],0,"Slide 9."],
+["Which is a source of resilience for Filipino learners named in Module 3?",["Spirituality and optimism","Isolation","Strict grading","Ability grouping"],0,"Slide 15."]]},
+{id:"m3d",tag:"Module 3",title:"PYD, Five Cs and engagement",notes:[
+"**Positive Youth Development (PYD):** students are active participants; build on strengths and potential, not deficits.",
+"**Deficit model:** focuses on problems and weaknesses.",
+"**Five Cs:** Competence, Confidence, Connection, Character, Caring (Lerner adds Contribution).",
+"**Behavioural engagement:** attendance, participation, task completion. **Emotional engagement:** belonging, interest, positive feelings.",
+"**Boost engagement:** meaningful choices (autonomy) · praise specific effort and strategies.",
+"**Disconnected learner:** high ability but gives up → first check if the task matches the cognitive stage.",
+"**Gritty classrooms:** growth mindset, normalise errors, connect to the local community. **Teacher as facilitator:** scaffold to higher thinking; build trust and emotional safety."],
+q:[
+["Positive Youth Development views students as…",["problems to fix","active participants in their own growth","passive receivers","future workers only"],1,"Slide 12."],
+["A teacher only ever talks about what a student cannot do. This reflects the…",["PYD approach","deficit model","growth mindset","Five Cs"],1,"PYD moves away from the deficit model."],
+["A teacher opens a parent meeting with what the child does well, then areas to grow. This reflects…",["the deficit model","Positive Youth Development","behaviourism","punishment"],1,"Building on strengths."],
+["Which is NOT one of the Five Cs?",["Competence","Connection","Compliance","Caring"],2,"Competence, Confidence, Connection, Character, Caring."],
+["A student helps a struggling classmate and comforts a friend who lost a game. Which C?",["Competence","Caring","Confidence","Character"],1,"Empathy and helping others."],
+["A student admits copying code and redoes the work honestly. Which C?",["Character","Connection","Competence","Confidence"],0,"Honesty and doing what's right."],
+["A new student makes friends through a group project and feels she belongs. Which C?",["Connection","Competence","Character","Caring"],0,"Positive relationships."],
+["A student attends every class and submits every task but feels no sense of belonging. She shows…",["emotional but not behavioural engagement","behavioural but not emotional engagement","full engagement","no engagement"],1,"Slide 14."],
+["A student feels she belongs and enjoys coming to school. This shows…",["behavioural engagement","emotional engagement","object permanence","maturation"],1,"Slide 14."],
+["A teacher lets students choose their own game to code as long as it uses a loop. This boosts engagement through…",["meaningful choice (autonomy)","punishment","ability grouping","rote practice"],0,"Slide 16."],
+["Instead of 'You're so smart', a teacher says, 'You tested each part until you found the bug.' This is…",["meaningful choice","praise of specific effort and strategy","a deficit comment","developmental matching"],1,"Slide 16: builds resilience and grit."],
+["A capable student keeps giving up on challenging tasks. According to Slide 17, the teacher should FIRST…",["lower all expectations","check whether task complexity matches the student's cognitive stage","give a failing mark","move the student to a harder class"],1,"The disconnected learner."],
+["Teaching students 'I can't do it yet' and treating errors as stepping stones builds…",["a fixed mindset","a growth mindset","a deficit model","egocentrism"],1,"Slide 18."],
+["Connecting lessons to students' local community helps build…",["gritty, engaged classrooms","egocentrism","rote memory","the deficit model"],0,"Slide 18."],
+["As a facilitator, the teacher should…",["lecture only","scaffold lessons and build trust and emotional safety","avoid helping students","grade more strictly"],1,"Slide 19."]]},
+{id:"mix",tag:"Modules 1–3",title:"Classroom situations (mixed)",notes:[
+"Situation items test whether you can apply the modules, not just define terms.",
+"Pick the option that treats behaviour as a **developmental need**, supports the **whole child**, and matches the learner's **stage**.",
+"Avoid options that punish, label, ignore, or rely on one cause only (genes alone, environment alone)."],
+q:[
+["A Grade 1 pupil holds a pencil awkwardly and tires quickly when writing. Which explanation fits Module 2 BEST?",["Laziness","Fine motor skills are still developing (proximodistal growth)","A learning disability for certain","Poor parenting"],1,"Fine motor control develops after gross motor control."],
+["A Year 7 student is bullied online and her grades drop. Which Module 1 idea explains this BEST?",["Domains are interconnected","Development is purely genetic","Grades depend only on intelligence","Bullying affects only behaviour"],0,"Socio-emotional stress affects cognitive performance."],
+["A Year 8 class debates whether AI art should win competitions. This activity suits their stage because adolescents can…",["think abstractly and reason about hypothetical issues","only learn with physical objects","not yet see other viewpoints","learn only through rewards"],0,"Formal operational thinking and developmental matching."],
+["A Grade 4 teacher uses counters before writing equations with x. This applies…",["developmental matching for concrete operational learners","the deficit model","synaptic pruning","Erikson's identity crisis"],0,"Concrete materials bridge to abstract ideas."],
+["A preschooler covers her eyes and says, 'You can't see me now!' This shows…",["egocentrism","conservation","grit","classification"],0,"She assumes others see what she sees."],
+["A teacher notices a pupil far behind peers in walking and speech milestones. Under 'Adapt, Observe, Support', the teacher should…",["wait until high school","observe and refer early for assessment","punish the child","ignore it because rates differ"],1,"Early identification helps most."],
+["A 13-year-old suddenly cares a lot about how classmates see her and wants more independence. This is typical of…",["infancy","adolescence","the sensorimotor stage","middle childhood only"],1,"Identity and autonomy in adolescence."],
+["A father says his son 'just needs firmer discipline' for aggression. A Module 1 response would point out that…",["discipline alone ignores the causes and the whole child","discipline always fixes behaviour","genes decide everything","the school can do nothing"],0,"Respond to needs with a supportive environment."],
+["A student says, 'I'm just not a maths person.' Which Module 3 strategy fits BEST?",["Agree and lower the expectations","Teach growth mindset: 'not yet', and praise effort and strategy","Move the student to another subject","Ignore the comment"],1,"Gritty classrooms build growth mindset."],
+["Students seem bored with worksheets. Which Module 3 strategy would MOST likely boost engagement?",["More worksheets","Offering meaningful choices in tasks","Harsher grading","Silent work only"],1,"Autonomy through choice."],
+["Students arrive sleepy, so a teacher moves hard tasks later in the morning and teaches them why sleep matters. Which Module 2 idea is applied?",["Sleep supports memory consolidation","Cephalocaudal growth","Egocentrism","Conservation"],0,"Slides 9 and 16."],
+["Young children learn best through play with sand, clay and water because these build…",["fine motor and sensory skills","abstract reasoning","career skills","moral reasoning"],0,"Slide 11."],
+["A gifted Year 7 student quits whenever work gets hard. The teacher's FIRST step under Module 3 is to…",["praise her intelligence more","check whether the task fits her cognitive stage and challenge level","lower all demands","report her to parents"],1,"The disconnected learner."],
+["A teacher pairs a strong reader with a struggling one and gradually reduces help. This reflects…",["Vygotsky's scaffolding within the ZPD","Piaget's object permanence","the deficit model","synaptic pruning"],0,"Support that fades as the learner gains skill."],
+["Which teacher statement BEST reflects Positive Youth Development?",["'This class is the slow section.'","'He talks a lot, so he can lead our group discussion.'","'She'll never be good at science.'","'Problem students sit at the back.'"],1,"Turn strengths into roles."],
+["A child knows that rules can be changed if everyone agrees. In Module 1 terms, this child is most likely in…",["infancy","early childhood","middle childhood or later","the prenatal period"],2,"Peer cooperation and morality are middle-childhood tasks (Havighurst)."]]}
+]});
+
+APP.subjects.push({key:"ict",code:"PEC 112",short:"ICT",name:"Technology for Teaching and Learning 1",priority:3,date:"2026-12-10",when:"Thu 10 Dec · 4–8 pm Vientiane",format:"50 multiple-choice items",mock:{n:50,min:50},
+eval:[
+"**Confirmed coverage:** Modules 1 to 3. The syllabus puts the Midterm Examination right after Module 3.",
+"**Split:** the syllabus says items are spread equally, so about 17 per module.",
+"**Question style:** Dr. Balinario's Module 1 quiz mixed direct recall with one-line 'which term is this?' scenarios. He likes numbers: Stage, Domain, ISTE Standard, RA number, year.",
+"**Very likely reused:** items from your Module 1 quiz. All 25 are covered across the Module 1 sets, plus a short replay set.",
+"**Watch for:** NOT/EXCEPT items and close cousins (Internet vs Web, Blog vs Vlog vs Wiki, NETS-T vs NETS-S)."],
+sets:[
+{id:"t1",tag:"Module 1",title:"Key ICT terms",notes:[
+"**Educational technology:** technology in teaching and learning, digital and non-digital. **Instructional technology:** theory and practice of design, development, use, management and evaluation of processes and resources for learning.",
+"**Internet:** a network of networks. **World Wide Web:** the graphical environment on the Internet. **Web access:** being able to go online during a lesson.",
+"**Online tools** need the Internet; **offline tools** don't. **Multimedia:** several media used sequentially or together.",
+"**WebQuest:** teacher-structured inquiry using web sources, one or more class periods. **Flipped classroom:** web lessons at home, practice in class.",
+"**Blog:** online journal, newest post first, comments. **Vlog:** video blog. **Wiki:** editable site with limited access. **Podcast:** audio/video clip like a radio talk show. **VoIP:** voice calls over the Internet. **Google Apps:** cloud tools usable at home and school."],
+q:[
+["Which term refers to the use of technology in teaching and learning, whether digital or non-digital?",["Instructional system","Educational technology","ICT literacy","Productivity tools"],1,"Lesson 1 definition."],
+["Which term refers to the theory and practice of design, development, utilisation, management and evaluation of processes and resources for learning?",["Educational technology","Instructional technology","Digital literacy","Multimedia"],1,"Instructional technology (also a Module 1 quiz item)."],
+["What is the 'graphical environment on the Internet' for viewing text, data, sound and video?",["Web access","Internet","World Wide Web","VoIP"],2,"The Internet is the network; the Web is the graphical environment on it."],
+["The Internet is BEST described as…",["a single website","a massive network of networks","a word processor","an LMS"],1,"Lesson 1."],
+["Students can go online at any point in the lesson. This is…",["web access","multimedia","a WebQuest","a wiki"],0,"Lesson 1."],
+["Students use a tablet app downloaded at school in a barangay with no signal. The app is an example of…",["online digital tools","offline digital tools and apps","web access","Google Apps"],1,"Offline tools work without the Internet."],
+["Text, animated images, music and video clips used together in a presentation are called…",["multimedia","educational technology","software","productivity tools"],0,"Sequential or simultaneous use of several media."],
+["Mr Cruz's students research only from websites he pre-selected, in an activity lasting one class period. This is a…",["World Wide Web","WebQuest","web access","wiki"],1,"Teacher-structured, web-based inquiry."],
+["Students watch video lectures at home and use class time for exercises and discussion. This is a…",["WebQuest","flipped classroom","podcast","wiki"],1,"Reversed delivery."],
+["A class report page that every member can edit, with access limited to the class, is a…",["blog","vlog","wiki","podcast"],2,"Editable website with limited access."],
+["An online journal where new entries appear at the top and readers can comment is a…",["wiki","blog","podcast","multimedia"],1,"A blog."],
+["An audio clip on one topic, formatted like a radio talk show, is a…",["blog","podcast","vlog","wiki"],1,"Podcast."],
+["During a class suspension, a teacher holds a live voice discussion over the Internet instead of phone lines. Which technology?",["Google Apps","World Wide Web","Internet","VoIP"],3,"Voice over Internet Protocol (you missed this one in the quiz)."],
+["Class files stored online can be opened and edited from a phone at home or a school computer. Which tool?",["Google Apps","World Wide Web","Online digital tools","Web access"],0,"Cloud-based tools."],
+["Software for personal, professional or classroom productivity such as word processors and spreadsheets is called…",["productivity tools","multimedia","web access","VoIP"],0,"Lesson 1."],
+["The ability to use digital technology to access, manage, integrate, evaluate, create and communicate information is…",["ICT literacy","web access","multimedia","instructional system"],0,"ICT literacy."]]},
+{id:"t2",tag:"Module 1",title:"History of educational technology",notes:[
+"**Stone Age:** fire by rubbing stones, stone tools, canoes, star navigation. **Bronze Age:** farming, domesticated animals, permanent homes, bronze tools. **Iron Age:** iron smelting.",
+"**c. 1450:** Johannes Gutenberg's printing press. **1873:** Vienna exhibition → audio-visual education. **1956:** Bloom's Taxonomy. **1961:** microteaching (Dwight Allen, Stanford). **1966:** O.K. Moore's talking computer tutor.",
+"**Five stages:** 1 audio-visual aids (charts, maps, specimens) · 2 electronics (projectors, radio, TV) · 3 mass media and CAI · 4 individualised learning, programmed instruction, teaching machines · 5 systems approach (language labs, multimedia, computers).",
+"**Computers in education:** late 70s–early 80s programming and drill · late 80s–early 90s CBT, CD-ROM · late 90s Internet-based training · late 90s–early 2000s e-learning · late 2000s social software and open content."],
+q:[
+["Which technology was NOT developed during the Stone Age?",["Polished stone tools","Iron smelting","Fire-making by rubbing stones","Canoe building and navigation"],1,"Iron smelting belongs to the Iron Age."],
+["What key development defined the Bronze Age?",["Pictographic writing","Domestication of animals and permanent settlements","Paper as a teaching aid","Cheap iron tools"],1,"Module 1 quiz item."],
+["Who invented the printing press around 1450?",["Dwight Allen","Johannes Gutenberg","Charles Babbage","Maria Montessori"],1,"Gutenberg."],
+["The 1873 Vienna exhibition of maps, charts and textbooks marks the start of…",["programmed instruction","audio-visual education","e-learning","the systems approach"],1,"Lesson 2."],
+["Benjamin Bloom's Taxonomy of Educational Objectives appeared in…",["1946","1956","1961","1974"],1,"1956."],
+["Microteaching was developed in 1961 at Stanford by…",["O.K. Moore","Dwight Allen","Benjamin Bloom","Paul Saettler"],1,"Dwight W. Allen."],
+["Which stage of educational technology used charts, maps, models and specimens?",["Stage 1","Stage 2","Stage 3","Stage 4"],0,"Stage 1: audio-visual aids (quiz item)."],
+["Projectors, radio and television belong to which stage?",["Stage 1","Stage 2","Stage 4","Stage 5"],1,"Stage 2: electronics."],
+["Programmed learning and teaching machines appeared in which stage?",["Stage 1","Stage 2","Stage 4","Stage 5"],2,"Stage 4: individualised learning."],
+["Language laboratories, multimedia and computers belong to which stage?",["Stage 2","Stage 3","Stage 4","Stage 5"],3,"Stage 5: systems approach."],
+["How was computer use in education BEST described in the late 1990s to early 2000s?",["Formal e-learning using the internet","CD-ROM multimedia training","Social software and open resources","Programming and drill exercises"],0,"Module 1 quiz item."],
+["CD-ROM-based multimedia training describes which period?",["Late 1970s–early 1980s","Late 1980s–early 1990s","Late 1990s–early 2000s","Late 2000s"],1,"Computer-based training with multimedia."],
+["Social software and open educational content describe computers in education in the…",["late 1970s","late 1980s","late 1990s","late 2000s"],3,"Lesson 2."],
+["Programming and drill-and-practice describe computer use in the…",["late 1970s to early 1980s","late 1980s to early 1990s","late 1990s","late 2000s"],0,"The first phase."]]},
+{id:"t3",tag:"Module 1",title:"Roles of technology",notes:[
+"**Benefits:** instructional effectiveness, active learning, critical thinking, communication skills, **multisensory delivery** (more senses → interest and retention), **multicultural education** (classroom walls expand).",
+"**Four pillars (UNESCO, Delors):** learning to know, to do, to live together (harmony, unity in diversity), to be. NOT 'to compete'.",
+"**Five elements:** 1 motivation (gain attention) · 2 unique instructional capabilities (hypertext, e-portfolios) · 3 support for new approaches (cooperative learning, shared intelligence) · 4 teacher productivity · 5 information-age skills (Big Six).",
+"**Three domains:** technology as tutor (quiz key: works alongside or under the teacher's direction) · teaching tool (helps, never replaces the teacher) · learning tool.",
+"**Big Six:** task definition, information-seeking strategies, location and access, use of information, synthesis, evaluation."],
+q:[
+["Technology supports learners in developing higher-order thinking skills such as…",["memorisation only","reading basic words","critical thinking, problem-solving and creativity","following instructions without questioning"],2,"Module 1 quiz item."],
+["Which benefit is described when more senses are involved, leading to better interest and retention?",["Active learning","Critical thinking","Multisensory delivery","Multicultural education"],2,"Module 1 quiz item."],
+["Students video-call a partner school in Japan and compare festivals. Which benefit?",["Multicultural education","Multisensory delivery","Instructional effectiveness","Active learning"],0,"Classroom walls expand."],
+["Which is NOT one of the Four Pillars of Education?",["Learning to learn","Learning to live together","Learning to do","Learning to compete"],3,"Module 1 quiz item."],
+["Which pillar emphasises harmony and unity in diversity?",["Learning to know","Learning to do","Learning to live together","Learning to be"],2,"Lesson 3."],
+["Which element refers to gaining learner attention and encouraging intrinsic motivation?",["Teacher productivity","Unique instructional capabilities","Information-age skills","Motivation"],3,"Element 1 (quiz item)."],
+["Hypertext linking to information and e-portfolios that track progress illustrate which element?",["Motivation","Unique instructional capabilities","Teacher productivity","Information-age skills"],1,"Element 2."],
+["Cooperative learning and 'shared intelligence' belong to which element?",["Motivation","Support for new instructional approaches","Teacher productivity","Unique instructional capabilities"],1,"Element 3."],
+["The Big Six skills belong to which element?",["Required skills for the information age","Motivation","Teacher productivity","Unique capabilities"],0,"Element 5."],
+["As defined in the lesson, what is technology as a tutor?",["It works alongside or under the teacher's direction to support instruction","It is used only for students' own research","It replaces the teacher entirely","It is only for administrative work"],0,"Module 1 quiz key."],
+["'Technology can never replace a teacher; it facilitates and lightens the teacher's work.' This describes technology as a…",["tutor","teaching tool","learning tool","social medium"],1,"Teaching tool."],
+["Which is the correct order of the Big Six skills?",["Task definition, information-seeking strategies, location and access, use of information, synthesis, evaluation","Evaluation, synthesis, use, location, strategies, task","Search, read, write, share, test, reflect","Plan, do, check, act, review, report"],0,"Big Six order."],
+["According to Gagné, cited under motivation, the critical first event of instruction is…",["giving feedback","gaining the learner's attention","assessing performance","stating objectives"],1,"Element 1 cites Gagné."],
+["Technology used to simulate real-world problems for learners is technology as…",["context","social medium","intellectual partner","productivity tool"],0,"Technology as context."]]},
+{id:"t4",tag:"Module 1",title:"Competency standards",notes:[
+"**CHED–UNESCO (2017):** ICT Competency Standards for Philippine Pre-Service Teacher Education: **7 domains**.",
+"**Domains:** 1 Understanding ICT in Education (policies) · 2 Curriculum and Assessment · 3 Pedagogy · 4 Technology Tools · 5 Organisation and Administration · 6 Teacher Professional Learning · 7 Teacher Disposition.",
+"**DepEd Order 42, s. 2017** mandates the PPST for beginning teachers.",
+"**NETS-T:** 1 operations and concepts · 2 planning and designing learning environments · 3 teaching, learning and curriculum · 4 assessment and evaluation · 5 productivity and professional practice · **6 social, ethical, legal and human issues**.",
+"**NETS-S:** **1 creativity and innovation** · 2 communication and collaboration · 3 research and information fluency · 4 critical thinking, problem solving, decision making · **5 digital citizenship** · 6 operations and concepts."],
+q:[
+["How many domains make up the ICT Competency Standards for Philippine Pre-Service Teacher Education?",["Five","Six","Seven","Eight"],2,"Module 1 quiz item."],
+["Which domain focuses on awareness, compliance and contextualisation of ICT policies?",["Domain 4: Technology Tools","Domain 2: Curriculum and Assessment","Domain 7: Teacher Disposition","Domain 1: Understanding ICT in Education"],3,"Module 1 quiz item."],
+["Managing technology in an inclusive classroom falls under which domain?",["Domain 3: Pedagogy","Domain 4: Technology Tools","Domain 5: Organisation and Administration","Domain 7: Teacher Disposition"],2,"Domain 5."],
+["'Show positive attitude towards the use of technology tools' belongs to which domain?",["Pedagogy","Technology Tools","Teacher Professional Learning","Teacher Disposition"],3,"Domain 7."],
+["Which DepEd Order issued in 2017 mandates the PPST for beginning teachers?",["DO 36, s. 2017","DO 42, s. 2017","DO 58, s. 2017","DO 12, s. 2017"],1,"Module 1 quiz item."],
+["The ICT Competency Standards for pre-service teachers were set by CHED and…",["UNESCO","the World Bank","DICT","ISTE"],0,"CHED–UNESCO, 2017."],
+["Which ISTE standard for students lists creativity and innovation first?",["NETS-T Standard 1","NETS-S Standard 1","NETS-T Standard 3","NETS-S Standard 2"],1,"Module 1 quiz item."],
+["Under NETS-T, which standard covers social, ethical, legal and human issues?",["Standard 3","Standard 4","Standard 5","Standard 6"],3,"Module 1 quiz item."],
+["'Digital citizenship' is an ISTE standard for…",["teachers","students","administrators","parents"],1,"NETS-S Standard 5."],
+["Which is NOT one of the NETS for Students?",["Digital citizenship","Research and information fluency","Assessment and evaluation","Creativity and innovation"],2,"Assessment and evaluation is NETS-T Standard 4."],
+["'Planning and designing learning environments and experiences' is which NETS-T standard?",["Standard 1","Standard 2","Standard 4","Standard 6"],1,"NETS-T Standard 2."],
+["'Assessment and evaluation' is which NETS-T standard?",["Standard 2","Standard 3","Standard 4","Standard 5"],2,"NETS-T Standard 4."]]},
+{id:"tq",tag:"Module 1 quiz",title:"Module 1 quiz replay (selected)",notes:[
+"These are items from your real Module 1 quiz (23/25) not already covered in the other sets.",
+"Dr. Balinario often reuses quiz items in exams, so know these cold."],
+q:[
+["During the late 1990s to early 2000s, how was computer use in education best described?",["Developed into formal e-learning using the internet","Delivered via CD-ROM multimedia training","Centred on social software and open resources","Focused on programming and drill exercises"],0,"Quiz item 2."],
+["A group finishes a presentation using pre-installed design software with no internet that day. Which term applies?",["Software","Productivity tools","Online digital tools and apps","Off-line digital tools and apps"],3,"Quiz item 17."],
+["A teacher records an audio clip explaining a maths formula, formatted like a radio talk show. What is it?",["Blog","Multimedia","Podcast","Vlog"],2,"Quiz item 22."],
+["Ms Santos creates a webpage where every group member can add, revise or delete content, and only her class can access it. Which tool?",["Vlog","Blog","World Wide Web","Wiki"],3,"Quiz item 21."],
+["A teacher designs lessons using principles for creating, managing and evaluating learning resources and processes. Which term covers this?",["Technology","ICT literacy","Educational technology","Instructional technology"],3,"Quiz item 11."]]},
+{id:"t5",tag:"Module 2",title:"ICT policy and SABER",notes:[
+"**Policy:** a plan of action to guide decisions. **ICT policy covers:** telecommunications, broadcasting, the Internet.",
+"**New ICT categories:** information technology (computers, software) · telecommunication technologies (phones, radio, TV, satellite) · networking technologies (Internet, mobile, VoIP, cable, DSL, broadband).",
+"**SABER-ICT:** World Bank's Systems Assessment for Better Education Results.",
+"**8 SABER themes:** vision and planning · ICT infrastructure · teachers · skills and competencies · learning resources · EMIS · monitoring and evaluation · equity, inclusion and safety.",
+"**EMIS:** Education Management Information System."],
+q:[
+["ICT policies generally cover telecommunications, broadcasting and…",["the Internet","e-commerce","data privacy","computer literacy"],0,"Lesson 1."],
+["Mobile phones, VoIP, cable, DSL and broadband belong to which category of new ICT?",["Information technology","Telecommunication technologies","Networking technologies","Broadcasting"],2,"Networking technologies."],
+["Computers and software belong to which category?",["Information technology","Telecommunication technologies","Networking technologies","Broadcasting"],0,"Information technology."],
+["Telephone, radio, television and satellite belong to…",["information technology","telecommunication technologies","networking technologies","productivity tools"],1,"Telecommunication technologies."],
+["SABER-ICT was developed by…",["UNESCO","the World Bank","DICT","CHED"],1,"Systems Assessment for Better Education Results."],
+["How many policy themes does the SABER-ICT framework identify?",["Five","Six","Eight","Ten"],2,"Eight themes."],
+["Which SABER theme covers data privacy and pro-equity provisions?",["Vision and planning","Teachers","Equity, inclusion and safety","Monitoring and evaluation"],2,"Theme 8."],
+["Which is NOT one of the eight SABER themes?",["ICT infrastructure","Learning resources","EMIS","Cybercrime prevention"],3,"Cybercrime prevention is a law (RA 10175), not a SABER theme."],
+["A system that collects, processes, analyses and shares education data is…",["LMS","EMIS","DCP","OCEI"],1,"Education Management Information System."],
+["A plan of action to guide decisions and achieve outcomes is a…",["policy","standard","curriculum","law"],0,"Lesson 1 definition."],
+["Activity 2.1 asked how to use the eight SABER themes in designing teaching-learning activities. The theme on preparing teachers to use ICT is…",["Teachers","EMIS","Infrastructure","Vision and planning"],0,"The 'Teachers' theme."],
+["The SABER theme on devices, connectivity and electricity in schools is…",["ICT infrastructure","Learning resources","Monitoring and evaluation","Skills and competencies"],0,"ICT infrastructure."]]},
+{id:"t6",tag:"Module 2",title:"Philippine policies and laws",notes:[
+"**MTPDP 2004–2010** and the **2002 BEC**: the two documents that state ICT policy in basic education.",
+"**Arinto (2006):** policy statements reflect human development; programmes lean towards human capital.",
+"**DCP:** DepEd Computerization Program, since 1997, institutionalised 2010.",
+"**RA 10844:** DICT Act of 2015. **RA 10175:** Cybercrime Prevention Act of 2012. **RA 10173:** Data Privacy Act of 2012. **RA 11313:** Safe Spaces Act. **RA 8792:** E-Commerce Act (2000). **EO 810, s. 2009:** digital signatures.",
+"**DICT ICT4E:** PheDNET (walled garden of approved content) · eSkwela (community e-learning centres for out-of-school youth) · OCEI (open content) · eQuality.",
+"**Dr. Pitagan (DCP video):** e-learning cart with laptops, smart TV, offline hard drive and routers so resources work without Internet."],
+q:[
+["Which two documents articulate Philippine ICT policy in basic education?",["MTPDP 2004–2010 and the 2002 BEC","RA 10175 and RA 10173","DICT Act and DCP","K to 12 and MATATAG"],0,"Slides 21 to 23."],
+["Arinto (2006) observed that Philippine programmes lean towards…",["a human rights approach","a human capital approach","a constructivist approach","a behaviourist approach"],1,"Policy statements reflect human development; practice leans human capital."],
+["The DepEd Computerization Program started in 1997 and was institutionalised in…",["2002","2010","2012","2017"],1,"2010."],
+["The law that created the Department of Information and Communications Technology is…",["RA 10173","RA 10175","RA 10844","RA 8792"],2,"DICT Act of 2015."],
+["A student hacks the school's grading system. Which law most directly applies?",["RA 10175 Cybercrime Prevention Act","RA 11313 Safe Spaces Act","EO 810","RA 8484"],0,"Illegal access is a cybercrime."],
+["A teacher posts students' home addresses and grades in a public group chat. Which law is violated?",["RA 8792","RA 10173 Data Privacy Act","RA 10844","EO 810"],1,"Personal data protection."],
+["Gender-based sexual harassment online and in schools is penalised under…",["RA 11313","RA 8792","RA 10175","EO 810"],0,"Safe Spaces Act."],
+["Electronic transactions and documents are covered by…",["RA 8792 E-Commerce Act","RA 10173","RA 11313","DO 42"],0,"E-Commerce Act (2000)."],
+["The certification scheme for digital signatures was set by…",["RA 8792","EO 810, s. 2009","RA 10175","DO 42, s. 2017"],1,"Executive Order 810."],
+["The Cybercrime Prevention Act is…",["RA 10175 of 2012","RA 10173 of 2012","RA 10844 of 2015","RA 8792 of 2000"],0,"Signed 12 September 2012."],
+["Which DICT programme provides community e-learning centres for out-of-school youth?",["PheDNET","eQuality","eSkwela","OCEI"],2,"eSkwela."],
+["PheDNET is BEST described as…",["community e-learning centres","a 'walled garden' of DepEd-approved content","a digital signature scheme","a teacher competency framework"],1,"Walled garden."],
+["Why does the DCP e-learning cart include an external hard drive and routers?",["For gaming","So learning resources work even without Internet","For CCTV","To store grades only"],1,"Dr. Pitagan's video."],
+["The MTPDP 2004–2010 describes ICT as…",["a luxury for private schools","an enabler of capacity development","a replacement for teachers","a tool for entertainment"],1,"ICT as a powerful enabler."]]},
+{id:"t7",tag:"Module 2",title:"Safety issues in ICT",notes:[
+"**Two policy issue sets:** access (everyone can use the Internet) · civil liberties (expression, privacy, communication, IP).",
+"**Four global issues:** freedom of expression and censorship · privacy and security · surveillance and data retention · e-waste.",
+"**Dataveillance:** using personal information to monitor activities. **Minor misuse:** plagiarism, another's login, phones on in class, photos without permission.",
+"**Tech room rules:** adjustable chairs, anti-glare screens, no trailing wires, no overloaded sockets, no food or drinks, fire extinguishers, regular electrical checks.",
+"**Digital divide:** gaps in access and skills. **BYOD:** Bring Your Own Device (ensure equity). **e-Safety:** benefits, risks and responsibilities."],
+q:[
+["Using a person's personal information to monitor their activities is…",["data retention","dataveillance","censorship","phishing"],1,"The module spells it 'datavalliance'."],
+["Which is NOT one of the four global ICT policy issues?",["Freedom of expression and censorship","Privacy and security","E-waste","Learning poverty"],3,"The four: expression, privacy, surveillance/data retention, e-waste."],
+["Discarded computers and phones harming the environment fall under which global issue?",["E-waste","Censorship","Dataveillance","Digital divide"],0,"E-waste."],
+["The two sets of ICT policy issues are access and…",["civil liberties","e-commerce","productivity","literacy"],0,"Lesson 2."],
+["Which is a correct rule for an educational technology room?",["Keep drinks near computers","Avoid trailing wires and overloaded sockets","Block fire extinguishers","Share one password"],1,"Accident prevention."],
+["Which is a safety rule for an educational technology room?",["Store bags under computers","Keep food and drinks away from machines","Overload sockets to save space","Check equipment every five years"],1,"No food or drinks."],
+["Using a classmate's login to access a computer is classified as…",["a minor misuse of ICT","e-waste","a networking technology","data retention"],0,"Minor misuse."],
+["Gaps in access to the Internet and digital skills are called the…",["digital divide","learning poverty","human capital gap","SABER gap"],0,"Digital divide."],
+["A school lets students use their own phones and tablets in class. This is…",["One Laptop per Child","BYOD","a flipped classroom","PheDNET"],1,"Bring Your Own Device."],
+["Locking unattended equipment and never sharing passwords are rules about…",["password and access security","e-waste","ergonomics","copyright"],0,"Lesson 2 password rules."],
+["Anti-glare screens and adjustable chairs in a computer room address…",["health and ergonomics","cybercrime","data privacy","censorship"],0,"Physical safety."],
+["Which law would a teacher cite when a student is cyberbullied with threats online?",["RA 10175 Cybercrime Prevention Act","RA 8792","EO 810","RA 10844"],0,"Activity 2.2: match the risk to the law."]]},
+{id:"t8",tag:"Module 3",title:"Dale's Cone of Experience",notes:[
+"**Edgar Dale (1946):** experiences arranged by **degree of abstraction**, not difficulty.",
+"**Bands, concrete → abstract:** direct purposeful · contrived (models, mock-ups, simulations) · dramatised (role-play) · demonstrations · study trips · exhibits · TV and motion pictures · still pictures, recordings, radio · visual symbols (charts, graphs, maps) · verbal symbols (words, formulas).",
+"**8 M's:** milieu, matter, method, material, media, motivation, mastery, measurement. **Material and media** link to Dale's Cone.",
+"**Bruner:** enactive → iconic → symbolic.",
+"**Pitfalls:** one medium only · jumping to abstract too soon · staying concrete forever."],
+q:[
+["Dale's Cone of Experience arranges learning experiences according to…",["difficulty","degree of abstraction","cost","age of learners"],1,"Abstraction, not difficulty."],
+["Edgar Dale introduced the Cone of Experience in…",["1946","1956","1961","1973"],0,"1946."],
+["Which band is the most concrete?",["Demonstrations","Contrived experiences","Direct purposeful experiences","Exhibits"],2,"The base of the cone."],
+["Which band is the most abstract?",["Visual symbols","Verbal symbols","Still pictures","Demonstrations"],1,"Words and formulas."],
+["A teacher uses a cardboard clock with movable hands to teach time. Which band?",["Direct purposeful","Contrived","Dramatised","Exhibits"],1,"A mock-up of reality."],
+["Students role-play a historical event. Which band?",["Dramatised experiences","Exhibits","Verbal symbols","Study trips"],0,"Role-play."],
+["Charts, graphs, maps and diagrams belong to…",["still pictures","visual symbols","verbal symbols","exhibits"],1,"Visual symbols."],
+["Which two of the 8 M's relate directly to Dale's Cone?",["Milieu and matter","Method and motivation","Material and media","Mastery and measurement"],2,"Material and media."],
+["According to Bruner, the recommended sequence is…",["symbolic, iconic, enactive","iconic, enactive, symbolic","enactive, iconic, symbolic","enactive, symbolic, iconic"],2,"Actions, then images, then symbols."],
+["A teacher only uses hands-on activities and never moves students to abstract ideas. This is the pitfall of…",["using one medium alone","jumping to abstract too soon","staying in the concrete","overusing verbal symbols"],2,"Staying concrete limits higher thinking."],
+["Visiting a local farm to study crops is which band?",["Study trips","Exhibits","Contrived experiences","Visual symbols"],0,"Field or study trips."],
+["Watching a documentary on volcanoes is which band?",["Television and motion pictures","Verbal symbols","Direct purposeful experiences","Demonstrations"],0,"Motion pictures."],
+["Which is a criterion for choosing instructional materials in Lesson 1?",["It gives a true picture of the ideas","It is the most expensive","It is the newest gadget","It uses only text"],0,"One of the seven criteria."]]},
+{id:"t9",tag:"Module 3",title:"TPACK and SAMR",notes:[
+"**PCK:** Shulman (1986). **TPACK:** Mishra and Koehler (2006): content, pedagogy and technology knowledge together, in context.",
+"**CK** = the what · **PK** = the how · **TK** = the tools · **TCK** = how technology changes the content · **TPK** = how technology supports teaching generally.",
+"**SAMR (Ruben Puentedura):** Substitution (no functional change) · Augmentation (functional improvement) · Modification (significant redesign) · Redefinition (new, previously inconceivable tasks).",
+"**S and A** = enhancement; **M and R** = transformation.",
+"**TPACK** answers what knowledge is needed; **SAMR** answers how deeply technology changes the task.",
+"**Bloom's Digital Taxonomy:** Andrew Churches (2008). **iPadagogy Wheel:** Allan Carrington (Activity 3.2)."],
+q:[
+["TPACK was developed by…",["Puentedura","Mishra and Koehler","Heinich and Molenda","Dale"],1,"Mishra and Koehler (2006)."],
+["TPACK builds on Shulman's concept of…",["pedagogical content knowledge","programmed instruction","multiple intelligences","microteaching"],0,"PCK (1986)."],
+["In TPACK, which knowledge is 'the what'?",["PK","TK","CK","TPK"],2,"Content knowledge."],
+["In TPACK, pedagogical knowledge is…",["the what","the how","the tools","the context"],1,"Methods of teaching."],
+["Knowing how a simulation changes the way students understand a science concept is…",["PCK","TCK","TPK","CK"],1,"Technological content knowledge."],
+["The SAMR model was created by…",["Andrew Churches","Ruben Puentedura","Edgar Dale","Allan Carrington"],1,"Dr. Ruben Puentedura."],
+["Students type an essay in Word instead of handwriting it, with no other change. Which SAMR level?",["Substitution","Augmentation","Modification","Redefinition"],0,"Direct substitute, no functional change."],
+["Students type their essay in Google Docs so classmates can comment. Which SAMR level?",["Substitution","Augmentation","Modification","Redefinition"],1,"A substitute with functional improvement."],
+["Students redesign a report into an interactive multimedia presentation. Which level?",["Substitution","Augmentation","Modification","Redefinition"],2,"Significant task redesign."],
+["Students create a podcast interviewing experts abroad and publish it worldwide. Which level?",["Substitution","Augmentation","Modification","Redefinition"],3,"A previously inconceivable task."],
+["Which SAMR levels are 'transformation'?",["Substitution and augmentation","Augmentation and modification","Modification and redefinition","Substitution and redefinition"],2,"S and A enhance; M and R transform."],
+["Which statement correctly compares TPACK and SAMR?",["TPACK: what knowledge teachers need; SAMR: how deeply technology changes the task","Both measure students' grades","TPACK is about assessment only","SAMR lists teacher knowledge domains"],0,"They complement each other."],
+["Bloom's Digital Taxonomy was developed by…",["Andrew Churches","Benjamin Bloom","Ruben Puentedura","Edgar Dale"],0,"Churches (2008)."]]},
+{id:"t10",tag:"Module 3",title:"The ASSURE model",notes:[
+"**Developers:** Heinich, Molenda, Russell and Smaldino.",
+"**A**nalyse learners · **S**tate standards and objectives · **S**elect strategies, technology, media and materials · **U**tilise technology, media and materials · **R**equire learner participation · **E**valuate and revise.",
+"**Utilise = 5 Ps:** preview the materials, prepare the materials, prepare the environment, prepare the learners, provide the experience.",
+"**Evaluate and revise:** check both student achievement and the lesson's effectiveness."],
+q:[
+["Who developed the ASSURE model?",["Mishra and Koehler","Heinich, Molenda, Russell and Smaldino","Ruben Puentedura","Edgar Dale"],1,"Lesson 3."],
+["What does the first 'A' in ASSURE stand for?",["Assess outcomes","Analyse learners","Apply technology","Adapt materials"],1,"Analyse learners."],
+["Writing specific, measurable objectives is which ASSURE step?",["Analyse learners","State standards and objectives","Select strategies","Evaluate and revise"],1,"S: state standards and objectives."],
+["The 5 Ps belong to which ASSURE step?",["Analyse learners","Select strategies","Utilise technology, media and materials","Evaluate and revise"],2,"Utilise."],
+["Students practising with the materials and getting feedback is which step?",["State objectives","Require learner participation","Analyse learners","Evaluate and revise"],1,"R."],
+["Checking whether students met the objectives and whether the lesson worked is which step?",["Utilise","Require participation","Evaluate and revise","Select"],2,"E."],
+["Gathering information on learners' demographics, learning styles and prior knowledge is which step?",["Analyse learners","Select strategies","Utilise","Evaluate"],0,"A."],
+["Choosing the methods, media and materials that fit the objectives is which step?",["Select strategies, technology, media and materials","Utilise","Require participation","Analyse learners"],0,"The second S."],
+["Which is the correct order of ASSURE?",["Analyse, State, Select, Utilise, Require, Evaluate","State, Analyse, Select, Utilise, Evaluate, Require","Analyse, Select, State, Use, Review, Evaluate","Assess, Select, Set, Use, Review, Edit"],0,"A-S-S-U-R-E."],
+["ASSURE is BEST described as…",["an instructional design model for planning lessons that integrate media and technology","a law on data privacy","a learning style inventory","a competency standard"],0,"Lesson 3."]]},
+{id:"tmix",tag:"Modules 1–3",title:"Mixed scenarios (exam-style)",notes:[
+"Each scenario hides one key term. Find the clue word first: 'edit together' → wiki, 'no internet' → offline, 'redesign' → modification, 'mock-up' → contrived.",
+"For law items, match the harm: hacking or threats → RA 10175; personal data exposed → RA 10173; gender-based harassment → RA 11313."],
+q:[
+["A teacher records weekly video diaries of her class garden project and posts them online. This is a…",["blog","vlog","wiki","podcast"],1,"Video blog."],
+["Before showing a video, the teacher watches it herself, checks the projector and tells students what to look for. Which ASSURE step?",["Analyse learners","Utilise technology, media and materials","Evaluate and revise","State objectives"],1,"The 5 Ps."],
+["A teacher learns a new quiz app through a weekend webinar. Which ICT competency domain does this show?",["Teacher Professional Learning","Pedagogy","Technology Tools","Organisation and Administration"],0,"Domain 6."],
+["Students use digital flashcards exactly like paper ones. Which SAMR level?",["Substitution","Augmentation","Modification","Redefinition"],0,"No functional change."],
+["A Grade 4 teacher shows a real plant, then a photo, then the word 'photosynthesis'. Which idea does this follow?",["Concrete to abstract (Dale and Bruner)","SAMR redefinition","SABER themes","NETS-T Standard 6"],0,"Moving up the cone."],
+["A school's ICT plan begins with a clear statement of what it wants technology to achieve. Which SABER theme?",["Vision and planning","EMIS","Learning resources","Infrastructure"],0,"Theme 1."],
+["A teacher teaches students to cite sources and respect others online. Which NETS-S standard?",["Creativity and innovation","Digital citizenship","Research and information fluency","Technology operations"],1,"NETS-S 5."],
+["A student copies an online article and submits it as her own. This is…",["plagiarism, a minor misuse of ICT","e-waste","dataveillance","VoIP"],0,"Minor misuse."],
+["A teacher uses a spreadsheet to compute grades faster. Which element of technology's role?",["Teacher productivity","Motivation","Information-age skills","Unique instructional capabilities"],0,"Element 4."],
+["Students use a tablet to measure sound levels around school and map them online, a task impossible before. Which level?",["Augmentation","Modification","Redefinition","Substitution"],2,"A new, previously inconceivable task."],
+["Knowing which teaching strategy works best with an interactive whiteboard in general, for any subject, is…",["TPK","TCK","CK","PCK"],0,"Technological pedagogical knowledge."],
+["Which is the BEST reason to start with direct experience before abstract symbols?",["Learners build meaning from concrete experience first","Abstract words are always wrong","It is cheaper","Students prefer games"],0,"Dale's rationale."],
+["A teacher posts a screenshot of a student's private messages in the faculty group chat. Which law is MOST relevant?",["RA 10173 Data Privacy Act","RA 8792","EO 810","RA 10844"],0,"Personal information."],
+["'Learning to be' as a pillar of education is about…",["developing one's whole personality and potential","mastering tools of knowledge","acquiring work skills","living with others"],0,"Delors report."],
+["A teacher evaluates whether the online quiz tool actually helped learning and changes it for next term. Which ASSURE step?",["Evaluate and revise","Select","Require participation","Analyse"],0,"E."]]}
+]});
+
+/* ================= engine ================= */
+const $app=document.getElementById("app");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ICON={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const SUBJ=APP.subjects.slice().sort((a,b)=>a.priority-b.priority);
+const BY={};SUBJ.forEach(s=>{BY[s.key]=s;s.sets.forEach((st,si)=>st.q.forEach((q,qi)=>q.id=st.id+":"+qi))});
+const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const prog=k=>S.get("cx-"+k,{best:{},miss:{}});
+const saveProg=(k,p)=>S.set("cx-"+k,p);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const r=Math.floor(Math.random()*(i+1));[a[i],a[r]]=[a[r],a[i]]}return a};
+const starsOf=f=>f>=.9?3:f>=.75?2:f>=.5?1:0;
+const starHTML=(n,cls)=>'<span class="'+(cls||"stars")+'" aria-label="'+n+' of 3 stars">'+[0,1,2].map(i=>'<i class="'+(i<n?"on":"")+'">★</i>').join("")+'</span>';
+const qCount=s=>s.sets.reduce((a,b)=>a+b.q.length,0);
+function ring(f,label){const r=20,c=2*Math.PI*r;return '<svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="bgc" cx="24" cy="24" r="'+r+'"/><circle class="fg" cx="24" cy="24" r="'+r+'" stroke-dasharray="'+(c*f)+' '+c+'"/><text x="24" y="24">'+label+'</text></svg>'}
+function coverage(s){const p=prog(s.key);let done=0;s.sets.forEach(st=>{if(p.best[st.id]!=null)done+=st.q.length});return done/qCount(s)}
+function themed(s){$app.style.setProperty("--c","var(--"+s.key+")");$app.style.setProperty("--cs","var(--"+s.key+"-soft)")}
+function topbar(back,crumb){return '<div class="top">'+(back?'<button class="iconbtn" data-act="'+back+'" aria-label="Back">'+ICON.back+'</button>':'')+'<div class="crumb">'+esc(crumb)+'</div></div>'}
+let timerId=null;const stopTimer=()=>{if(timerId){clearInterval(timerId);timerId=null}};
+function show(html){stopTimer();$app.innerHTML='<div class="screen">'+html+'</div>';window.scrollTo(0,0)}
+
+
+/* ---------- display preferences (warm default, dim, larger text) ---------- */
+const IC2={sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'};
+function prefsBar(){const dim=document.documentElement.dataset.theme==="dim",lg=document.documentElement.dataset.size==="lg";
+ return '<div class="prefs"><button data-ui="theme" aria-pressed="'+dim+'" aria-label="Switch to '+(dim?'warm white':'dim')+' display">'+(dim?IC2.sun+'Warm':IC2.moon+'Dim')+'</button><button data-ui="size" aria-pressed="'+lg+'" aria-label="'+(lg?'Normal':'Larger')+' text">'+(lg?'A':'A+')+'</button></div>'}
+function setPref(k,v,attr){const el=document.documentElement;if(v)el.dataset[attr]=v;else delete el.dataset[attr];try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}
+ const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=el.dataset.theme==="dim"?"#1d1a16":"#f6f1e7"}
+document.addEventListener("click",e=>{const u=e.target.closest("[data-ui]");if(!u)return;e.stopPropagation();
+ if(u.dataset.ui==="theme")setPref("cx-theme",document.documentElement.dataset.theme==="dim"?null:"dim","theme");
+ else setPref("cx-size",document.documentElement.dataset.size==="lg"?null:"lg","size");
+ const p=u.closest(".prefs");if(p)p.outerHTML=prefsBar()},true);
+setPref("cx-theme",document.documentElement.dataset.theme||null,"theme");
+
+/* ---------- home ---------- */
+function home(){
+ $app.style.removeProperty("--c");
+ let h=prefsBar()+'<div class="eyebrow">Certificate in Teaching · First Wave</div><h1 style="margin-top:6px">CIT Exam Practice</h1><p class="muted" style="margin-top:8px">Short sets of exam-style questions, with quick notes before each set, instant feedback, a mistakes set and a timed mock exam. Ordered by priority.</p><div class="stack" style="margin-top:18px">';
+ SUBJ.forEach(s=>{const d=new Date(s.date+"T00:00:00"),f=coverage(s);
+  h+='<button class="card subj" data-go="'+s.key+'" style="--c:var(--'+s.key+');--cs:var(--'+s.key+'-soft)"><div class="cal"><b>'+MON[d.getMonth()]+'</b><span>'+d.getDate()+'</span></div><div style="min-width:0"><span class="prio">Priority '+s.priority+'</span><h3 style="margin-top:6px">'+esc(s.code)+' · '+esc(s.short)+'</h3><p class="muted" style="font-size:14px">'+esc(s.when)+' · '+qCount(s)+' questions</p></div>'+ring(f,Math.round(f*100)+"%")+'</button>'});
+ h+='</div><p class="footer">Progress is saved on this device only. Works offline once opened.<br>Updated '+APP.updated+'.</p>';
+ show(h);$app.onclick=null;
+}
+
+/* ---------- subject ---------- */
+function subject(k){
+ const s=BY[k];themed(s);const p=prog(k);const missN=Object.keys(p.miss).length;
+ let h=topbar("home",s.code+" · "+s.short)+'<h2>'+esc(s.name)+'</h2><p class="muted" style="margin-top:4px">'+esc(s.when)+' · '+esc(s.format)+'</p>';
+ h+='<div class="card evalbox" style="margin-top:14px"><h3>What the exam will most likely test</h3><ul>'+s.eval.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul></div>';
+ if(s.plan)h+='<details class="card evalbox" style="margin-top:12px" open><summary style="cursor:pointer;font-weight:600;font-size:17px">Cram plan: Wed to Fri</summary><ul style="margin-top:10px">'+s.plan.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul></details>';
+ h+='<div class="special" style="margin-top:12px"><button class="card" data-act="mock"><span class="pill">Timed</span><h3 style="margin-top:6px">Mock exam</h3><p class="muted" style="font-size:14px">'+s.mock.n+' mixed questions · '+s.mock.min+' minutes'+(p.mock!=null?' · best '+p.mock+'%':'')+'</p></button>'+
+  '<button class="card" data-act="miss"'+(missN?'':' disabled')+'><span class="pill">Mistakes</span><h3 style="margin-top:6px">Retry missed</h3><p class="muted" style="font-size:14px">'+(missN?missN+' question'+(missN>1?'s':'')+' to fix':'Nothing missed yet')+'</p></button></div>';
+ h+='<h3 style="margin:22px 0 10px">Sets</h3><div class="stack">';
+ s.sets.forEach((st,i)=>{const b=p.best[st.id];
+  h+='<button class="card setrow" data-set="'+i+'"><div style="min-width:0"><div class="eyebrow">'+esc(st.tag)+' · '+st.q.length+' questions</div><h3 style="margin-top:4px">'+esc(st.title)+'</h3>'+(b!=null?'<div class="bar" style="margin-top:8px"><i style="width:'+Math.round(b*100)+'%"></i></div>':'')+'</div><div style="text-align:right">'+starHTML(b!=null?starsOf(b):0)+'<div class="muted" style="font:600 12px var(--mono);margin-top:4px">'+(b!=null?Math.round(b*100)+'%':'New')+'</div></div></button>'});
+ h+='</div>';
+ show(h);
+ $app.onclick=e=>{const a=e.target.closest("[data-act]"),st=e.target.closest("[data-set]");
+  if(a){if(a.dataset.act==="home"){location.hash="";home()}else if(a.dataset.act==="mock")startMock(k);else if(a.dataset.act==="miss"&&missN)startMiss(k)}
+  else if(st)notes(k,+st.dataset.set)};
+}
+
+/* ---------- notes ---------- */
+function notes(k,i){
+ const s=BY[k],st=s.sets[i];themed(s);
+ show(topbar("sub",s.code+" · "+st.tag)+'<div class="card notes"><div class="eyebrow">Quick notes</div><h2 style="margin-top:4px">'+esc(st.title)+'</h2><ul>'+st.notes.map(n=>'<li>'+rich(n)+'</li>').join("")+'</ul></div><div class="btnrow" style="margin-top:14px"><button class="btn" data-act="go">Start '+st.q.length+' questions</button></div>');
+ $app.onclick=e=>{const a=e.target.closest("[data-act]");if(!a)return;if(a.dataset.act==="sub")subject(k);else runSet(k,{title:st.title,tag:st.tag,items:st.q.map(q=>q),setId:st.id,feedback:true})};
+}
+
+/* ---------- runner ---------- */
+function prep(q){const fixed=q[1].map((o,j)=>/^(all of the above|none of the above)/i.test(o)?j:-1).filter(j=>j>=0);return shuffle([...q[1].keys()].filter(j=>!fixed.includes(j))).concat(fixed)}
+function runSet(k,cfg){
+ const s=BY[k];themed(s);
+ const items=cfg.shuffleItems?shuffle(cfg.items):cfg.items;
+ const orders=items.map(prep),ans=new Array(items.length).fill(null);
+ let idx=0,streak=0,end=cfg.minutes?Date.now()+cfg.minutes*60000:0;
+ const finish=()=>result(k,cfg,items,ans);
+ const draw=()=>{
+  const q=items[idx],ord=orders[idx],picked=ans[idx],locked=cfg.feedback&&picked!=null;
+  let h=topbar("quit",s.code+" · "+(cfg.tag||cfg.title));
+  h+='<div class="qhead"><span class="qnum">Question '+(idx+1)+' of '+items.length+'</span>'+(cfg.minutes?'<span class="timer" id="tm"></span>':(streak>1?'<span class="streak">🔥 '+streak+' in a row</span>':''))+'</div><div class="bar"><i style="width:'+((idx+(locked?1:0))/items.length*100)+'%"></i></div>';
+  h+='<div class="stem">'+rich(q[0])+'</div><div class="opts">';
+  ord.forEach((j,pos)=>{let cls="opt";if(locked){if(j===q[2])cls+=" right";else if(j===picked)cls+=" wrong"}else if(picked===j)cls+=" sel";
+   h+='<button class="'+cls+'" data-j="'+j+'"'+(locked?' disabled':'')+'><span class="k">'+"ABCD"[pos]+'</span><span>'+rich(q[1][j])+'</span></button>'});
+  h+='</div>';
+  if(locked)h+='<div class="fb '+(picked===q[2]?'ok':'no')+'"><b>'+(picked===q[2]?pick(["Correct!","You got it!","Exactly.","Nice work."]):'Not quite. The answer is '+"ABCD"[ord.indexOf(q[2])]+'.')+'</b>'+rich(q[3])+'</div>';
+  const last=idx===items.length-1;
+  if(cfg.feedback){if(locked)h+='<div class="next"><button class="btn wide" data-act="next">'+(last?'See score':'Next question')+'</button></div>'}
+  else h+='<div class="btnrow next"><button class="btn ghost" data-act="prev"'+(idx?'':' disabled')+'>Previous</button><button class="btn" data-act="next">'+(last?'Finish exam':'Next')+'</button></div><p class="muted" style="font-size:13px;margin-top:8px;text-align:center">'+ans.filter(a=>a!=null).length+' of '+items.length+' answered</p>';
+  $app.innerHTML='<div class="screen">'+h+'</div>';
+  if(cfg.minutes)tick();
+ };
+ const tick=()=>{const el=document.getElementById("tm");if(!el)return;const left=Math.max(0,end-Date.now());const m=Math.floor(left/60000),sec=Math.floor(left/1000)%60;el.textContent=m+":"+String(sec).padStart(2,"0");el.classList.toggle("low",left<5*60000);if(left<=0){stopTimer();finish()}};
+ if(cfg.minutes){stopTimer();timerId=setInterval(tick,1000)}
+ const choose=j=>{if(cfg.feedback&&ans[idx]!=null)return;ans[idx]=j;if(cfg.feedback){const ok=j===items[idx][2];streak=ok?streak+1:0;const p=prog(k);if(ok)delete p.miss[items[idx].id];else p.miss[items[idx].id]=1;saveProg(k,p)}draw()};
+ const next=()=>{if(cfg.feedback&&ans[idx]==null)return;if(idx<items.length-1){idx++;draw();window.scrollTo(0,0)}else{stopTimer();finish()}};
+ $app.onclick=e=>{const o=e.target.closest("[data-j]"),a=e.target.closest("[data-act]");
+  if(o&&!o.disabled)choose(+o.dataset.j);
+  else if(a){const act=a.dataset.act;if(act==="quit"){stopTimer();subject(k)}else if(act==="next")next();else if(act==="prev"&&idx){idx--;draw()}}};
+ document.onkeydown=e=>{if(!document.querySelector(".opts"))return;const m={"1":0,"2":1,"3":2,"4":3,a:0,b:1,c:2,d:3}[e.key.toLowerCase()];
+  if(m!=null&&!(e.metaKey||e.ctrlKey)){const btn=document.querySelectorAll(".opt")[m];if(btn&&!btn.disabled)btn.click()}else if(e.key==="Enter"){const n=document.querySelector('[data-act="next"]');if(n)n.click()}};
+ draw();
+}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- result ---------- */
+function result(k,cfg,items,ans){
+ stopTimer();const s=BY[k];themed(s);
+ const right=items.filter((q,i)=>ans[i]===q[2]).length,f=items.length?right/items.length:0,n=starsOf(f);
+ const p=prog(k);
+ if(cfg.setId){if(p.best[cfg.setId]==null||f>p.best[cfg.setId])p.best[cfg.setId]=f}
+ if(cfg.mock){const pc=Math.round(f*100);if(p.mock==null||pc>p.mock)p.mock=pc;items.forEach((q,i)=>{if(ans[i]===q[2])delete p.miss[q.id];else p.miss[q.id]=1})}
+ saveProg(k,p);
+ const wrong=items.map((q,i)=>[q,ans[i]]).filter(x=>x[1]!==x[0][2]);
+ let h=topbar("sub",s.code+" · "+(cfg.tag||cfg.title))+'<div class="card" style="text-align:center;padding:24px 18px"><div class="eyebrow">'+esc(cfg.title)+'</div><div class="score" style="margin-top:10px">'+right+' / '+items.length+'</div>'+starHTML(n,"big-stars")+'<p style="margin-top:8px;font-weight:600">'+(f>=.9?"Excellent. You're ready for this part.":f>=.75?"Good. Fix the few below and you're there.":f>=.5?"Getting there. Review the notes, then retry.":"Read the quick notes again, then retry this set.")+'</p></div>';
+ if(cfg.mock){const by={};items.forEach((q,i)=>{const t=q.id.split(":")[0];by[t]=by[t]||[0,0];by[t][1]++;if(ans[i]===q[2])by[t][0]++});
+  h+='<h3 style="margin:20px 0 10px">By set</h3><div class="stack">'+s.sets.filter(st=>by[st.id]).map(st=>{const b=by[st.id];return '<div class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="font-weight:600">'+esc(st.title)+'</span><span class="qnum">'+b[0]+'/'+b[1]+'</span></div><div class="bar" style="margin-top:8px"><i style="width:'+(b[0]/b[1]*100)+'%"></i></div></div>'}).join("")+'</div>'}
+ h+='<div class="btnrow" style="margin-top:16px"><button class="btn" data-act="again">'+(cfg.mock?'New mock exam':'Try again')+'</button><button class="btn ghost" data-act="sub">Back to sets</button></div>';
+ if(wrong.length)h+='<h3 style="margin:22px 0 10px">Review what you missed</h3><div class="review">'+wrong.map(([q,a])=>'<div class="card"><div class="q">'+rich(q[0])+'</div>'+(a!=null?'<div class="a">You chose: '+rich(q[1][a])+'</div>':'<div class="a">Not answered</div>')+'<div class="a">Answer: <span>'+rich(q[1][q[2]])+'</span></div><div class="y">'+rich(q[3])+'</div></div>').join("")+'</div>';
+ show(h);
+ $app.onclick=e=>{const a=e.target.closest("[data-act]");if(!a)return;if(a.dataset.act==="sub")subject(k);else if(a.dataset.act==="again"){if(cfg.mock)startMock(k);else if(cfg.miss)startMiss(k);else{const i=s.sets.findIndex(x=>x.id===cfg.setId);runSet(k,{title:cfg.title,tag:cfg.tag,items:s.sets[i].q,setId:cfg.setId,feedback:true})}}};
+}
+
+/* ---------- mock and mistakes ---------- */
+function startMock(k){
+ const s=BY[k],total=qCount(s),n=Math.min(s.mock.n,total);
+ let picked=[];s.sets.forEach(st=>{const share=Math.max(1,Math.round(n*st.q.length/total));picked=picked.concat(shuffle(st.q).slice(0,share))});
+ picked=shuffle(picked).slice(0,n);
+ runSet(k,{title:"Mock exam",tag:"Mock exam",items:picked,mock:true,feedback:false,minutes:s.mock.min});
+}
+function startMiss(k){
+ const s=BY[k],p=prog(k),all=[];s.sets.forEach(st=>st.q.forEach(q=>{if(p.miss[q.id])all.push(q)}));
+ if(!all.length){subject(k);return}
+ runSet(k,{title:"Retry missed",tag:"Mistakes",items:all,miss:true,feedback:true,shuffleItems:true});
+}
+
+/* ---------- routing ---------- */
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;subject(g.dataset.go)}});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(BY[h])subject(h);else if(!h)home()});
+(()=>{const h=location.hash.slice(1);if(BY[h])subject(h);else home()})();
+
+/* ---------- offline support ---------- */
+if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
