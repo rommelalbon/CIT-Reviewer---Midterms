@@ -95,8 +95,6 @@ button{font:inherit;color:inherit}
 .opt:disabled{cursor:default}
 .fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:calc(var(--fs) - .5px)}
 .fb.ok{background:var(--good-soft)} .fb.no{background:var(--bad-soft)}
-.fb b{display:block;margin-bottom:2px}
-.fb.ok b{color:var(--good)} .fb.no b{color:var(--bad)}
 .next{margin-top:16px}
 .score{font:800 56px var(--display);line-height:1;color:var(--c)}
 .big-stars{font-size:34px;letter-spacing:6px;color:var(--soft)} .big-stars .on{color:var(--gold)}
@@ -111,6 +109,51 @@ button{font:inherit;color:inherit}
 .prefs button{height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:600 13px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .prefs button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .prefs button[aria-pressed="true"]{color:var(--ink);border-color:var(--muted)}
+
+/* ---- learning-focused question screen ---- */
+.screen.has-dock{padding-bottom:120px}
+.stem{padding:14px 16px;margin:14px -16px 16px;border-radius:14px;transition:background .2s,box-shadow .2s}
+.opt .ot{flex:1}
+.opt.dim{opacity:.62}
+.tick{margin-left:auto;padding-left:8px;font-weight:800;color:var(--good)}.tick.x{color:var(--bad)}
+.reading{box-shadow:0 0 0 3px var(--c)!important;border-color:var(--c)!important}
+.stem.reading,.notes li.reading{background:var(--cs);box-shadow:none!important}
+.notes li{border-radius:10px;padding:2px 6px;margin-left:-6px;transition:background .2s}
+.fb{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--good);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:var(--fs)}
+.fb.no{border-left-color:var(--bad)}
+.fb.ok,.fb.no{background:var(--panel)}
+.fbh{display:flex;align-items:center;gap:10px;font-weight:800;font-size:calc(var(--fs) + 1px)}
+.fbh .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--good);color:var(--onc);font-size:15px;flex:none}
+.fb.no .fbh .ic{background:var(--bad)}
+.fb.ok .fbh{color:var(--good)}.fb.no .fbh{color:var(--bad)}
+.fb p{margin-top:12px}
+.fb .lbl{display:block;font:600 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.fb .ans{font-weight:700}
+.fb .gdef{display:block;margin-top:6px;color:var(--muted)}
+.fb .chose{padding-top:10px;border-top:1px dashed var(--line)}
+.cmp{margin-top:12px}.cmp summary{cursor:pointer;font-weight:600;color:var(--muted);min-height:32px;display:flex;align-items:center}
+.cmp ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:calc(var(--fs) - 1px)}
+.retry-note{margin-top:12px;padding:9px 12px;border-radius:12px;background:var(--cs);color:var(--c);font-weight:600;font-size:14.5px}
+.tip{margin-top:12px;font-size:14.5px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(60,40,20,.08);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dock-in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dock-l,.dock-r{display:flex;gap:6px;align-items:center}
+.dbtn{height:46px;min-width:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px var(--body);color:var(--ink);cursor:pointer}
+.dbtn svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.dbtn.rate{font-family:var(--mono);min-width:58px}
+.dbtn[aria-pressed="true"]{background:var(--cs);border-color:var(--c);color:var(--c)}
+.dbtn.auto[aria-pressed="false"]{color:var(--muted)}
+.dock .btn{min-height:46px;padding:10px 18px}
+.dock .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:420px){.dbtn span{display:none}.dbtn{padding:0 10px}}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(30,22,14,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.sheet .card{max-width:480px;width:100%;margin-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+.sheet ol{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.cont{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;cursor:pointer;margin-top:14px;border:2px solid var(--c);background:var(--cs)}
+.cont .go{flex:none;width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--onc);display:grid;place-items:center}
+.cont .go svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fold summary{cursor:pointer;font-weight:600;font-size:16px;min-height:28px;display:flex;align-items:center}
+.fold ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:calc(var(--fs) - 1px)}
 .footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
 @media (prefers-reduced-motion:no-preference){.screen{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
 </style>
@@ -119,6 +162,272 @@ button{font:inherit;color:inherit}
 <div id="app" aria-live="polite"></div>
 <script>
 const APP={subjects:[],updated:"2 Dec 2026"};
+const AUDIO_HAVE=new Set(["014eeef087638a6e","017cddcf995fbb7f","01e8a5df208641bb","04036f63097f8aaf","0cd6f9009776a622","0e0b3e1c4fb733be","11b7a99433f972b8","12229d174ba2eb25","17bde3487b6cbe32","17eb23f8005970ca","1896508cea50a868","18a94094dd2fe75e","19733c3d09b93327","19eb271e005970cc","1beb2a44005970c6","1d08ebfa85efee62","1deb2d6a005970c8","1f5fe923ece726a7","256c6b23d24ccd25","320db9bfea36987f","33b537f4e8d26640","3acedcd424b72dd8","3b9ba9f989499565","3bf82ed5ff3ff165","3c08ca241d9ef596","400192749ba3f3fa","4108ea1b546ea9ab","459cbca261666b7e","48c7c1e30b32ba47","491314e5d23ce153","54b5858830ff1f8c","55cf0051a914934b","62835e52e759d166","66f113f5c13bb8dd","6ea2ff1338319871","76ef3d8c7c8ccb38","7800b605836aa42d","78465fde7605a80c","79029455e3a0e94b","798987677e7675ad","7d920e79877104a7","803b2e0d6070712f","872317d1dc87b539","87a221ae86a06fe2","8a1c25510a03c153","8ae90c3d21a651bf","8c6ae792c58b75d8","8eee3b147c8bf26e","8f3aa483a178568f","966cb32909afe92b","97201e5d60aedd07","993f50cc3dbb647a","9d3f07444fbf7ade","9f2229ff033f03db","a2909fbb3dd6f96b","ab99ef033ccae063","aba8f2ac9d238702","afb1ca9de41b0205","b62cc5023a265ebc","b938162c3fdd51fc","bf12594407778e58","c11903a4485e2076","c1984646439d5822","c36eeba0c9dfdd1c","c83853a5916afa33","c8b107223422b066","c9573aa7cf2d9071","cb177354ca87d092","cd636e446394911c","d2779878b156784e","d5b14adcd3d039b2","dc5303031959047d","dddbd4f47c8c8208","ddedc4310b87fd73","defb29b246ee4118","df1b2bcaf8fe77c2","e103ecd6d98a70f4","e2857f86bb42894a","e4ee9de6078f0990","e4ffa086562815da","e541d7f9e2abbf23","e55037a827036652","e5a05d9c28cfa5fe","e7986f3b0b7e71f3","e97215e7c8bfa08f","eecdb391459adc61","f20e1d487c8a4d6c","f59eddc018cb77fc","f7231305b24b1565","fa68a9cdb1a0a281"]);
+/* Shared by the app and the build tools: a stable id for each spoken clip. */
+(function(root){
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
+function djb(s){let h=5381;for(let i=0;i<s.length;i++){h=(Math.imul(h,33)+s.charCodeAt(i))>>>0}return h>>>0}
+function clipId(t){t=String(t);return fnv(t).toString(16).padStart(8,'0')+djb(t).toString(16).padStart(8,'0')}
+function explText(q){return 'The answer is: '+q[1][q[2]]+'. '+q[3]}
+const api={clipId,explText};
+if(typeof module!=='undefined')module.exports=api;else root.CLIP=api;
+})(this);
+/* What each answer choice means, in plain words. Shown after you answer, so you learn to tell look-alike terms apart.
+   Keys are lower case. Shared by all three subjects. */
+const GLOSS={
+/* ---- PCK 1 · Lesson 1 Metacognition ---- */
+"metacognition":"thinking about your own thinking: knowing how you learn and adjusting it",
+"person":"the person variable: knowing yourself as a learner (strengths, weaknesses, best conditions)",
+"person variable":"knowing yourself as a learner: your strengths, weaknesses and best conditions",
+"task":"the task variable: knowing what a task demands (how hard, how long, what kind of thinking)",
+"task variable":"knowing what a task demands: how hard, how long, what kind of thinking",
+"the task variable":"knowing what a task demands: how hard, how long, what kind of thinking",
+"strategy":"the strategy variable: knowing which method you're using and whether it works",
+"strategy variable":"knowing which method you're using and checking whether it works",
+"meta-attention":"knowing how to keep your focus (moving away from distractions, for example)",
+"meta-memory":"knowing which memory tricks work for you (mnemonics, chunking, spaced review)",
+"tqlr":"a listening strategy for younger pupils: Tune in, Question, Listen, Review",
+"pq4r":"a reading strategy for older students: Preview, Question, Read, Reflect, Recite, Review",
+"sq3r":"an older reading method (Survey, Question, Read, Recite, Review) that PQ4R builds on",
+"kwl":"a chart: what I Know, what I Want to know, what I Learned",
+"predicting":"asking learners what will happen next, so they think ahead actively",
+"prediction":"asking learners what will happen next, so they think ahead actively",
+"make predictions":"asking learners what will happen next, so they think ahead actively",
+"teaching transfer":"helping learners use what they learned in a new situation",
+"teach transfer":"helping learners use what they learned in a new situation",
+"transfer":"using what you learned in a new, different situation",
+"seeking help":"asking for help at the right time, after trying first yourself",
+"let students monitor learning":"pairs watch each other's thinking and point out gaps",
+"letting students monitor learning (dyads)":"pairs watch each other's thinking and point out gaps",
+"monitoring":"checking your own understanding while you learn",
+"think-pair-share":"think alone, discuss with a partner, then share with the class",
+"novice behaviour":"rushing, using one rigid method, not checking the work",
+"a novice learner":"rushes, uses one rigid method and doesn't check the work",
+"an expert learner":"understands the problem first, picks a fitting strategy and checks the work",
+"john flavell":"the psychologist who coined the term metacognition",
+"cyril houle":"adult educator: teach HOW to learn to prepare learners for the future",
+/* ---- Lesson 2 LCPs ---- */
+"nature of the learning process":"LCP 1: learning is an active, intentional process of building meaning",
+"goals of the learning process":"LCP 2: over time, with support, learners build coherent understanding",
+"construction of knowledge":"LCP 3: learners link new information to what they already know",
+"strategic thinking":"LCP 4: learners use a range of thinking and reasoning strategies to reach goals",
+"thinking about thinking":"LCP 5: higher-order strategies to plan and check your thinking (metacognition)",
+"context of learning":"LCP 6: environment, culture, technology and teaching practices shape learning",
+"context":"LCP 6: environment, culture, technology and teaching practices shape learning",
+"motivational and emotional influences":"LCP 7: emotions, beliefs and interests affect how much is learned",
+"motivational and emotional":"LCP 7: emotions, beliefs and interests affect how much is learned",
+"motivational and emotional influences on learning":"LCP 7: emotions, beliefs and interests affect how much is learned",
+"intrinsic motivation to learn":"LCP 8: curiosity, choice and personal relevance make learners want to learn",
+"intrinsic motivation":"wanting to learn for its own sake: curiosity, interest, challenge",
+"effects of motivation on effort":"LCP 9: complex skills need sustained effort, and motivation drives that effort",
+"developmental influences":"LCP 10: teaching should fit learners' physical, intellectual, emotional and social development",
+"social influences":"LCP 11: interaction and communication with others help learning",
+"social influences on learning":"LCP 11: interaction and communication with others help learning",
+"individual differences":"LCP 12: learners differ in strategies and capabilities from experience and heredity",
+"learning and diversity":"LCP 13: consider learners' language, culture and social background",
+"standards and assessment":"LCP 14: high standards plus diagnostic, process and outcome assessment",
+"cognitive and metacognitive":"LCP group with 6 principles (1 to 6)",
+"motivational and affective":"LCP group with 3 principles (7 to 9)",
+"developmental and social":"LCP group with 2 principles (10 and 11)",
+/* ---- Lesson 3 Diversity, MI, styles, exceptionalities ---- */
+"socioeconomic status":"a family's income, education and job, which affect access to resources",
+"cultural background":"the beliefs, language and customs a learner brings from home",
+"howard gardner":"psychologist who proposed Multiple Intelligences (1983)",
+"linguistic":"word smart: reading, writing, speaking",
+"verbal-linguistic":"word smart: reading, writing, speaking",
+"logical-mathematical":"number and logic smart: patterns, reasoning, problem solving",
+"mathematical":"number and logic smart: patterns, reasoning, problem solving",
+"visual-spatial":"picture smart: images, maps, drawing",
+"kinesthetic":"body smart: learning by moving and doing",
+"musical":"music smart: rhythm, melody, sound patterns",
+"interpersonal":"people smart: understanding and working with others",
+"intrapersonal":"self smart: knowing your own feelings and goals",
+"naturalist":"nature smart: noticing and classifying plants, animals and patterns in nature",
+"existential":"big-questions smart: meaning of life, existence, death",
+"visual iconic":"a visual learner who prefers pictures, films and graphics",
+"visual symbolic":"a visual learner comfortable with abstract symbols like formulas and words",
+"auditory":"learns by hearing: listening or talking things through",
+"auditory listener":"replays what was heard in the head",
+"an auditory listener":"replays what was heard in the head",
+"an auditory talker":"learns by talking ideas through with others",
+"tactile-kinesthetic":"learns hands-on by touching and moving",
+"global":"big-picture learner: visual, random, recalls faces, sees the whole first",
+"a global learner":"big-picture learner: visual, random, recalls faces, sees the whole first",
+"analytic":"step-by-step learner: sequential, logical, plans ahead, recalls names",
+"an analytic learner":"step-by-step learner: sequential, logical, plans ahead, recalls names",
+"handicap":"the disadvantage created when the environment doesn't fit a disability",
+"disability":"the measurable limitation itself (walking, hearing, learning)",
+"impairment":"loss or abnormality of a body function",
+"exceptionality":"any learner far from the average who needs adjusted teaching, including giftedness",
+"dyslexia":"difficulty with reading",
+"dyscalculia":"difficulty with numbers and maths",
+"dysgraphia":"difficulty with handwriting and written expression",
+"dyspraxia":"difficulty with movement and coordination",
+"adhd":"difficulty sustaining attention, often with hyperactivity and impulsivity",
+"autism":"differences in social communication, repetitive behaviours, strong need for routine",
+"intellectual disability":"below-average intelligence plus difficulty with daily living skills",
+"giftedness":"far above average ability; needs enrichment and challenge",
+"speech disorder":"difficulty producing speech sounds or fluent speech",
+/* ---- Lesson 4 Behaviorism ---- */
+"classical conditioning":"Pavlov: a neutral signal becomes linked to an automatic response",
+"operant conditioning":"Skinner: consequences after a behaviour make it more or less likely",
+"connectionism":"Thorndike: learning is a bond between a stimulus and a response",
+"pavlov":"Ivan Pavlov: classical conditioning (dog, bell, salivation)",
+"thorndike":"Edward Thorndike: connectionism and the laws of effect, exercise and readiness",
+"watson":"John B. Watson: behaviourism, 'dozen healthy infants', Little Albert",
+"skinner":"B. F. Skinner: operant conditioning, reinforcement and punishment",
+"b. f. skinner":"operant conditioning, reinforcement and punishment",
+"unconditioned stimulus":"something that triggers a response naturally (food)",
+"unconditioned response":"a natural, unlearned reaction (salivating at food)",
+"neutral stimulus":"a signal that causes no response yet (the bell before conditioning)",
+"conditioned stimulus":"a once-neutral signal that now triggers a response (the bell after conditioning)",
+"conditioned response":"a learned reaction to a conditioned stimulus (salivating at the bell)",
+"stimulus substitution":"another name for classical conditioning: one stimulus takes the place of another",
+"generalisation":"responding the same way to similar stimuli",
+"stimulus generalisation":"responding the same way to similar stimuli",
+"discrimination":"responding only to the exact stimulus, not to similar ones",
+"stimulus discrimination":"responding only to the exact stimulus, not to similar ones",
+"extinction":"a learned response fades because it is no longer paired or reinforced",
+"operant extinction":"a behaviour fades because it is no longer reinforced",
+"extinction (non-reinforcement)":"a behaviour fades because it is no longer reinforced",
+"spontaneous recovery":"a faded response suddenly returns after a rest period",
+"law of effect":"satisfying results strengthen a response; unpleasant results weaken it",
+"the law of effect":"satisfying results strengthen a response; unpleasant results weaken it",
+"effect":"Law of Effect: satisfying results strengthen a response",
+"law of exercise":"practice strengthens a response; disuse weakens it",
+"the law of exercise":"practice strengthens a response; disuse weakens it",
+"exercise":"Law of Exercise: practice strengthens a response",
+"law of readiness":"a learner who is ready (prepared, motivated) learns the response more strongly",
+"readiness":"Law of Readiness: being ready strengthens learning",
+"reinforcement":"anything after a behaviour that makes it more likely to happen again",
+"reinforcer":"anything that strengthens the desired response",
+"positive reinforcement":"ADD something pleasant to increase a behaviour (praise, points)",
+"negative reinforcement":"REMOVE something unpleasant to increase a behaviour (no homework if you finish)",
+"punishment":"a consequence meant to DECREASE a behaviour",
+"positive punishment":"ADD something unpleasant to decrease a behaviour (extra work)",
+"shaping":"reinforcing small steps toward a final target behaviour",
+"trial and error":"trying different responses until one works (Thorndike's cats)",
+"trial-and-error learning":"trying different responses until one works (Thorndike's cats)",
+/* ---- Lesson 5 Tolman and Bandura ---- */
+"tolman":"Edward Tolman: purposive behaviourism, cognitive maps, latent learning",
+"edward tolman":"purposive behaviourism, cognitive maps, latent learning",
+"purposive behaviorism":"Tolman: behaviour is goal-directed and involves thinking",
+"sign learning":"Tolman: learning that a sign leads to a meaningful result",
+"sign learning theory":"Tolman: learning that a sign leads to a meaningful result",
+"sign":"the new signal that becomes linked to something meaningful",
+"significate":"the already meaningful thing a sign leads to",
+"cognitive map":"a mental picture of a layout (a maze, a school)",
+"a cognitive map":"a mental picture of a layout (a maze, a school)",
+"cognitive maps":"mental pictures of a layout (a maze, a school)",
+"latent learning":"learning that happens without reward and only shows when needed",
+"intervening variables":"hidden factors between stimulus and response: expectations, needs, beliefs",
+"social learning":"Bandura: learning by watching others and the results they get",
+"social learning theory":"Bandura: learning by watching others and the results they get",
+"observational learning":"learning by watching someone else",
+"modelling":"showing a behaviour so others can copy it",
+"attention":"noticing the model or information; nothing is learned without it",
+"retention":"remembering what was observed",
+"motor reproduction":"being physically able to do what was observed",
+"reproduction":"being physically able to do what was observed",
+"motivation":"having a reason to do the behaviour",
+"bandura":"Albert Bandura: social learning theory, modelling, self-efficacy",
+/* ---- Lesson 6 Ausubel ---- */
+"ausubel":"David Ausubel: meaningful verbal learning, subsumption, advance organizers",
+"david ausubel":"meaningful verbal learning, subsumption, advance organizers",
+"meaningful learning":"linking new ideas sensibly to what the learner already knows",
+"rote learning":"memorising without understanding or connecting",
+"rote memorisation":"memorising without understanding or connecting",
+"subsumption":"fitting new information under ideas you already have",
+"derivative subsumption":"the new thing is just a new EXAMPLE of a concept you know; the concept doesn't change",
+"derivative":"the new thing is just a new example of a concept you know",
+"correlative subsumption":"the new thing makes you CHANGE or EXPAND a concept you know",
+"correlative":"the new thing makes you change or expand a concept you know",
+"superordinate learning":"learning the BIGGER category name for things you already know",
+"superordinate":"learning the bigger category name for things you already know",
+"combinatorial learning":"linking two ideas at the SAME level so each enriches the other",
+"combinatorial":"linking two ideas at the same level so each enriches the other",
+"advance organizer":"an introduction before a lesson that links new content to what learners know",
+"advance organizers":"introductions before a lesson that link new content to what learners know",
+"expository":"an advance organizer that DESCRIBES the new content",
+"narrative":"an advance organizer that presents the content as a STORY",
+"narrative organizer":"an advance organizer that presents the content as a story",
+"skimming":"an advance organizer: looking over headings and pictures first",
+"graphic":"an advance organizer that uses a visual (concept map, diagram)",
+"graphic organizer":"a visual that shows how ideas connect (concept map, Venn diagram)",
+"schema":"a mental 'folder' of related knowledge",
+/* ---- Lesson 7 IPT ---- */
+"ipt":"Information Processing Theory: the mind takes in, stores and retrieves information like a computer",
+"sensory memory":"holds what your senses take in for a split second",
+"short-term memory":"holds a few items for about 15 to 30 seconds",
+"working memory":"the mind's 'desk' where you hold and work on information",
+"long-term memory":"stores information for a long time, in a huge capacity",
+"atkinson and shiffrin":"the multi-store model: sensory memory, short-term memory, long-term memory",
+"baddeley and hitch":"working memory model: central executive, sketchpad, phonological loop, episodic buffer",
+"miller":"George Miller: short-term memory holds about 7 plus or minus 2 items",
+"george miller":"short-term memory holds about 7 plus or minus 2 items",
+"george a. miller":"short-term memory holds about 7 plus or minus 2 items",
+"chunking":"grouping items into meaningful units so you can hold more",
+"rehearsal":"repeating information to keep it in short-term memory",
+"encoding":"turning information into a form that can be stored in long-term memory",
+"retrieval":"bringing information back out of long-term memory",
+"decay":"information fades because it isn't used or reviewed",
+"interference":"other information gets in the way and pushes it out",
+"cognitive load":"how much the mind is handling at once; too much blocks learning",
+"cognitive overload":"too much at once, so short-term memory can't keep up",
+"schema activation":"connecting new learning to what learners already know",
+"procedural":"long-term memory for how to DO things (riding a bike)",
+"procedural memory":"long-term memory for how to do things (riding a bike)",
+"semantic":"long-term memory for FACTS and meanings",
+"semantic memory":"long-term memory for facts and meanings",
+"episodic":"long-term memory for personal EVENTS (your graduation day)",
+"episodic memory":"long-term memory for personal events",
+"emotional":"long-term memory for FEELINGS attached to experiences",
+"tulving":"Endel Tulving: added episodic memory",
+"endel tulving":"added episodic memory",
+"visuospatial sketchpad":"working-memory part that holds pictures and layouts",
+"phonological loop":"working-memory part that holds sounds and words",
+"episodic buffer":"working-memory part that links information with long-term memory",
+"central executive":"working-memory part that directs attention and coordinates the others",
+/* ---- Lesson 8 Gestalt and Lewin ---- */
+"gestalt":"the whole is more than the sum of its parts; we perceive organised wholes",
+"wertheimer":"Max Wertheimer: founder of Gestalt, Laws of Organization (1923)",
+"max wertheimer":"founder of Gestalt, Laws of Organization (1923)",
+"köhler":"Wolfgang Köhler: insight learning in apes",
+"wolfgang köhler":"insight learning in apes",
+"kurt lewin":"field theory: life space, valence, vector",
+"prägnanz":"we see the simplest, most regular form",
+"law of prägnanz":"we see the simplest, most regular form",
+"similarity":"things that look alike are grouped together",
+"law of similarity":"things that look alike are grouped together",
+"proximity":"things that are close together are grouped together",
+"law of proximity":"things that are close together are grouped together",
+"closure":"the mind fills in gaps to see a complete shape",
+"law of closure":"the mind fills in gaps to see a complete shape",
+"the law of closure":"the mind fills in gaps to see a complete shape",
+"common fate":"things that move or change together are seen as one group",
+"insight":"a sudden 'aha!' understanding of how the parts of a problem fit",
+"insight learning":"a sudden 'aha!' understanding of how the parts of a problem fit",
+"reorganisation":"seeing the same problem in a new way, just before insight",
+"transfer of insightful learning":"real understanding can be used on new problems",
+"life space":"Lewin: the person plus their world as THEY see it",
+"foreign hull":"Lewin: the parts of the world outside the person's life space",
+"valence":"how attractive (+) or unattractive (−) something is to a person",
+"vector":"the force or direction pulling a person toward or away from a goal",
+"boundary":"Lewin: the edge between regions of the life space",
+"region":"Lewin: an area of activity within the life space",
+"approach-approach":"choosing between TWO GOOD options",
+"approach-avoidance":"ONE goal that both attracts and scares you",
+"avoidance-avoidance":"choosing between TWO BAD options",
+"no conflict":"nothing pulls in different directions",
+/* ---- shared ---- */
+"piaget":"Jean Piaget: four stages of cognitive development",
+"jean piaget":"four stages of cognitive development",
+"lev vygotsky":"sociocultural theory, zone of proximal development, scaffolding",
+"vygotsky":"sociocultural theory, zone of proximal development, scaffolding",
+"erikson":"Erik Erikson: eight psychosocial stages",
+"bronfenbrenner":"Urie Bronfenbrenner: ecological systems around the child",
+"kohlberg":"Lawrence Kohlberg: stages of moral development"
+};
 APP.subjects.push({key:"pck",code:"PCK 1",short:"Facilitating",name:"Facilitating Learner-Centered Teaching",priority:1,date:"2026-12-04",when:"Fri 4 Dec · 4–8 pm Vientiane",format:"70 to 100 multiple-choice items",mock:{n:70,min:70},
 eval:[
 "**Certain:** Lessons 1 to 6. The syllabus puts the midterm after Module 2, and Quiz 2 already covered Lessons 5 and 6.",
@@ -1081,12 +1390,204 @@ q:[
 ["A teacher evaluates whether the online quiz tool actually helped learning and changes it for next term. Which ASSURE step?",["Evaluate and revise","Select","Require participation","Analyse"],0,"E."]]}
 ]});
 
+/* Rewritten explanations: name the clue, then explain the idea in plain words.
+   Keyed by set id and question number. Applied over the original explanations. */
+const EXPL={
+/* ---- Lesson 1 Metacognition ---- */
+"l1:0":"John Flavell coined 'metacognition' in the 1970s while studying how children keep track of their own memory. Piaget is the stages of development; Gardner is multiple intelligences.",
+"l1:1":"Meta means 'about'. So metacognition is thinking about your own thinking: noticing how you learn, then adjusting it.",
+"l1:2":"Cyril Houle, an adult-education scholar. His point: teaching HOW to learn lasts longer than teaching WHAT to learn, which is the reason metacognition matters.",
+"l1:3":"Clue: 'I understand better when I…'. The student is describing herself and her best conditions. Knowing yourself as a learner is the person variable.",
+"l1:4":"Clue: the student is describing the task ('more time and deeper reading'), not herself or her method. Judging what a task demands is the task variable.",
+"l1:5":"Two clues: 'I can easily understand…' is about herself (person), and 'narrative vs technical texts' is about the kind of material (task). So person and task together.",
+"l1:6":"Clue: she switches METHOD (diagrams, self-explanation) because the old one isn't working. Choosing and changing how you learn is the strategy variable.",
+"l1:7":"Preview, question and monitor are all methods of learning, so the teacher is building the strategy variable: knowing which approach to use and checking that it works.",
+"l1:8":"Memory strategies that work for you = meta-memory. Don't confuse it with meta-attention, which is about keeping your focus.",
+"l1:9":"Clue: young children, LISTENING to a story. TQLR (Tune in, Question, Listen, Review) is the listening strategy. PQ4R is for older students reading a chapter.",
+"l1:10":"PQ4R = Preview, Question, then the four Rs: Read, Recite, Review, Reflect. Memory trick: 'PQ, then Read it, Recite it, Review it, Reflect on it'.",
+"l1:11":"Clue: pairs watch EACH OTHER's reasoning. It's easier to spot gaps in someone else's thinking first, then in your own. That is letting students monitor learning.",
+"l1:12":"Clue: 'try on their own and show their attempt BEFORE asking'. This teaches students to know when and how to seek help, a metacognitive skill.",
+"l1:13":"Experts understand the problem before acting, choose a fitting strategy and check their work. Novices rush, stick to one method and don't check.",
+"l1:14":"Clue: she uses maths learning in a new, real situation (her allowance). Using learning outside the lesson where it was taught is transfer.",
+/* ---- Lesson 2 LCPs ---- */
+"l2:0":"There are 14 principles, grouped into 4 areas: cognitive and metacognitive (6), motivational and affective (3), developmental and social (2), individual differences (3).",
+"l2:1":"The American Psychological Association (APA) published the Learner-Centered Psychological Principles in 1997.",
+"l2:2":"The LCPs see learners as active (they build knowledge), goal-oriented (they work toward aims) and self-regulating (they manage their own learning). The opposite of passive.",
+"l2:3":"Remember the numbers 6-3-2-3: cognitive and metacognitive (6), motivational and affective (3), developmental and social (2), individual differences (3).",
+"l2:4":"Clue: starting from what students already know (sharing pizza at home) and linking fractions to it. Linking new knowledge to old knowledge is Construction of knowledge (Principle 3).",
+"l2:5":"Key words: 'intentional process of constructing meaning'. This is the very first principle, the Nature of the learning process: learning is something students actively do.",
+"l2:6":"Clues: right level of challenge, CHOICE, links to INTERESTS, CONTROL. These are what make learners want to learn for its own sake: Intrinsic motivation to learn (Principle 8).",
+"l2:7":"Selecting and monitoring your own mental operations is metacognition, which in the LCPs is Principle 5, Thinking about thinking.",
+"l2:8":"Clue: culture, technology and teaching practices are all parts of the learning environment. That is Context of learning (Principle 6).",
+"l2:9":"Clue: anxiety and embarrassment stop her learning. Emotions affecting how much is learned is Principle 7, Motivational and emotional influences.",
+"l2:10":"Clue: 'extended EFFORT'. Principle 9 links motivation to the effort complex skills need. Principle 8 is about wanting to learn; Principle 9 is about putting in the work.",
+"l2:11":"Clue: learning through INTERACTION and relationships. That is Social influences on learning (Principle 11).",
+"l2:12":"Clue: languages and cultural backgrounds. Taking these into account is Learning and diversity (Principle 13). Principle 12 is about individual strategies and abilities.",
+"l2:13":"Before = diagnostic, during = process, after = outcome. Principle 14 (Standards and assessment) asks for all three.",
+"l2:14":"Principles 7, 8 and 9 (emotions, intrinsic motivation, effort) form the motivational and affective group.",
+/* ---- Lesson 3 Diversity and MI ---- */
+"l3a:0":"The slides list four sources of diversity: socioeconomic status, cultural background, thinking and learning styles, and exceptionalities. A teacher's salary has nothing to do with learners.",
+"l3a:1":"Clue: 'a culture that values deference'. Silence may be respect, not lack of interest or ability. Read behaviour through the learner's culture before judging.",
+"l3a:2":"Howard Gardner proposed Multiple Intelligences in 1983, arguing that one IQ score is too narrow to describe intelligence.",
+"l3a:3":"Gardner says everyone has several intelligences, in different strengths, and they work together. Not one fixed intelligence, and none matters most.",
+"l3a:4":"Bodily-kinesthetic learners learn by moving and doing. Solving maths problems on paper suits logical-mathematical learners instead.",
+"l3a:5":"Cards, blanks, dictation and writing are different methods for the same words. Varying methods reinforces learning and reaches different intelligences.",
+"l3a:6":"Good readers are usually strong in words: linguistic intelligence.",
+"l3a:7":"Clue: building a PHYSICAL model with their hands. Learning by touching and doing = bodily-kinesthetic.",
+"l3a:8":"Learners differ in strategies and capabilities, so one method can't reach everyone. This is the core argument for differentiation.",
+"l3a:9":"Clue: reads OTHER people's moods and settles disagreements. Understanding others = interpersonal ('inter' = between people).",
+"l3a:10":"Clue: her OWN goals and beliefs, in a journal. Understanding yourself = intrapersonal ('intra' = within).",
+"l3a:11":"Noticing and classifying plants and insects = naturalist intelligence.",
+"l3a:12":"Big questions about life and existence = existential intelligence.",
+"l3a:13":"Different products are fine as long as they all measure the SAME objective with the SAME criteria. That keeps grading fair while giving choice.",
+/* ---- Lesson 3 styles and exceptionalities ---- */
+"l3b:0":"Visual learners come in two kinds: iconic (pictures, films) and symbolic (formulas, written words). Comfortable with formulas and words = visual symbolic.",
+"l3b:1":"Clue: needs the WHOLE picture first. That's a global learner. Analytic learners prefer to build up from the details step by step.",
+"l3b:2":"Analytic learners work step by step: sequential, logical, plan ahead, remember names. Global learners are visual, random and remember faces.",
+"l3b:3":"Clue: learns by TALKING it through. Auditory learners are either talkers (learn by discussing) or listeners (replay what they heard).",
+"l3b:4":"Disability = the limitation itself. Handicap = the disadvantage that results when the environment doesn't fit it.",
+"l3b:5":"The handicap comes from the barrier (stairs), not the student. A ramp removes the barrier, so the disadvantage disappears.",
+"l3b:6":"Clue: grip, erasing, letter spacing are all about WRITING. Dys-GRAPH-ia: 'graph' means writing.",
+"l3b:7":"Clue: balance, buttons, scissors, bike are all MOVEMENT and coordination. That's dyspraxia ('praxis' = action).",
+"l3b:8":"Clue: reads well, but numbers, graphs, money and measurement are hard. That's dyscalculia ('calc' = calculate).",
+"l3b:9":"Change HOW the student shows the answer (typing, speech-to-text), but keep grading the science. The barrier is handwriting, not science knowledge.",
+"l3b:10":"Teachers observe and refer; they don't diagnose or punish. Months of aggression needs proper assessment by the guidance counsellor first.",
+"l3b:11":"Clue: mobility + muscle control + hearing are several different disabilities at once. That is severe and multiple disabilities.",
+"l3b:12":"People-first language names the person before the condition: 'she HAS a learning disability', not 'she is learning disabled'.",
+"l3b:13":"Giftedness counts as an exceptionality because the learner is far from average and needs adjusted teaching: challenge and enrichment.",
+"l3b:14":"Autism often brings a strong need for routine. Keep routines and warn about changes in advance with a visual schedule.",
+"l3b:15":"The signs fit attention and impulse difficulties, but teachers don't label. Observe, record, and refer for assessment before anyone says ADHD.",
+/* ---- Quiz 1 replay ---- */
+"q1:0":"Different cultural readings let students compare views and question the assumptions behind them. Diversity is valuable because it builds critical thinking.",
+"q1:1":"Gardner: each person has a profile of stronger and weaker intelligences that work together. Strong maths with weaker verbal explanation fits that profile.",
+"q1:2":"Plants = naturalist. Settling others' disagreements = interpersonal. Own beliefs = intrapersonal. Meaning of life = existential.",
+"q1:3":"Animated diagrams = pictures (visual iconic). Written equations = symbols (visual symbolic). Remembers what the teacher said = auditory listener.",
+"q1:4":"A starts from the big structure = global. B starts from small details = analytic.",
+"q1:5":"Sounds and spelling = reading (dyslexia). Handwriting = writing (dysgraphia). Balance and coordination = movement (dyspraxia).",
+"q1:6":"The outcome is understanding the science, not speaking fluently. Offer another way to show it, but keep the same science criteria.",
+"q1:7":"More of the same exercises doesn't help a gifted learner. Enrichment adds depth, complexity and independent inquiry. (You missed this one in the real quiz.)",
+"q1:8":"Saying 'the autistic child' reduces the child to a diagnosis. People-first language puts the person first: 'a child with autism'.",
+"q1:9":"The fullest answer differentiates using backgrounds, abilities and needs, varies how students take part, and still keeps the same expectations for all.",
+/* ---- Lesson 4 Pavlov and Thorndike ---- */
+"l4a:0":"Ivan Pavlov's dog experiment (bell, food, salivation) is the classic example of classical conditioning.",
+"l4a:1":"In classical conditioning, a new stimulus (bell) SUBSTITUTES for the natural one (food). Hence 'stimulus substitution'.",
+"l4a:2":"Before conditioning the bell is neutral. After repeated pairing with food it triggers salivation on its own, so it becomes the CONDITIONED stimulus.",
+"l4a:3":"Food makes a dog salivate naturally, with no learning needed. Natural trigger = UNconditioned stimulus.",
+"l4a:4":"Clue: fear spreads from ONE dog to OTHER similar dogs. Responding to similar stimuli = generalisation.",
+"l4a:5":"Clue: bell again and again WITHOUT food until the response stops. The learned response fading = extinction.",
+"l4a:6":"Clue: after a REST, the response comes back. That is spontaneous recovery: extinction didn't erase the learning.",
+"l4a:7":"Clue: responds ONLY to the real bell, not similar sounds. Telling stimuli apart = discrimination (the opposite of generalisation).",
+"l4a:8":"Thorndike said learning is a CONNECTION (bond) between a stimulus and a response, so his theory is connectionism.",
+"l4a:9":"The cats tried many actions; the one that opened the box was kept and the rest dropped. That is trial-and-error learning.",
+"l4a:10":"Reviewing division first makes students READY for fractions. Law of Readiness: prepared learners learn better.",
+"l4a:11":"Clue: DAILY practice. Repetition strengthens the bond = Law of Exercise.",
+"l4a:12":"Clue: praise (a satisfying result) makes the behaviour more likely. Law of Effect.",
+"l4a:13":"Clue: not USED for months. The Law of Exercise also has a 'disuse' side: bonds weaken when they aren't practised.",
+/* ---- Lesson 4 Watson and Skinner ---- */
+"l4b:0":"John B. Watson's famous 'dozen healthy infants' claim: environment and conditioning can shape anyone. The class criticised it for ignoring nature.",
+"l4b:1":"Watson said we're born with a few reflexes and the emotions of love and rage (he also named fear). Everything else is conditioned.",
+"l4b:2":"Operant conditioning (Skinner) is about what happens AFTER a behaviour. Consequences make it more or less likely next time.",
+"l4b:3":"Skinner's key idea is reinforcement: anything that follows a behaviour and makes it stronger.",
+"l4b:4":"Extra points are ADDED and the behaviour INCREASES. Add + increase = positive reinforcement.",
+"l4b:5":"Remedial work is REMOVED and good performance INCREASES. Remove something unpleasant + increase = negative reinforcement.",
+"l4b:6":"The noises were kept going by attention. Take away the reinforcement and the behaviour fades = extinction.",
+"l4b:7":"Nagging (unpleasant) is REMOVED and on-time homework INCREASES. That's negative reinforcement, not punishment.",
+"l4b:8":"Reinforcement increases a behaviour; punishment decreases it. 'Reduce' = punishment.",
+"l4b:9":"Negative = take something away. Reinforcement = make a behaviour more likely. So: remove something unpleasant to increase a behaviour.",
+"l4b:10":"Classical: a stimulus comes BEFORE an automatic response (bell, salivation). Operant: a consequence comes AFTER a chosen behaviour (praise after reciting).",
+/* ---- Lesson 5 Tolman and Bandura ---- */
+"l5:0":"Tolman's purposive behaviorism is also called Sign Learning Theory: we learn that a sign leads to something meaningful.",
+"l5:1":"Tolman combined Gestalt ideas (the mind organises wholes) with Watson's behaviorism. That's why it's a bridge to cognitive theory.",
+"l5:2":"Sign = the new signal. Significate = the already meaningful thing it points to. The sign 'signifies' the significate.",
+"l5:3":"Tolman's core idea: behaviour is purposive (aimed at a goal), not just a mechanical response to stimuli.",
+"l5:4":"The rats learned the maze with no food but only SHOWED it once food appeared. Learning happened without reinforcement; reward only boosts performance.",
+"l5:5":"Clue: a NEW route nobody taught her. She has a mental picture of the layout: a cognitive map.",
+"l5:6":"Hidden factors between stimulus and response (expectations, needs, beliefs) are intervening variables. In the rat study, hunger was one.",
+"l5:7":"Bandura: we learn by watching others (observation), copying them (imitation) and from people who show behaviour (modelling).",
+"l5:8":"Social Learning Theory keeps reinforcement from behaviorism but adds thinking (attention, memory). So it bridges behaviorist and cognitive theories.",
+"l5:9":"You can learn something by watching it without doing it yet. Learning can occur without a change in behaviour.",
+"l5:10":"The four conditions are ARMM: Attention, Retention, Motor reproduction, Motivation. Punishment isn't one of them.",
+"l5:11":"She paid attention and remembers (retention), but can't physically do it yet. Missing condition = motor reproduction.",
+"l5:12":"Doing the extra work turned out to be enjoyable in itself. The imitated behaviour rewarded itself.",
+"l5:13":"Seeing different kinds of people succeed challenges stereotypes about who can do what.",
+/* ---- Lesson 6 Ausubel ---- */
+"l6:0":"Ausubel's famous line: the most important factor in learning is what the learner already knows. Find that out and teach from it.",
+"l6:1":"Ausubel pictures knowledge as a hierarchy: facts build concepts, concepts build principles, principles build theories.",
+"l6:2":"Meaningful learning happens when the new idea is linked sensibly to ideas the learner already has. Without that link it becomes rote learning.",
+"l6:3":"A bird's-eye view BEFORE the details is exactly what an advance organizer does: it prepares the mind's 'shelves' for the new content.",
+"l6:4":"Subsumption means fitting new information UNDER ideas you already have, like filing a new page into an existing folder.",
+"l6:5":"Clue: 'the concept stays the same'. A whale is just a new EXAMPLE of mammal. New example, unchanged concept = derivative subsumption.",
+"l6:6":"Clue: they must EXTEND their idea of mammal (some lay eggs). When the concept itself changes = correlative subsumption.",
+"l6:7":"You already use the words; now you learn the BIGGER category name 'verbs'. Learning the umbrella term = superordinate learning.",
+"l6:8":"Carrots, cabbage, squash are known; 'vegetables' is the new umbrella term above them. That's superordinate learning.",
+"l6:9":"Two ideas at the SAME level enrich each other (like plant growth and human growth). That's combinatorial learning.",
+"l6:10":"Presenting new content as a STORY = narrative advance organizer.",
+"l6:11":"An organizer that DESCRIBES or explains the new content in words = expository.",
+"l6:12":"A Venn diagram shows ideas visually (similarities and differences), so it's a graphic organizer.",
+"l6:13":"Clue: a one-page overview BEFORE the unit. That's Ausubel's advance organizer, here in graphic form.",
+/* ---- Lesson 7 IPT ---- */
+"l7:0":"George A. Miller (1956) found short-term memory holds about 7 plus or minus 2 items. That's why chunking helps.",
+"l7:1":"Atkinson and Shiffrin (1968) proposed the multi-store model: sensory memory, then short-term memory, then long-term memory.",
+"l7:2":"Sensory memory is a split-second buffer: about half a second to 3 seconds. Only what you pay attention to moves on.",
+"l7:3":"Without rehearsal, short-term memory lasts about 20 to 30 seconds. Repeating it keeps it alive longer.",
+"l7:4":"Attention is the gate: what you notice moves from sensory memory into short-term memory. Everything else is lost.",
+"l7:5":"Breaking a long number into a few meaningful groups is chunking. It fits more into short-term memory's small space.",
+"l7:6":"Ten instructions is more than short-term memory can hold (about 7 plus or minus 2). Give fewer at a time, or write them down.",
+"l7:7":"Clue: an INTERRUPTION pushes the thought out. That's interference. Decay is fading over time without use.",
+"l7:8":"Baddeley and Hitch (1974) replaced the simple short-term store with working memory: a central executive plus helpers.",
+"l7:9":"Phonological loop = sounds and words (your inner voice). Visuospatial sketchpad = pictures. Central executive = the manager.",
+"l7:10":"Personal events from your own life = episodic memory (Tulving). Facts = semantic. Skills = procedural.",
+"l7:11":"A general fact, not a personal event = semantic memory.",
+"l7:12":"IPT's four design checks are Attention, Encoding, Cognitive load and Schema activation. Reinforcement belongs to behaviorism.",
+"l7:13":"Critics say IPT is too simple and linear (one box, then the next). Real thinking runs many processes at once.",
+"l7:14":"They noticed the animations (attention worked) but the meaning was never processed into long-term memory. Weak encoding.",
+/* ---- Lesson 8 Gestalt and Lewin ---- */
+"l8:0":"Gestalt is German for 'whole' or 'configuration': a pattern whose parts only make sense together.",
+"l8:1":"Gestalt's core belief: the whole is more than the sum of its parts. This is the opposite of behaviorism, which breaks learning into small S-R bits.",
+"l8:2":"Max Wertheimer formulated the Laws of Organization in 1923: Prägnanz, Similarity, Proximity, Closure, Common fate.",
+"l8:3":"Clue: CLOSE together. Things near each other are seen as a group = proximity.",
+"l8:4":"Clue: gaps, yet you still see a circle. The mind fills in the missing parts = closure.",
+"l8:5":"Clue: moving the SAME direction together. Things that change or move together = common fate.",
+"l8:6":"Clue: same COLOUR. Things that look alike are grouped = similarity.",
+"l8:7":"Wolfgang Köhler studied insight with apes, for example a chimp stacking boxes to reach a banana after a pause.",
+"l8:8":"For Gestalt, the 'aha!' moment of understanding is its own reward. No sweets or points needed.",
+"l8:9":"He memorised the formula without seeing WHY it works, so he can't use it in a new situation. Learning without insight doesn't transfer.",
+"l8:10":"Gestalt's test of real understanding: can the learner use it in a NEW situation? Insightful learning transfers.",
+"l8:11":"Lewin's life space is the person plus their world AS THEY SEE IT right now: goals, obstacles, people.",
+"l8:12":"Valence = how attractive (+) or unattractive (−) something is. Vector = the pull toward or away from it.",
+"l8:13":"ONE goal (the contest) both attracts (wanting to join) and repels (fear of failing in public) = approach-avoidance.",
+"l8:14":"TWO unpleasant options (toothache or dentist) and you must pick one = avoidance-avoidance.",
+/* ---- drills: label-only reasons made into real explanations ---- */
+"sxa:1":"Clue: older students, a CHAPTER, and six steps (preview, question, read, reflect, recite, review). That's PQ4R. TQLR is for young children listening.",
+"sxb:0":"Clue: sorting leaves, rocks and insects. She is nature smart (naturalist), so a nature journal that classifies plants fits her best.",
+"sxb:5":"Cramped grip, poor spacing and erasing are signs of dysgraphia (writing). Let him type or answer orally, and mark his ideas rather than his handwriting.",
+"sxb:6":"Linking '3' to three objects and handling money are number skills (dyscalculia). Hands-on manipulatives and number lines make numbers concrete.",
+"sxb:7":"Scissors, buttons and riding a bike are all movement and coordination, which points to dyspraxia.",
+"sxb:12":"Clue: rhythms and tunes. He is music smart, so turning facts into a chant or song uses his strength.",
+"sxb:13":"Intellectual disability means two things together: below-average intelligence AND difficulty with daily living and social skills.",
+"sxb:14":"For a hearing impairment, sit him near the front, face him when you speak (so he can lip-read) and back up talk with visuals.",
+"sxb:15":"Films and diagrams = pictures (visual iconic). Formulas and written words = symbols (visual symbolic).",
+"sxb:16":"Can't sit still, blurts out, loses focus: signs of ADHD. Short tasks, movement breaks and clear routines help; scolding and longer lectures make it worse.",
+"sxc:12":"John B. Watson claimed the environment could turn any of a dozen healthy infants into any specialist. Critics said he ignored nature.",
+"sxe:13":"Atkinson and Shiffrin (1968) proposed the multi-store model: sensory memory, short-term memory, long-term memory. Baddeley and Hitch came later with working memory.",
+"lec:3":"Sir Marvin called classical conditioning 'stimulus substitution': the bell comes to substitute for the food.",
+"lec:4":"Pictures (a bouquet, books, a playground) brought back memories of people. That's association, the heart of classical conditioning.",
+"lec:9":"Songs and games at the start get learners ready to learn. Sir Marvin linked the motivation part of the lesson plan to Thorndike's Law of Readiness.",
+"lec:12":"A rule that is never enforced is never reinforced, so it stops working. Sir Marvin called this extinction, or non-reinforcement.",
+"lec:14":"'Do you understand?' only gets a yes. Specific questions test whether students really understood, which is what he does after each theory.",
+"csb:7":"Environment, culture, technology and teaching practices all shape learning. That is LCP 6, Context of learning.",
+"csb:8":"Using a repertoire of thinking and reasoning strategies to reach goals is LCP 4, Strategic thinking.",
+"cs:6":"Köhler's criteria 3 and 4: try a response, and if it fails, try another. Guessing and memorised steps came before the insight.",
+"cs:11":"Gestalt's core claim is that the whole is more than its parts. Seeing the structure of the problem beats memorising steps, which is the heart of the case."
+};
+(function(){APP.subjects.forEach(s=>s.sets.forEach(t=>t.q.forEach((q,i)=>{const k=t.id+":"+i;if(EXPL[k])q[3]=EXPL[k]})))})();
+
 /* ================= engine ================= */
 const $app=document.getElementById("app");
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const ICON={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const ICON={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'};
 const SUBJ=APP.subjects.slice().sort((a,b)=>a.priority-b.priority);
 const BY={};SUBJ.forEach(s=>{BY[s.key]=s;s.sets.forEach((st,si)=>st.q.forEach((q,qi)=>q.id=st.id+":"+qi))});
 const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
@@ -1105,12 +1606,19 @@ function show(html){stopTimer();$app.innerHTML='<div class="screen">'+html+'</di
 
 
 /* ---------- display preferences (warm default, dim, larger text) ---------- */
-const IC2={sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'};
+const IC2={dl:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'};
+const STANDALONE=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__bip=e;const p=document.querySelector(".prefs");if(p)p.outerHTML=prefsBar()});
+window.addEventListener("appinstalled",()=>{window.__bip=null;const p=document.querySelector(".prefs");if(p)p.outerHTML=prefsBar()});
+function installHelp(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const d=document.createElement("div");d.className="sheet";d.innerHTML='<div class="card" role="dialog" aria-label="Install the app"><h3>Install CIT Practice</h3>'+(ios?'<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>':'<ol><li>Open the browser menu (⋮ or ⋯).</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Confirm. The app opens from your home screen and works offline.</li></ol>')+'<div class="btnrow" style="margin-top:14px"><button class="btn" data-close="1">Got it</button></div></div>';
+ d.onclick=e=>{if(e.target===d||e.target.closest("[data-close]"))d.remove()};document.body.appendChild(d)}
 function prefsBar(){const dim=document.documentElement.dataset.theme==="dim",lg=document.documentElement.dataset.size==="lg";
- return '<div class="prefs"><button data-ui="theme" aria-pressed="'+dim+'" aria-label="Switch to '+(dim?'warm white':'dim')+' display">'+(dim?IC2.sun+'Warm':IC2.moon+'Dim')+'</button><button data-ui="size" aria-pressed="'+lg+'" aria-label="'+(lg?'Normal':'Larger')+' text">'+(lg?'A':'A+')+'</button></div>'}
+ return '<div class="prefs">'+(STANDALONE()?'':'<button data-ui="install" aria-label="Install the app">'+IC2.dl+'Install</button>')+'<button data-ui="theme" aria-pressed="'+dim+'" aria-label="Switch to '+(dim?'warm white':'dim')+' display">'+(dim?IC2.sun+'Warm':IC2.moon+'Dim')+'</button><button data-ui="size" aria-pressed="'+lg+'" aria-label="'+(lg?'Normal':'Larger')+' text">'+(lg?'A':'A+')+'</button></div>'}
 function setPref(k,v,attr){const el=document.documentElement;if(v)el.dataset[attr]=v;else delete el.dataset[attr];try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}
  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=el.dataset.theme==="dim"?"#1d1a16":"#f6f1e7"}
 document.addEventListener("click",e=>{const u=e.target.closest("[data-ui]");if(!u)return;e.stopPropagation();
+ if(u.dataset.ui==="install"){if(window.__bip){window.__bip.prompt();window.__bip.userChoice.finally(()=>{window.__bip=null})}else installHelp();return}
  if(u.dataset.ui==="theme")setPref("cx-theme",document.documentElement.dataset.theme==="dim"?null:"dim","theme");
  else setPref("cx-size",document.documentElement.dataset.size==="lg"?null:"lg","size");
  const p=u.closest(".prefs");if(p)p.outerHTML=prefsBar()},true);
@@ -1128,13 +1636,17 @@ function home(){
 
 /* ---------- subject ---------- */
 function subject(k){
+ stopAudio();document.onkeydown=null;
  const s=BY[k];themed(s);const p=prog(k);const missN=Object.keys(p.miss).length;
+ const nextI=s.sets.findIndex(st=>!(p.best[st.id]>=.75)),done=s.sets.filter(st=>p.best[st.id]>=.75).length;
  let h=topbar("home",s.code+" · "+s.short)+'<h2>'+esc(s.name)+'</h2><p class="muted" style="margin-top:4px">'+esc(s.when)+' · '+esc(s.format)+'</p>';
- h+='<div class="card evalbox" style="margin-top:14px"><h3>What the exam will most likely test</h3><ul>'+s.eval.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul></div>';
- if(s.plan)h+='<details class="card evalbox" style="margin-top:12px" open><summary style="cursor:pointer;font-weight:600;font-size:17px">Cram plan: Wed to Fri</summary><ul style="margin-top:10px">'+s.plan.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul></details>';
+ if(nextI>=0){const st=s.sets[nextI];h+='<button class="card cont" data-set="'+nextI+'"><div style="min-width:0"><div class="eyebrow">'+(done?'Continue · '+done+' of '+s.sets.length+' sets done':'Start here')+'</div><h3 style="margin-top:4px">'+esc(st.tag)+': '+esc(st.title)+'</h3><p class="muted" style="font-size:14px;margin-top:2px">Quick notes, then '+st.q.length+' questions</p></div><span class="go">'+ICON.next+'</span></button>'}
+ else h+='<div class="card cont"><div><div class="eyebrow">All sets done</div><h3 style="margin-top:4px">Now take the mock exam and clear your mistakes.</h3></div></div>';
  h+='<div class="special" style="margin-top:12px"><button class="card" data-act="mock"><span class="pill">Timed</span><h3 style="margin-top:6px">Mock exam</h3><p class="muted" style="font-size:14px">'+s.mock.n+' mixed questions · '+s.mock.min+' minutes'+(p.mock!=null?' · best '+p.mock+'%':'')+'</p></button>'+
   '<button class="card" data-act="miss"'+(missN?'':' disabled')+'><span class="pill">Mistakes</span><h3 style="margin-top:6px">Retry missed</h3><p class="muted" style="font-size:14px">'+(missN?missN+' question'+(missN>1?'s':'')+' to fix':'Nothing missed yet')+'</p></button></div>';
- h+='<h3 style="margin:22px 0 10px">Sets</h3><div class="stack">';
+ h+='<details class="card fold" style="margin-top:12px"><summary>What the exam will most likely test</summary><ul>'+s.eval.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul></details>';
+ if(s.plan)h+='<details class="card fold" style="margin-top:10px"><summary>Study plan and memory tricks</summary><ul>'+s.plan.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul></details>';
+ h+='<h3 style="margin:22px 0 10px">All sets</h3><div class="stack">';
  s.sets.forEach((st,i)=>{const b=p.best[st.id];
   h+='<button class="card setrow" data-set="'+i+'"><div style="min-width:0"><div class="eyebrow">'+esc(st.tag)+' · '+st.q.length+' questions</div><h3 style="margin-top:4px">'+esc(st.title)+'</h3>'+(b!=null?'<div class="bar" style="margin-top:8px"><i style="width:'+Math.round(b*100)+'%"></i></div>':'')+'</div><div style="text-align:right">'+starHTML(b!=null?starsOf(b):0)+'<div class="muted" style="font:600 12px var(--mono);margin-top:4px">'+(b!=null?Math.round(b*100)+'%':'New')+'</div></div></button>'});
  h+='</div>';
@@ -1146,44 +1658,111 @@ function subject(k){
 
 /* ---------- notes ---------- */
 function notes(k,i){
- const s=BY[k],st=s.sets[i];themed(s);
- show(topbar("sub",s.code+" · "+st.tag)+'<div class="card notes"><div class="eyebrow">Quick notes</div><h2 style="margin-top:4px">'+esc(st.title)+'</h2><ul>'+st.notes.map(n=>'<li>'+rich(n)+'</li>').join("")+'</ul></div><div class="btnrow" style="margin-top:14px"><button class="btn" data-act="go">Start '+st.q.length+' questions</button></div>');
- $app.onclick=e=>{const a=e.target.closest("[data-act]");if(!a)return;if(a.dataset.act==="sub")subject(k);else runSet(k,{title:st.title,tag:st.tag,items:st.q.map(q=>q),setId:st.id,feedback:true})};
+ const s=BY[k],st=s.sets[i];themed(s);stopAudio();
+ show(topbar("sub",s.code+" · "+st.tag)+'<div class="card notes"><div class="eyebrow">Quick notes · read or listen first</div><h2 style="margin-top:4px">'+esc(st.title)+'</h2><ul>'+st.notes.map(n=>'<li>'+rich(n)+'</li>').join("")+'</ul></div><p class="muted tip">Tip: say each bold term out loud and give your own classroom example before you start.</p>'+dock('','<button class="btn" data-act="go">Start '+st.q.length+' questions '+ICON.next+'</button>'));
+ document.querySelector(".screen").classList.add("has-dock");
+ $app.onclick=e=>{const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act;
+  if(act==="sub"){stopAudio();subject(k)}
+  else if(act==="listen"){if(a.getAttribute("aria-pressed")==="true")stopAudio();else{const lis=[...document.querySelectorAll(".notes li")];playSeq(st.notes.map((n,x)=>[n,lis[x]]))}}
+  else if(act==="rate")cycleRate();
+  else if(act==="auto"){AU.auto=!AU.auto;S.set("cx-auto",AU.auto);a.setAttribute("aria-pressed",AU.auto)}
+  else if(act==="go"){stopAudio();runSet(k,{title:st.title,tag:st.tag,items:st.q.map(q=>q),setId:st.id,feedback:true})}};
 }
+
+/* ---------- audio (Kokoro clips, device voice as fallback) ---------- */
+const AU={rate:S.get("cx-rate",1.8),auto:S.get("cx-auto",true),el:new Audio(),token:0,voice:null};
+AU.el.preload="auto";try{AU.el.preservesPitch=true}catch(e){}
+const RATES=[1,1.25,1.5,1.8,2];
+function pickVoice(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)US/i.test(v.lang));
+ const pref=["Samantha","Ava","Allison","Susan","Aria","Jenny","Zira","Google US English","Female"];for(const n of pref){const v=vs.find(v=>v.name.includes(n));if(v)return v}return vs[0]||null}
+if("speechSynthesis" in window){AU.voice=pickVoice();speechSynthesis.onvoiceschanged=()=>{AU.voice=pickVoice()}}
+const spokenText=t=>String(t).replace(/\*\*/g,"").replace(/…/g,"...").replace(/___+/g," blank ").replace(/→/g," leads to ").replace(/≥/g," at least ").replace(/±/g," plus or minus ").replace(/×/g," times ").replace(/·/g,", ");
+function stopAudio(){AU.token++;try{AU.el.pause()}catch(e){}if("speechSynthesis" in window)speechSynthesis.cancel();document.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));setPlayBtn(false)}
+function playOne(text,tok){return new Promise(res=>{if(tok!==AU.token)return res(false);const id=CLIP.clipId(text);
+ if(AUDIO_HAVE.has(id)){const el=AU.el;el.src="audio/"+id+".mp3";el.playbackRate=AU.rate;el.onended=()=>res(true);el.onerror=()=>speakTTS(text,tok).then(res);const pr=el.play();if(pr&&pr.catch)pr.catch(()=>res(false));return}
+ speakTTS(text,tok).then(res)})}
+function speakTTS(text,tok){return new Promise(res=>{if(!("speechSynthesis" in window)||tok!==AU.token)return res(false);const u=new SpeechSynthesisUtterance(spokenText(text));
+ if(AU.voice){u.voice=AU.voice;u.lang=AU.voice.lang}else u.lang="en-US";u.rate=Math.min(2,AU.rate*0.9);u.onend=()=>res(true);u.onerror=()=>res(false);speechSynthesis.speak(u)})}
+async function playSeq(parts){stopAudio();const tok=AU.token;setPlayBtn(true);
+ for(const [text,el] of parts){if(tok!==AU.token)return;document.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));if(el){el.classList.add("reading")}
+  const ok=await playOne(text,tok);if(!ok&&tok!==AU.token)return;await new Promise(r=>setTimeout(r,120))}
+ if(tok===AU.token){document.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));setPlayBtn(false)}}
+function setPlayBtn(on){const b=document.querySelector('[data-act="listen"]');if(b){b.innerHTML=on?ICON.pause+'<span>Stop</span>':ICON.play+'<span>Listen</span>';b.setAttribute("aria-pressed",on)}}
+function cycleRate(){const i=RATES.indexOf(AU.rate);AU.rate=RATES[(i+1)%RATES.length];S.set("cx-rate",AU.rate);AU.el.playbackRate=AU.rate;const b=document.querySelector('[data-act="rate"]');if(b)b.textContent=AU.rate+"×"}
+function dock(left,right){return '<div class="dock"><div class="dock-in"><div class="dock-l"><button class="dbtn" data-act="listen" aria-pressed="false">'+ICON.play+'<span>Listen</span></button><button class="dbtn rate" data-act="rate" aria-label="Reading speed">'+AU.rate+'×</button><button class="dbtn auto" data-act="auto" aria-pressed="'+AU.auto+'" title="Read each question aloud automatically">Auto</button>'+(left||'')+'</div><div class="dock-r">'+(right||'')+'</div></div></div>'}
+
+/* ---------- glossary: what each option means ---------- */
+const gnorm=t=>String(t).toLowerCase().replace(/\*\*/g,"").replace(/[’']/g,"'").replace(/[.:!?]+$/,"").replace(/^\d+\s+/,"").replace(/\s+/g," ").trim();
+const GKEYS=Object.keys(GLOSS).sort((a,b)=>b.length-a.length);
+function overlap(g,w){const ws=g.toLowerCase().match(/[a-z]{5,}/g)||[];if(!ws.length)return true;const W=w.toLowerCase();return ws.filter(x=>W.includes(x)).length/ws.length>=.4}
+function gloss(opt){const n=gnorm(opt);if(GLOSS[n])return GLOSS[n];for(const k of GKEYS){if(k.length>=5&&(n===k||n.startsWith(k+" ")||n.startsWith(k+":")||n.startsWith(k+" (")))return GLOSS[k]}return null}
 
 /* ---------- runner ---------- */
 function prep(q){const fixed=q[1].map((o,j)=>/^(all of the above|none of the above)/i.test(o)?j:-1).filter(j=>j>=0);return shuffle([...q[1].keys()].filter(j=>!fixed.includes(j))).concat(fixed)}
 function runSet(k,cfg){
- const s=BY[k];themed(s);
+ const s=BY[k];themed(s);stopAudio();
  const items=cfg.shuffleItems?shuffle(cfg.items):cfg.items;
  const orders=items.map(prep),ans=new Array(items.length).fill(null);
- let idx=0,streak=0,end=cfg.minutes?Date.now()+cfg.minutes*60000:0;
- const finish=()=>result(k,cfg,items,ans);
- const draw=()=>{
-  const q=items[idx],ord=orders[idx],picked=ans[idx],locked=cfg.feedback&&picked!=null;
+ // seq: first pass through every item; in practice sets, a missed item comes back once at the end
+ const seq=items.map((_,i)=>({i,retry:false})),retryAns={};
+ let pos=0,streak=0,end=cfg.minutes?Date.now()+cfg.minutes*60000:0;
+ const finish=()=>{stopAudio();document.onkeydown=null;result(k,cfg,items,ans)};
+ const cur=()=>seq[pos];
+ const draw=(autoRead)=>{
+  const {i,retry}=cur(),q=items[i],ord=orders[i],picked=retry?retryAns[i]:ans[i],locked=cfg.feedback&&picked!=null,good=picked===q[2];
+  const firstPass=seq.filter(x=>!x.retry).length;
   let h=topbar("quit",s.code+" · "+(cfg.tag||cfg.title));
-  h+='<div class="qhead"><span class="qnum">Question '+(idx+1)+' of '+items.length+'</span>'+(cfg.minutes?'<span class="timer" id="tm"></span>':(streak>1?'<span class="streak">🔥 '+streak+' in a row</span>':''))+'</div><div class="bar"><i style="width:'+((idx+(locked?1:0))/items.length*100)+'%"></i></div>';
-  h+='<div class="stem">'+rich(q[0])+'</div><div class="opts">';
-  ord.forEach((j,pos)=>{let cls="opt";if(locked){if(j===q[2])cls+=" right";else if(j===picked)cls+=" wrong"}else if(picked===j)cls+=" sel";
-   h+='<button class="'+cls+'" data-j="'+j+'"'+(locked?' disabled':'')+'><span class="k">'+"ABCD"[pos]+'</span><span>'+rich(q[1][j])+'</span></button>'});
+  h+='<div class="qhead"><span class="qnum">'+(retry?'Second chance':'Question '+(i+1)+' of '+items.length)+'</span>'+(cfg.minutes?'<span class="timer" id="tm"></span>':(streak>1?'<span class="streak">🔥 '+streak+' in a row</span>':''))+'</div><div class="bar"><i style="width:'+(Math.min(pos+(locked?1:0),seq.length)/seq.length*100)+'%"></i></div>';
+  if(retry)h+='<p class="retry-note">You missed this one earlier. Try it again now while it\'s fresh.</p>';
+  h+='<div class="stem" id="stem">'+rich(q[0])+'</div><div class="opts" role="group" aria-label="Answer choices">';
+  ord.forEach((j,p)=>{let cls="opt";if(locked){if(j===q[2])cls+=" right";else if(j===picked)cls+=" wrong";else cls+=" dim"}else if(picked===j)cls+=" sel";
+   const mark=locked&&j===q[2]?'<span class="tick" aria-label="correct">✓</span>':locked&&j===picked?'<span class="tick x" aria-label="your answer">✗</span>':'';
+   h+='<button class="'+cls+'" data-j="'+j+'"'+(locked?' disabled':'')+'><span class="k">'+"ABCD"[p]+'</span><span class="ot">'+rich(q[1][j])+'</span>'+mark+'</button>'});
   h+='</div>';
-  if(locked)h+='<div class="fb '+(picked===q[2]?'ok':'no')+'"><b>'+(picked===q[2]?pick(["Correct!","You got it!","Exactly.","Nice work."]):'Not quite. The answer is '+"ABCD"[ord.indexOf(q[2])]+'.')+'</b>'+rich(q[3])+'</div>';
-  const last=idx===items.length-1;
-  if(cfg.feedback){if(locked)h+='<div class="next"><button class="btn wide" data-act="next">'+(last?'See score':'Next question')+'</button></div>'}
-  else h+='<div class="btnrow next"><button class="btn ghost" data-act="prev"'+(idx?'':' disabled')+'>Previous</button><button class="btn" data-act="next">'+(last?'Finish exam':'Next')+'</button></div><p class="muted" style="font-size:13px;margin-top:8px;text-align:center">'+ans.filter(a=>a!=null).length+' of '+items.length+' answered</p>';
-  $app.innerHTML='<div class="screen">'+h+'</div>';
+  if(locked){
+   const gChosen=!good?gloss(q[1][picked]):null,gRight=gloss(q[1][q[2]]);
+   const others=ord.filter(j=>j!==q[2]&&j!==picked).map(j=>[q[1][j],gloss(q[1][j])]).filter(x=>x[1]);
+   h+='<div class="fb '+(good?'ok':'no')+'" id="fb"><div class="fbh">'+(good?'<span class="ic">✓</span>'+pick(["Correct!","You got it!","Exactly right.","Nice work."]):'<span class="ic">✗</span>Not quite')+'</div>'+
+     '<p class="ans"><span class="lbl">Answer</span>'+rich(q[1][q[2]])+'</p>'+
+     '<p class="why"><span class="lbl">Why</span>'+rich(q[3])+(gRight&&!overlap(gRight,q[3])?' <span class="gdef">'+esc(q[1][q[2]].replace(/\.$/,''))+': '+rich(gRight)+'</span>':'')+'</p>'+
+     (gChosen?'<p class="chose"><span class="lbl">You chose</span><b>'+rich(q[1][picked])+'</b> <span class="gdef" style="display:inline">('+rich(gChosen)+')</span></p>':(!good?'<p class="chose"><span class="lbl">You chose</span>'+rich(q[1][picked])+'</p>':''))+
+     (others.length?'<details class="cmp"><summary>Compare the other choices</summary><ul>'+others.map(([o,d])=>'<li><b>'+rich(o)+'</b>: '+rich(d)+'</li>').join('')+'</ul></details>':'')+
+     '</div>';
+  }
+  const last=pos===seq.length-1;
+  let right='';
+  if(cfg.feedback){right=locked?'<button class="btn" data-act="next">'+(last?'See score':'Next')+' '+ICON.next+'</button>':''}
+  else right='<button class="btn ghost" data-act="prev"'+(pos?'':' disabled')+'>Back</button><button class="btn" data-act="next">'+(last?'Finish':'Next')+' '+ICON.next+'</button>';
+  if(!cfg.feedback)h+='<p class="muted" style="font-size:13px;margin-top:10px;text-align:center">'+ans.filter(a=>a!=null).length+' of '+items.length+' answered</p>';
+  h+=dock('',right);
+  stopAudio();$app.innerHTML='<div class="screen has-dock">'+h+'</div>';
   if(cfg.minutes)tick();
+  if(locked){const fb=document.getElementById("fb");if(fb)fb.scrollIntoView({behavior:"smooth",block:"nearest"})}
+  if(autoRead&&AU.auto)readNow();
  };
+ const readNow=()=>{const {i,retry}=cur(),q=items[i],picked=retry?retryAns[i]:ans[i],locked=cfg.feedback&&picked!=null;
+  if(locked){playSeq([[CLIP.explText(q),document.getElementById("fb")]]);return}
+  const btns=[...document.querySelectorAll(".opt")];const ord=orders[i];
+  playSeq([[q[0],document.getElementById("stem")]].concat(ord.map((j,p)=>[q[1][j],btns[p]])))};
  const tick=()=>{const el=document.getElementById("tm");if(!el)return;const left=Math.max(0,end-Date.now());const m=Math.floor(left/60000),sec=Math.floor(left/1000)%60;el.textContent=m+":"+String(sec).padStart(2,"0");el.classList.toggle("low",left<5*60000);if(left<=0){stopTimer();finish()}};
  if(cfg.minutes){stopTimer();timerId=setInterval(tick,1000)}
- const choose=j=>{if(cfg.feedback&&ans[idx]!=null)return;ans[idx]=j;if(cfg.feedback){const ok=j===items[idx][2];streak=ok?streak+1:0;const p=prog(k);if(ok)delete p.miss[items[idx].id];else p.miss[items[idx].id]=1;saveProg(k,p)}draw()};
- const next=()=>{if(cfg.feedback&&ans[idx]==null)return;if(idx<items.length-1){idx++;draw();window.scrollTo(0,0)}else{stopTimer();finish()}};
+ const choose=j=>{const {i,retry}=cur();
+  if(retry){if(retryAns[i]!=null)return;retryAns[i]=j;const p=prog(k);if(j===items[i][2])delete p.miss[items[i].id];saveProg(k,p);draw(true);return}
+  if(cfg.feedback&&ans[i]!=null)return;ans[i]=j;
+  if(cfg.feedback){const ok=j===items[i][2];streak=ok?streak+1:0;const p=prog(k);if(ok)delete p.miss[items[i].id];else{p.miss[items[i].id]=1;if(!cfg.mock)seq.push({i,retry:true})}saveProg(k,p);draw(true)}else draw(false)};
+ const next=()=>{const {i,retry}=cur();if(cfg.feedback&&(retry?retryAns[i]:ans[i])==null)return;if(pos<seq.length-1){pos++;draw(true);window.scrollTo(0,0)}else{stopTimer();finish()}};
  $app.onclick=e=>{const o=e.target.closest("[data-j]"),a=e.target.closest("[data-act]");
   if(o&&!o.disabled)choose(+o.dataset.j);
-  else if(a){const act=a.dataset.act;if(act==="quit"){stopTimer();subject(k)}else if(act==="next")next();else if(act==="prev"&&idx){idx--;draw()}}};
- document.onkeydown=e=>{if(!document.querySelector(".opts"))return;const m={"1":0,"2":1,"3":2,"4":3,a:0,b:1,c:2,d:3}[e.key.toLowerCase()];
-  if(m!=null&&!(e.metaKey||e.ctrlKey)){const btn=document.querySelectorAll(".opt")[m];if(btn&&!btn.disabled)btn.click()}else if(e.key==="Enter"){const n=document.querySelector('[data-act="next"]');if(n)n.click()}};
- draw();
+  else if(a){const act=a.dataset.act;
+   if(act==="quit"){stopTimer();stopAudio();document.onkeydown=null;subject(k)}else if(act==="next")next();else if(act==="prev"&&pos){pos--;draw(false)}
+   else if(act==="listen"){if(a.getAttribute("aria-pressed")==="true")stopAudio();else readNow()}
+   else if(act==="rate")cycleRate();
+   else if(act==="auto"){AU.auto=!AU.auto;S.set("cx-auto",AU.auto);a.setAttribute("aria-pressed",AU.auto);if(!AU.auto)stopAudio()}}};
+ document.onkeydown=e=>{if(!document.querySelector(".opts")||e.target.closest("input,textarea"))return;const m={"1":0,"2":1,"3":2,"4":3,a:0,b:1,c:2,d:3}[e.key.toLowerCase()];
+  if(m!=null&&!(e.metaKey||e.ctrlKey)){const btn=document.querySelectorAll(".opt")[m];if(btn&&!btn.disabled)btn.click()}
+  else if(e.key==="Enter"){const n=document.querySelector('[data-act="next"]');if(n)n.click()}
+  else if(e.key===" "||e.key.toLowerCase()==="l"){e.preventDefault();document.querySelector('[data-act="listen"]').click()}};
+ draw(true);
 }
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
@@ -1200,7 +1779,7 @@ function result(k,cfg,items,ans){
  if(cfg.mock){const by={};items.forEach((q,i)=>{const t=q.id.split(":")[0];by[t]=by[t]||[0,0];by[t][1]++;if(ans[i]===q[2])by[t][0]++});
   h+='<h3 style="margin:20px 0 10px">By set</h3><div class="stack">'+s.sets.filter(st=>by[st.id]).map(st=>{const b=by[st.id];return '<div class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="font-weight:600">'+esc(st.title)+'</span><span class="qnum">'+b[0]+'/'+b[1]+'</span></div><div class="bar" style="margin-top:8px"><i style="width:'+(b[0]/b[1]*100)+'%"></i></div></div>'}).join("")+'</div>'}
  h+='<div class="btnrow" style="margin-top:16px"><button class="btn" data-act="again">'+(cfg.mock?'New mock exam':'Try again')+'</button><button class="btn ghost" data-act="sub">Back to sets</button></div>';
- if(wrong.length)h+='<h3 style="margin:22px 0 10px">Review what you missed</h3><div class="review">'+wrong.map(([q,a])=>'<div class="card"><div class="q">'+rich(q[0])+'</div>'+(a!=null?'<div class="a">You chose: '+rich(q[1][a])+'</div>':'<div class="a">Not answered</div>')+'<div class="a">Answer: <span>'+rich(q[1][q[2]])+'</span></div><div class="y">'+rich(q[3])+'</div></div>').join("")+'</div>';
+ if(wrong.length)h+='<h3 style="margin:22px 0 10px">Review what you missed</h3><div class="review">'+wrong.map(([q,a])=>'<div class="card"><div class="q">'+rich(q[0])+'</div>'+(a!=null?'<div class="a">You chose: '+rich(q[1][a])+(gloss(q[1][a])?' <span class="muted">('+rich(gloss(q[1][a]))+')</span>':'')+'</div>':'<div class="a">Not answered</div>')+'<div class="a">Answer: <span>'+rich(q[1][q[2]])+'</span></div><div class="y">'+rich(q[3])+'</div></div>').join("")+'</div>';
  show(h);
  $app.onclick=e=>{const a=e.target.closest("[data-act]");if(!a)return;if(a.dataset.act==="sub")subject(k);else if(a.dataset.act==="again"){if(cfg.mock)startMock(k);else if(cfg.miss)startMiss(k);else{const i=s.sets.findIndex(x=>x.id===cfg.setId);runSet(k,{title:cfg.title,tag:cfg.tag,items:s.sets[i].q,setId:cfg.setId,feedback:true})}}};
 }

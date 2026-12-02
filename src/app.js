@@ -3,7 +3,7 @@ const $app=document.getElementById("app");
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const ICON={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const ICON={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'};
 const SUBJ=APP.subjects.slice().sort((a,b)=>a.priority-b.priority);
 const BY={};SUBJ.forEach(s=>{BY[s.key]=s;s.sets.forEach((st,si)=>st.q.forEach((q,qi)=>q.id=st.id+":"+qi))});
 const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
@@ -22,12 +22,19 @@ function show(html){stopTimer();$app.innerHTML='<div class="screen">'+html+'</di
 
 
 /* ---------- display preferences (warm default, dim, larger text) ---------- */
-const IC2={sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'};
+const IC2={dl:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'};
+const STANDALONE=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__bip=e;const p=document.querySelector(".prefs");if(p)p.outerHTML=prefsBar()});
+window.addEventListener("appinstalled",()=>{window.__bip=null;const p=document.querySelector(".prefs");if(p)p.outerHTML=prefsBar()});
+function installHelp(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const d=document.createElement("div");d.className="sheet";d.innerHTML='<div class="card" role="dialog" aria-label="Install the app"><h3>Install CIT Practice</h3>'+(ios?'<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>':'<ol><li>Open the browser menu (⋮ or ⋯).</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Confirm. The app opens from your home screen and works offline.</li></ol>')+'<div class="btnrow" style="margin-top:14px"><button class="btn" data-close="1">Got it</button></div></div>';
+ d.onclick=e=>{if(e.target===d||e.target.closest("[data-close]"))d.remove()};document.body.appendChild(d)}
 function prefsBar(){const dim=document.documentElement.dataset.theme==="dim",lg=document.documentElement.dataset.size==="lg";
- return '<div class="prefs"><button data-ui="theme" aria-pressed="'+dim+'" aria-label="Switch to '+(dim?'warm white':'dim')+' display">'+(dim?IC2.sun+'Warm':IC2.moon+'Dim')+'</button><button data-ui="size" aria-pressed="'+lg+'" aria-label="'+(lg?'Normal':'Larger')+' text">'+(lg?'A':'A+')+'</button></div>'}
+ return '<div class="prefs">'+(STANDALONE()?'':'<button data-ui="install" aria-label="Install the app">'+IC2.dl+'Install</button>')+'<button data-ui="theme" aria-pressed="'+dim+'" aria-label="Switch to '+(dim?'warm white':'dim')+' display">'+(dim?IC2.sun+'Warm':IC2.moon+'Dim')+'</button><button data-ui="size" aria-pressed="'+lg+'" aria-label="'+(lg?'Normal':'Larger')+' text">'+(lg?'A':'A+')+'</button></div>'}
 function setPref(k,v,attr){const el=document.documentElement;if(v)el.dataset[attr]=v;else delete el.dataset[attr];try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}
  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=el.dataset.theme==="dim"?"#1d1a16":"#f6f1e7"}
 document.addEventListener("click",e=>{const u=e.target.closest("[data-ui]");if(!u)return;e.stopPropagation();
+ if(u.dataset.ui==="install"){if(window.__bip){window.__bip.prompt();window.__bip.userChoice.finally(()=>{window.__bip=null})}else installHelp();return}
  if(u.dataset.ui==="theme")setPref("cx-theme",document.documentElement.dataset.theme==="dim"?null:"dim","theme");
  else setPref("cx-size",document.documentElement.dataset.size==="lg"?null:"lg","size");
  const p=u.closest(".prefs");if(p)p.outerHTML=prefsBar()},true);
@@ -45,13 +52,17 @@ function home(){
 
 /* ---------- subject ---------- */
 function subject(k){
+ stopAudio();document.onkeydown=null;
  const s=BY[k];themed(s);const p=prog(k);const missN=Object.keys(p.miss).length;
+ const nextI=s.sets.findIndex(st=>!(p.best[st.id]>=.75)),done=s.sets.filter(st=>p.best[st.id]>=.75).length;
  let h=topbar("home",s.code+" · "+s.short)+'<h2>'+esc(s.name)+'</h2><p class="muted" style="margin-top:4px">'+esc(s.when)+' · '+esc(s.format)+'</p>';
- h+='<div class="card evalbox" style="margin-top:14px"><h3>What the exam will most likely test</h3><ul>'+s.eval.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul></div>';
- if(s.plan)h+='<details class="card evalbox" style="margin-top:12px" open><summary style="cursor:pointer;font-weight:600;font-size:17px">Cram plan: Wed to Fri</summary><ul style="margin-top:10px">'+s.plan.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul></details>';
+ if(nextI>=0){const st=s.sets[nextI];h+='<button class="card cont" data-set="'+nextI+'"><div style="min-width:0"><div class="eyebrow">'+(done?'Continue · '+done+' of '+s.sets.length+' sets done':'Start here')+'</div><h3 style="margin-top:4px">'+esc(st.tag)+': '+esc(st.title)+'</h3><p class="muted" style="font-size:14px;margin-top:2px">Quick notes, then '+st.q.length+' questions</p></div><span class="go">'+ICON.next+'</span></button>'}
+ else h+='<div class="card cont"><div><div class="eyebrow">All sets done</div><h3 style="margin-top:4px">Now take the mock exam and clear your mistakes.</h3></div></div>';
  h+='<div class="special" style="margin-top:12px"><button class="card" data-act="mock"><span class="pill">Timed</span><h3 style="margin-top:6px">Mock exam</h3><p class="muted" style="font-size:14px">'+s.mock.n+' mixed questions · '+s.mock.min+' minutes'+(p.mock!=null?' · best '+p.mock+'%':'')+'</p></button>'+
   '<button class="card" data-act="miss"'+(missN?'':' disabled')+'><span class="pill">Mistakes</span><h3 style="margin-top:6px">Retry missed</h3><p class="muted" style="font-size:14px">'+(missN?missN+' question'+(missN>1?'s':'')+' to fix':'Nothing missed yet')+'</p></button></div>';
- h+='<h3 style="margin:22px 0 10px">Sets</h3><div class="stack">';
+ h+='<details class="card fold" style="margin-top:12px"><summary>What the exam will most likely test</summary><ul>'+s.eval.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul></details>';
+ if(s.plan)h+='<details class="card fold" style="margin-top:10px"><summary>Study plan and memory tricks</summary><ul>'+s.plan.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul></details>';
+ h+='<h3 style="margin:22px 0 10px">All sets</h3><div class="stack">';
  s.sets.forEach((st,i)=>{const b=p.best[st.id];
   h+='<button class="card setrow" data-set="'+i+'"><div style="min-width:0"><div class="eyebrow">'+esc(st.tag)+' · '+st.q.length+' questions</div><h3 style="margin-top:4px">'+esc(st.title)+'</h3>'+(b!=null?'<div class="bar" style="margin-top:8px"><i style="width:'+Math.round(b*100)+'%"></i></div>':'')+'</div><div style="text-align:right">'+starHTML(b!=null?starsOf(b):0)+'<div class="muted" style="font:600 12px var(--mono);margin-top:4px">'+(b!=null?Math.round(b*100)+'%':'New')+'</div></div></button>'});
  h+='</div>';
@@ -63,44 +74,111 @@ function subject(k){
 
 /* ---------- notes ---------- */
 function notes(k,i){
- const s=BY[k],st=s.sets[i];themed(s);
- show(topbar("sub",s.code+" · "+st.tag)+'<div class="card notes"><div class="eyebrow">Quick notes</div><h2 style="margin-top:4px">'+esc(st.title)+'</h2><ul>'+st.notes.map(n=>'<li>'+rich(n)+'</li>').join("")+'</ul></div><div class="btnrow" style="margin-top:14px"><button class="btn" data-act="go">Start '+st.q.length+' questions</button></div>');
- $app.onclick=e=>{const a=e.target.closest("[data-act]");if(!a)return;if(a.dataset.act==="sub")subject(k);else runSet(k,{title:st.title,tag:st.tag,items:st.q.map(q=>q),setId:st.id,feedback:true})};
+ const s=BY[k],st=s.sets[i];themed(s);stopAudio();
+ show(topbar("sub",s.code+" · "+st.tag)+'<div class="card notes"><div class="eyebrow">Quick notes · read or listen first</div><h2 style="margin-top:4px">'+esc(st.title)+'</h2><ul>'+st.notes.map(n=>'<li>'+rich(n)+'</li>').join("")+'</ul></div><p class="muted tip">Tip: say each bold term out loud and give your own classroom example before you start.</p>'+dock('','<button class="btn" data-act="go">Start '+st.q.length+' questions '+ICON.next+'</button>'));
+ document.querySelector(".screen").classList.add("has-dock");
+ $app.onclick=e=>{const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act;
+  if(act==="sub"){stopAudio();subject(k)}
+  else if(act==="listen"){if(a.getAttribute("aria-pressed")==="true")stopAudio();else{const lis=[...document.querySelectorAll(".notes li")];playSeq(st.notes.map((n,x)=>[n,lis[x]]))}}
+  else if(act==="rate")cycleRate();
+  else if(act==="auto"){AU.auto=!AU.auto;S.set("cx-auto",AU.auto);a.setAttribute("aria-pressed",AU.auto)}
+  else if(act==="go"){stopAudio();runSet(k,{title:st.title,tag:st.tag,items:st.q.map(q=>q),setId:st.id,feedback:true})}};
 }
+
+/* ---------- audio (Kokoro clips, device voice as fallback) ---------- */
+const AU={rate:S.get("cx-rate",1.8),auto:S.get("cx-auto",true),el:new Audio(),token:0,voice:null};
+AU.el.preload="auto";try{AU.el.preservesPitch=true}catch(e){}
+const RATES=[1,1.25,1.5,1.8,2];
+function pickVoice(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)US/i.test(v.lang));
+ const pref=["Samantha","Ava","Allison","Susan","Aria","Jenny","Zira","Google US English","Female"];for(const n of pref){const v=vs.find(v=>v.name.includes(n));if(v)return v}return vs[0]||null}
+if("speechSynthesis" in window){AU.voice=pickVoice();speechSynthesis.onvoiceschanged=()=>{AU.voice=pickVoice()}}
+const spokenText=t=>String(t).replace(/\*\*/g,"").replace(/…/g,"...").replace(/___+/g," blank ").replace(/→/g," leads to ").replace(/≥/g," at least ").replace(/±/g," plus or minus ").replace(/×/g," times ").replace(/·/g,", ");
+function stopAudio(){AU.token++;try{AU.el.pause()}catch(e){}if("speechSynthesis" in window)speechSynthesis.cancel();document.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));setPlayBtn(false)}
+function playOne(text,tok){return new Promise(res=>{if(tok!==AU.token)return res(false);const id=CLIP.clipId(text);
+ if(AUDIO_HAVE.has(id)){const el=AU.el;el.src="audio/"+id+".mp3";el.playbackRate=AU.rate;el.onended=()=>res(true);el.onerror=()=>speakTTS(text,tok).then(res);const pr=el.play();if(pr&&pr.catch)pr.catch(()=>res(false));return}
+ speakTTS(text,tok).then(res)})}
+function speakTTS(text,tok){return new Promise(res=>{if(!("speechSynthesis" in window)||tok!==AU.token)return res(false);const u=new SpeechSynthesisUtterance(spokenText(text));
+ if(AU.voice){u.voice=AU.voice;u.lang=AU.voice.lang}else u.lang="en-US";u.rate=Math.min(2,AU.rate*0.9);u.onend=()=>res(true);u.onerror=()=>res(false);speechSynthesis.speak(u)})}
+async function playSeq(parts){stopAudio();const tok=AU.token;setPlayBtn(true);
+ for(const [text,el] of parts){if(tok!==AU.token)return;document.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));if(el){el.classList.add("reading")}
+  const ok=await playOne(text,tok);if(!ok&&tok!==AU.token)return;await new Promise(r=>setTimeout(r,120))}
+ if(tok===AU.token){document.querySelectorAll(".reading").forEach(x=>x.classList.remove("reading"));setPlayBtn(false)}}
+function setPlayBtn(on){const b=document.querySelector('[data-act="listen"]');if(b){b.innerHTML=on?ICON.pause+'<span>Stop</span>':ICON.play+'<span>Listen</span>';b.setAttribute("aria-pressed",on)}}
+function cycleRate(){const i=RATES.indexOf(AU.rate);AU.rate=RATES[(i+1)%RATES.length];S.set("cx-rate",AU.rate);AU.el.playbackRate=AU.rate;const b=document.querySelector('[data-act="rate"]');if(b)b.textContent=AU.rate+"×"}
+function dock(left,right){return '<div class="dock"><div class="dock-in"><div class="dock-l"><button class="dbtn" data-act="listen" aria-pressed="false">'+ICON.play+'<span>Listen</span></button><button class="dbtn rate" data-act="rate" aria-label="Reading speed">'+AU.rate+'×</button><button class="dbtn auto" data-act="auto" aria-pressed="'+AU.auto+'" title="Read each question aloud automatically">Auto</button>'+(left||'')+'</div><div class="dock-r">'+(right||'')+'</div></div></div>'}
+
+/* ---------- glossary: what each option means ---------- */
+const gnorm=t=>String(t).toLowerCase().replace(/\*\*/g,"").replace(/[’']/g,"'").replace(/[.:!?]+$/,"").replace(/^\d+\s+/,"").replace(/\s+/g," ").trim();
+const GKEYS=Object.keys(GLOSS).sort((a,b)=>b.length-a.length);
+function overlap(g,w){const ws=g.toLowerCase().match(/[a-z]{5,}/g)||[];if(!ws.length)return true;const W=w.toLowerCase();return ws.filter(x=>W.includes(x)).length/ws.length>=.4}
+function gloss(opt){const n=gnorm(opt);if(GLOSS[n])return GLOSS[n];for(const k of GKEYS){if(k.length>=5&&(n===k||n.startsWith(k+" ")||n.startsWith(k+":")||n.startsWith(k+" (")))return GLOSS[k]}return null}
 
 /* ---------- runner ---------- */
 function prep(q){const fixed=q[1].map((o,j)=>/^(all of the above|none of the above)/i.test(o)?j:-1).filter(j=>j>=0);return shuffle([...q[1].keys()].filter(j=>!fixed.includes(j))).concat(fixed)}
 function runSet(k,cfg){
- const s=BY[k];themed(s);
+ const s=BY[k];themed(s);stopAudio();
  const items=cfg.shuffleItems?shuffle(cfg.items):cfg.items;
  const orders=items.map(prep),ans=new Array(items.length).fill(null);
- let idx=0,streak=0,end=cfg.minutes?Date.now()+cfg.minutes*60000:0;
- const finish=()=>result(k,cfg,items,ans);
- const draw=()=>{
-  const q=items[idx],ord=orders[idx],picked=ans[idx],locked=cfg.feedback&&picked!=null;
+ // seq: first pass through every item; in practice sets, a missed item comes back once at the end
+ const seq=items.map((_,i)=>({i,retry:false})),retryAns={};
+ let pos=0,streak=0,end=cfg.minutes?Date.now()+cfg.minutes*60000:0;
+ const finish=()=>{stopAudio();document.onkeydown=null;result(k,cfg,items,ans)};
+ const cur=()=>seq[pos];
+ const draw=(autoRead)=>{
+  const {i,retry}=cur(),q=items[i],ord=orders[i],picked=retry?retryAns[i]:ans[i],locked=cfg.feedback&&picked!=null,good=picked===q[2];
+  const firstPass=seq.filter(x=>!x.retry).length;
   let h=topbar("quit",s.code+" · "+(cfg.tag||cfg.title));
-  h+='<div class="qhead"><span class="qnum">Question '+(idx+1)+' of '+items.length+'</span>'+(cfg.minutes?'<span class="timer" id="tm"></span>':(streak>1?'<span class="streak">🔥 '+streak+' in a row</span>':''))+'</div><div class="bar"><i style="width:'+((idx+(locked?1:0))/items.length*100)+'%"></i></div>';
-  h+='<div class="stem">'+rich(q[0])+'</div><div class="opts">';
-  ord.forEach((j,pos)=>{let cls="opt";if(locked){if(j===q[2])cls+=" right";else if(j===picked)cls+=" wrong"}else if(picked===j)cls+=" sel";
-   h+='<button class="'+cls+'" data-j="'+j+'"'+(locked?' disabled':'')+'><span class="k">'+"ABCD"[pos]+'</span><span>'+rich(q[1][j])+'</span></button>'});
+  h+='<div class="qhead"><span class="qnum">'+(retry?'Second chance':'Question '+(i+1)+' of '+items.length)+'</span>'+(cfg.minutes?'<span class="timer" id="tm"></span>':(streak>1?'<span class="streak">🔥 '+streak+' in a row</span>':''))+'</div><div class="bar"><i style="width:'+(Math.min(pos+(locked?1:0),seq.length)/seq.length*100)+'%"></i></div>';
+  if(retry)h+='<p class="retry-note">You missed this one earlier. Try it again now while it\'s fresh.</p>';
+  h+='<div class="stem" id="stem">'+rich(q[0])+'</div><div class="opts" role="group" aria-label="Answer choices">';
+  ord.forEach((j,p)=>{let cls="opt";if(locked){if(j===q[2])cls+=" right";else if(j===picked)cls+=" wrong";else cls+=" dim"}else if(picked===j)cls+=" sel";
+   const mark=locked&&j===q[2]?'<span class="tick" aria-label="correct">✓</span>':locked&&j===picked?'<span class="tick x" aria-label="your answer">✗</span>':'';
+   h+='<button class="'+cls+'" data-j="'+j+'"'+(locked?' disabled':'')+'><span class="k">'+"ABCD"[p]+'</span><span class="ot">'+rich(q[1][j])+'</span>'+mark+'</button>'});
   h+='</div>';
-  if(locked)h+='<div class="fb '+(picked===q[2]?'ok':'no')+'"><b>'+(picked===q[2]?pick(["Correct!","You got it!","Exactly.","Nice work."]):'Not quite. The answer is '+"ABCD"[ord.indexOf(q[2])]+'.')+'</b>'+rich(q[3])+'</div>';
-  const last=idx===items.length-1;
-  if(cfg.feedback){if(locked)h+='<div class="next"><button class="btn wide" data-act="next">'+(last?'See score':'Next question')+'</button></div>'}
-  else h+='<div class="btnrow next"><button class="btn ghost" data-act="prev"'+(idx?'':' disabled')+'>Previous</button><button class="btn" data-act="next">'+(last?'Finish exam':'Next')+'</button></div><p class="muted" style="font-size:13px;margin-top:8px;text-align:center">'+ans.filter(a=>a!=null).length+' of '+items.length+' answered</p>';
-  $app.innerHTML='<div class="screen">'+h+'</div>';
+  if(locked){
+   const gChosen=!good?gloss(q[1][picked]):null,gRight=gloss(q[1][q[2]]);
+   const others=ord.filter(j=>j!==q[2]&&j!==picked).map(j=>[q[1][j],gloss(q[1][j])]).filter(x=>x[1]);
+   h+='<div class="fb '+(good?'ok':'no')+'" id="fb"><div class="fbh">'+(good?'<span class="ic">✓</span>'+pick(["Correct!","You got it!","Exactly right.","Nice work."]):'<span class="ic">✗</span>Not quite')+'</div>'+
+     '<p class="ans"><span class="lbl">Answer</span>'+rich(q[1][q[2]])+'</p>'+
+     '<p class="why"><span class="lbl">Why</span>'+rich(q[3])+(gRight&&!overlap(gRight,q[3])?' <span class="gdef">'+esc(q[1][q[2]].replace(/\.$/,''))+': '+rich(gRight)+'</span>':'')+'</p>'+
+     (gChosen?'<p class="chose"><span class="lbl">You chose</span><b>'+rich(q[1][picked])+'</b> <span class="gdef" style="display:inline">('+rich(gChosen)+')</span></p>':(!good?'<p class="chose"><span class="lbl">You chose</span>'+rich(q[1][picked])+'</p>':''))+
+     (others.length?'<details class="cmp"><summary>Compare the other choices</summary><ul>'+others.map(([o,d])=>'<li><b>'+rich(o)+'</b>: '+rich(d)+'</li>').join('')+'</ul></details>':'')+
+     '</div>';
+  }
+  const last=pos===seq.length-1;
+  let right='';
+  if(cfg.feedback){right=locked?'<button class="btn" data-act="next">'+(last?'See score':'Next')+' '+ICON.next+'</button>':''}
+  else right='<button class="btn ghost" data-act="prev"'+(pos?'':' disabled')+'>Back</button><button class="btn" data-act="next">'+(last?'Finish':'Next')+' '+ICON.next+'</button>';
+  if(!cfg.feedback)h+='<p class="muted" style="font-size:13px;margin-top:10px;text-align:center">'+ans.filter(a=>a!=null).length+' of '+items.length+' answered</p>';
+  h+=dock('',right);
+  stopAudio();$app.innerHTML='<div class="screen has-dock">'+h+'</div>';
   if(cfg.minutes)tick();
+  if(locked){const fb=document.getElementById("fb");if(fb)fb.scrollIntoView({behavior:"smooth",block:"nearest"})}
+  if(autoRead&&AU.auto)readNow();
  };
+ const readNow=()=>{const {i,retry}=cur(),q=items[i],picked=retry?retryAns[i]:ans[i],locked=cfg.feedback&&picked!=null;
+  if(locked){playSeq([[CLIP.explText(q),document.getElementById("fb")]]);return}
+  const btns=[...document.querySelectorAll(".opt")];const ord=orders[i];
+  playSeq([[q[0],document.getElementById("stem")]].concat(ord.map((j,p)=>[q[1][j],btns[p]])))};
  const tick=()=>{const el=document.getElementById("tm");if(!el)return;const left=Math.max(0,end-Date.now());const m=Math.floor(left/60000),sec=Math.floor(left/1000)%60;el.textContent=m+":"+String(sec).padStart(2,"0");el.classList.toggle("low",left<5*60000);if(left<=0){stopTimer();finish()}};
  if(cfg.minutes){stopTimer();timerId=setInterval(tick,1000)}
- const choose=j=>{if(cfg.feedback&&ans[idx]!=null)return;ans[idx]=j;if(cfg.feedback){const ok=j===items[idx][2];streak=ok?streak+1:0;const p=prog(k);if(ok)delete p.miss[items[idx].id];else p.miss[items[idx].id]=1;saveProg(k,p)}draw()};
- const next=()=>{if(cfg.feedback&&ans[idx]==null)return;if(idx<items.length-1){idx++;draw();window.scrollTo(0,0)}else{stopTimer();finish()}};
+ const choose=j=>{const {i,retry}=cur();
+  if(retry){if(retryAns[i]!=null)return;retryAns[i]=j;const p=prog(k);if(j===items[i][2])delete p.miss[items[i].id];saveProg(k,p);draw(true);return}
+  if(cfg.feedback&&ans[i]!=null)return;ans[i]=j;
+  if(cfg.feedback){const ok=j===items[i][2];streak=ok?streak+1:0;const p=prog(k);if(ok)delete p.miss[items[i].id];else{p.miss[items[i].id]=1;if(!cfg.mock)seq.push({i,retry:true})}saveProg(k,p);draw(true)}else draw(false)};
+ const next=()=>{const {i,retry}=cur();if(cfg.feedback&&(retry?retryAns[i]:ans[i])==null)return;if(pos<seq.length-1){pos++;draw(true);window.scrollTo(0,0)}else{stopTimer();finish()}};
  $app.onclick=e=>{const o=e.target.closest("[data-j]"),a=e.target.closest("[data-act]");
   if(o&&!o.disabled)choose(+o.dataset.j);
-  else if(a){const act=a.dataset.act;if(act==="quit"){stopTimer();subject(k)}else if(act==="next")next();else if(act==="prev"&&idx){idx--;draw()}}};
- document.onkeydown=e=>{if(!document.querySelector(".opts"))return;const m={"1":0,"2":1,"3":2,"4":3,a:0,b:1,c:2,d:3}[e.key.toLowerCase()];
-  if(m!=null&&!(e.metaKey||e.ctrlKey)){const btn=document.querySelectorAll(".opt")[m];if(btn&&!btn.disabled)btn.click()}else if(e.key==="Enter"){const n=document.querySelector('[data-act="next"]');if(n)n.click()}};
- draw();
+  else if(a){const act=a.dataset.act;
+   if(act==="quit"){stopTimer();stopAudio();document.onkeydown=null;subject(k)}else if(act==="next")next();else if(act==="prev"&&pos){pos--;draw(false)}
+   else if(act==="listen"){if(a.getAttribute("aria-pressed")==="true")stopAudio();else readNow()}
+   else if(act==="rate")cycleRate();
+   else if(act==="auto"){AU.auto=!AU.auto;S.set("cx-auto",AU.auto);a.setAttribute("aria-pressed",AU.auto);if(!AU.auto)stopAudio()}}};
+ document.onkeydown=e=>{if(!document.querySelector(".opts")||e.target.closest("input,textarea"))return;const m={"1":0,"2":1,"3":2,"4":3,a:0,b:1,c:2,d:3}[e.key.toLowerCase()];
+  if(m!=null&&!(e.metaKey||e.ctrlKey)){const btn=document.querySelectorAll(".opt")[m];if(btn&&!btn.disabled)btn.click()}
+  else if(e.key==="Enter"){const n=document.querySelector('[data-act="next"]');if(n)n.click()}
+  else if(e.key===" "||e.key.toLowerCase()==="l"){e.preventDefault();document.querySelector('[data-act="listen"]').click()}};
+ draw(true);
 }
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
@@ -117,7 +195,7 @@ function result(k,cfg,items,ans){
  if(cfg.mock){const by={};items.forEach((q,i)=>{const t=q.id.split(":")[0];by[t]=by[t]||[0,0];by[t][1]++;if(ans[i]===q[2])by[t][0]++});
   h+='<h3 style="margin:20px 0 10px">By set</h3><div class="stack">'+s.sets.filter(st=>by[st.id]).map(st=>{const b=by[st.id];return '<div class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="font-weight:600">'+esc(st.title)+'</span><span class="qnum">'+b[0]+'/'+b[1]+'</span></div><div class="bar" style="margin-top:8px"><i style="width:'+(b[0]/b[1]*100)+'%"></i></div></div>'}).join("")+'</div>'}
  h+='<div class="btnrow" style="margin-top:16px"><button class="btn" data-act="again">'+(cfg.mock?'New mock exam':'Try again')+'</button><button class="btn ghost" data-act="sub">Back to sets</button></div>';
- if(wrong.length)h+='<h3 style="margin:22px 0 10px">Review what you missed</h3><div class="review">'+wrong.map(([q,a])=>'<div class="card"><div class="q">'+rich(q[0])+'</div>'+(a!=null?'<div class="a">You chose: '+rich(q[1][a])+'</div>':'<div class="a">Not answered</div>')+'<div class="a">Answer: <span>'+rich(q[1][q[2]])+'</span></div><div class="y">'+rich(q[3])+'</div></div>').join("")+'</div>';
+ if(wrong.length)h+='<h3 style="margin:22px 0 10px">Review what you missed</h3><div class="review">'+wrong.map(([q,a])=>'<div class="card"><div class="q">'+rich(q[0])+'</div>'+(a!=null?'<div class="a">You chose: '+rich(q[1][a])+(gloss(q[1][a])?' <span class="muted">('+rich(gloss(q[1][a]))+')</span>':'')+'</div>':'<div class="a">Not answered</div>')+'<div class="a">Answer: <span>'+rich(q[1][q[2]])+'</span></div><div class="y">'+rich(q[3])+'</div></div>').join("")+'</div>';
  show(h);
  $app.onclick=e=>{const a=e.target.closest("[data-act]");if(!a)return;if(a.dataset.act==="sub")subject(k);else if(a.dataset.act==="again"){if(cfg.mock)startMock(k);else if(cfg.miss)startMiss(k);else{const i=s.sets.findIndex(x=>x.id===cfg.setId);runSet(k,{title:cfg.title,tag:cfg.tag,items:s.sets[i].q,setId:cfg.setId,feedback:true})}}};
 }
