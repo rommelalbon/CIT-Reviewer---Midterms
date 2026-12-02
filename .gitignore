@@ -1,3 +1,5 @@
 audio/*.wav
 audio/*.part.mp3
 tools/queue.json
+*.png
+!icons/*.png
