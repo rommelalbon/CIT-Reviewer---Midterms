@@ -2,7 +2,12 @@
 const $app=document.getElementById("app");
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
-const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+/* where you left off, per subject: {setId,n,pos,ans,retryAns,seq,orders,streak,at} */
+const runKey=k=>"cx-run-"+k;
+function savedRun(k){const r=S.get(runKey(k),null);if(!r)return null;const s=BY[k];const i=s.sets.findIndex(st=>st.id===r.setId);if(i<0)return null;r.si=i;r.st=s.sets[i];return r}
+function runLabel(r){const x=r.seq[r.pos]||{i:0};return x.retry?"second-chance questions":"question "+(x.i+1)+" of "+r.st.q.length}
+function resumeSet(k,r){const st=r.st;runSet(k,{title:st.title,tag:st.tag,items:st.q.map(q=>q),setId:st.id,feedback:true,resume:r})}
 const ICON={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'};
 const SUBJ=APP.subjects.slice().sort((a,b)=>a.priority-b.priority);
 const BY={};SUBJ.forEach(s=>{BY[s.key]=s;s.sets.forEach((st,si)=>st.q.forEach((q,qi)=>q.id=st.id+":"+qi))});
@@ -44,6 +49,8 @@ setPref("cx-theme",document.documentElement.dataset.theme||null,"theme");
 function home(){
  $app.style.removeProperty("--c");
  let h=prefsBar()+'<div class="eyebrow">Certificate in Teaching · First Wave</div><h1 style="margin-top:6px">CIT Exam Practice</h1><p class="muted" style="margin-top:8px">Short sets of exam-style questions, with quick notes before each set, instant feedback, a mistakes set and a timed mock exam. Ordered by priority.</p><div class="stack" style="margin-top:18px">';
+ const runs=SUBJ.map(s=>[s,savedRun(s.key)]).filter(x=>x[1]).sort((a,b)=>b[1].at-a[1].at);
+ if(runs.length){const [rs,r]=runs[0];h+='<button class="card cont" data-resume="'+rs.key+'" style="--c:var(--'+rs.key+');--cs:var(--'+rs.key+'-soft)"><div style="min-width:0"><div class="eyebrow">Pick up where you left off</div><h3 style="margin-top:4px">'+esc(rs.short)+' · '+esc(r.st.tag)+': '+esc(r.st.title)+'</h3><p class="muted" style="font-size:14px;margin-top:2px">Back to '+runLabel(r)+'</p></div><span class="go">'+ICON.next+'</span></button>'}
  SUBJ.forEach(s=>{const d=new Date(s.date+"T00:00:00"),f=coverage(s);
   h+='<button class="card subj" data-go="'+s.key+'" style="--c:var(--'+s.key+');--cs:var(--'+s.key+'-soft)"><div class="cal"><b>'+MON[d.getMonth()]+'</b><span>'+d.getDate()+'</span></div><div style="min-width:0"><span class="prio">Priority '+s.priority+'</span><h3 style="margin-top:6px">'+esc(s.code)+' · '+esc(s.short)+'</h3><p class="muted" style="font-size:14px">'+esc(s.when)+' · '+qCount(s)+' questions</p></div>'+ring(f,Math.round(f*100)+"%")+'</button>'});
  h+='</div><p class="footer">Progress is saved on this device only. Works offline once opened.<br>Updated '+APP.updated+'.</p>';
@@ -56,7 +63,9 @@ function subject(k){
  const s=BY[k];themed(s);const p=prog(k);const missN=Object.keys(p.miss).length;
  const nextI=s.sets.findIndex(st=>!(p.best[st.id]>=.75)),done=s.sets.filter(st=>p.best[st.id]>=.75).length;
  let h=topbar("home",s.code+" · "+s.short)+'<h2>'+esc(s.name)+'</h2><p class="muted" style="margin-top:4px">'+esc(s.when)+' · '+esc(s.format)+'</p>';
- if(nextI>=0){const st=s.sets[nextI];h+='<button class="card cont" data-set="'+nextI+'"><div style="min-width:0"><div class="eyebrow">'+(done?'Continue · '+done+' of '+s.sets.length+' sets done':'Start here')+'</div><h3 style="margin-top:4px">'+esc(st.tag)+': '+esc(st.title)+'</h3><p class="muted" style="font-size:14px;margin-top:2px">Quick notes, then '+st.q.length+' questions</p></div><span class="go">'+ICON.next+'</span></button>'}
+ const run=savedRun(k);
+ if(run)h+='<button class="card cont" data-act="resume"><div style="min-width:0"><div class="eyebrow">Resume where you left off</div><h3 style="margin-top:4px">'+esc(run.st.tag)+': '+esc(run.st.title)+'</h3><p class="muted" style="font-size:14px;margin-top:2px">Back to '+runLabel(run)+'</p></div><span class="go">'+ICON.next+'</span></button>';
+ else if(nextI>=0){const st=s.sets[nextI];h+='<button class="card cont" data-set="'+nextI+'"><div style="min-width:0"><div class="eyebrow">'+(done?'Continue · '+done+' of '+s.sets.length+' sets done':'Start here')+'</div><h3 style="margin-top:4px">'+esc(st.tag)+': '+esc(st.title)+'</h3><p class="muted" style="font-size:14px;margin-top:2px">Quick notes, then '+st.q.length+' questions</p></div><span class="go">'+ICON.next+'</span></button>'}
  else h+='<div class="card cont"><div><div class="eyebrow">All sets done</div><h3 style="margin-top:4px">Now take the mock exam and clear your mistakes.</h3></div></div>';
  h+='<div class="special" style="margin-top:12px"><button class="card" data-act="mock"><span class="pill">Timed</span><h3 style="margin-top:6px">Mock exam</h3><p class="muted" style="font-size:14px">'+s.mock.n+' mixed questions · '+s.mock.min+' minutes'+(p.mock!=null?' · best '+p.mock+'%':'')+'</p></button>'+
   '<button class="card" data-act="miss"'+(missN?'':' disabled')+'><span class="pill">Mistakes</span><h3 style="margin-top:6px">Retry missed</h3><p class="muted" style="font-size:14px">'+(missN?missN+' question'+(missN>1?'s':'')+' to fix':'Nothing missed yet')+'</p></button></div>';
@@ -68,21 +77,22 @@ function subject(k){
  h+='</div>';
  show(h);
  $app.onclick=e=>{const a=e.target.closest("[data-act]"),st=e.target.closest("[data-set]");
-  if(a){if(a.dataset.act==="home"){location.hash="";home()}else if(a.dataset.act==="mock")startMock(k);else if(a.dataset.act==="miss"&&missN)startMiss(k)}
+  if(a){if(a.dataset.act==="home"){location.hash="";home()}else if(a.dataset.act==="resume"&&run)resumeSet(k,run);else if(a.dataset.act==="mock")startMock(k);else if(a.dataset.act==="miss"&&missN)startMiss(k)}
   else if(st)notes(k,+st.dataset.set)};
 }
 
 /* ---------- notes ---------- */
 function notes(k,i){
  const s=BY[k],st=s.sets[i];themed(s);stopAudio();
- show(topbar("sub",s.code+" · "+st.tag)+'<div class="card notes"><div class="eyebrow">Quick notes · read or listen first</div><h2 style="margin-top:4px">'+esc(st.title)+'</h2><ul>'+st.notes.map(n=>'<li>'+rich(n)+'</li>').join("")+'</ul></div><p class="muted tip">Tip: say each bold term out loud and give your own classroom example before you start.</p>'+dock('','<button class="btn" data-act="go">Start '+st.q.length+' questions '+ICON.next+'</button>'));
+ show(topbar("sub",s.code+" · "+st.tag)+'<div class="card notes"><div class="eyebrow">Quick notes · read or listen first</div><h2 style="margin-top:4px">'+esc(st.title)+'</h2><ul>'+st.notes.map(n=>'<li>'+rich(n)+'</li>').join("")+'</ul></div><p class="muted tip">Tip: say each bold term out loud and give your own classroom example before you start.</p>'+dock('',(()=>{const r=savedRun(k);return r&&r.setId===st.id?'<button class="btn ghost" data-act="go">Start over</button><button class="btn" data-act="resume">Resume, '+runLabel(r)+' '+ICON.next+'</button>':'<button class="btn" data-act="go">Start '+st.q.length+' questions '+ICON.next+'</button>'})()));
  document.querySelector(".screen").classList.add("has-dock");
  $app.onclick=e=>{const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act;
   if(act==="sub"){stopAudio();subject(k)}
   else if(act==="listen"){if(a.getAttribute("aria-pressed")==="true")stopAudio();else{const lis=[...document.querySelectorAll(".notes li")];playSeq(st.notes.map((n,x)=>[n,lis[x]]))}}
   else if(act==="rate")cycleRate();
   else if(act==="auto"){AU.auto=!AU.auto;S.set("cx-auto",AU.auto);a.setAttribute("aria-pressed",AU.auto)}
-  else if(act==="go"){stopAudio();runSet(k,{title:st.title,tag:st.tag,items:st.q.map(q=>q),setId:st.id,feedback:true})}};
+  else if(act==="resume"){stopAudio();const r=savedRun(k);if(r)resumeSet(k,r)}
+  else if(act==="go"){stopAudio();if((savedRun(k)||{}).setId===st.id)S.del(runKey(k));runSet(k,{title:st.title,tag:st.tag,items:st.q.map(q=>q),setId:st.id,feedback:true})}};
 }
 
 /* ---------- audio (Kokoro clips, device voice as fallback) ---------- */
@@ -118,11 +128,17 @@ function prep(q){const fixed=q[1].map((o,j)=>/^(all of the above|none of the abo
 function runSet(k,cfg){
  const s=BY[k];themed(s);stopAudio();
  const items=cfg.shuffleItems?shuffle(cfg.items):cfg.items;
- const orders=items.map(prep),ans=new Array(items.length).fill(null);
+ let orders=items.map(prep),ans=new Array(items.length).fill(null);
  // seq: first pass through every item; in practice sets, a missed item comes back once at the end
- const seq=items.map((_,i)=>({i,retry:false})),retryAns={};
+ let seq=items.map((_,i)=>({i,retry:false})),retryAns={};
  let pos=0,streak=0,end=cfg.minutes?Date.now()+cfg.minutes*60000:0;
- const finish=()=>{stopAudio();document.onkeydown=null;result(k,cfg,items,ans)};
+ const R=cfg.resume;
+ if(R&&Array.isArray(R.ans)&&Array.isArray(R.seq)){const n=Math.min(R.n,items.length);
+  ans=items.map((_,i)=>i<n?R.ans[i]:null);orders=items.map((q,i)=>i<n&&R.orders[i]&&R.orders[i].length===q[1].length?R.orders[i]:prep(q));
+  seq=R.seq.filter(x=>x.i<items.length);for(let i=R.n;i<items.length;i++)seq.splice(seq.findIndex(x=>x.retry)<0?seq.length:seq.findIndex(x=>x.retry),0,{i,retry:false});
+  retryAns=R.retryAns||{};pos=Math.min(R.pos||0,seq.length-1);streak=R.streak||0}
+ const persist=()=>{if(!cfg.setId)return;S.set(runKey(k),{setId:cfg.setId,n:items.length,pos,ans,retryAns,seq,orders,streak,at:Date.now()})};
+ const finish=()=>{stopAudio();document.onkeydown=null;if(cfg.setId)S.del(runKey(k));result(k,cfg,items,ans)};
  const cur=()=>seq[pos];
  const draw=(autoRead)=>{
   const {i,retry}=cur(),q=items[i],ord=orders[i],picked=retry?retryAns[i]:ans[i],locked=cfg.feedback&&picked!=null,good=picked===q[2];
@@ -163,10 +179,10 @@ function runSet(k,cfg){
  const tick=()=>{const el=document.getElementById("tm");if(!el)return;const left=Math.max(0,end-Date.now());const m=Math.floor(left/60000),sec=Math.floor(left/1000)%60;el.textContent=m+":"+String(sec).padStart(2,"0");el.classList.toggle("low",left<5*60000);if(left<=0){stopTimer();finish()}};
  if(cfg.minutes){stopTimer();timerId=setInterval(tick,1000)}
  const choose=j=>{const {i,retry}=cur();
-  if(retry){if(retryAns[i]!=null)return;retryAns[i]=j;const p=prog(k);if(j===items[i][2])delete p.miss[items[i].id];saveProg(k,p);draw(true);return}
+  if(retry){if(retryAns[i]!=null)return;retryAns[i]=j;const p=prog(k);if(j===items[i][2])delete p.miss[items[i].id];saveProg(k,p);persist();draw(true);return}
   if(cfg.feedback&&ans[i]!=null)return;ans[i]=j;
-  if(cfg.feedback){const ok=j===items[i][2];streak=ok?streak+1:0;const p=prog(k);if(ok)delete p.miss[items[i].id];else{p.miss[items[i].id]=1;if(!cfg.mock)seq.push({i,retry:true})}saveProg(k,p);draw(true)}else draw(false)};
- const next=()=>{const {i,retry}=cur();if(cfg.feedback&&(retry?retryAns[i]:ans[i])==null)return;if(pos<seq.length-1){pos++;draw(true);window.scrollTo(0,0)}else{stopTimer();finish()}};
+  if(cfg.feedback){const ok=j===items[i][2];streak=ok?streak+1:0;const p=prog(k);if(ok)delete p.miss[items[i].id];else{p.miss[items[i].id]=1;if(!cfg.mock)seq.push({i,retry:true})}saveProg(k,p);persist();draw(true)}else draw(false)};
+ const next=()=>{const {i,retry}=cur();if(cfg.feedback&&(retry?retryAns[i]:ans[i])==null)return;if(pos<seq.length-1){pos++;persist();draw(true);window.scrollTo(0,0)}else{stopTimer();finish()}};
  $app.onclick=e=>{const o=e.target.closest("[data-j]"),a=e.target.closest("[data-act]");
   if(o&&!o.disabled)choose(+o.dataset.j);
   else if(a){const act=a.dataset.act;
@@ -178,7 +194,7 @@ function runSet(k,cfg){
   if(m!=null&&!(e.metaKey||e.ctrlKey)){const btn=document.querySelectorAll(".opt")[m];if(btn&&!btn.disabled)btn.click()}
   else if(e.key==="Enter"){const n=document.querySelector('[data-act="next"]');if(n)n.click()}
   else if(e.key===" "||e.key.toLowerCase()==="l"){e.preventDefault();document.querySelector('[data-act="listen"]').click()}};
- draw(true);
+ persist();draw(true);
 }
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
@@ -214,7 +230,8 @@ function startMiss(k){
 }
 
 /* ---------- routing ---------- */
-document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;subject(g.dataset.go)}});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;subject(g.dataset.go);return}
+ const rr=e.target.closest("[data-resume]");if(rr){const k=rr.dataset.resume,r=savedRun(k);history.pushState(null,"","#"+k);if(r)resumeSet(k,r);else subject(k)}});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(BY[h])subject(h);else if(!h)home()});
 (()=>{const h=location.hash.slice(1);if(BY[h])subject(h);else home()})();
 
