@@ -199,7 +199,7 @@ q:[
 {id:"m3d",tag:"Module 3",title:"PYD, Five Cs and engagement",notes:[
 "**Positive Youth Development (PYD):** students are active participants; build on strengths and potential, not deficits.",
 "**Deficit model:** focuses on problems and weaknesses.",
-"**Five Cs:** Competence, Confidence, Connection, Character, Caring (Lerner adds Contribution).",
+"**Five Cs:** Competence, Confidence, Connection, Character, Caring. (The slides list only these five.)",
 "**Behavioural engagement:** attendance, participation, task completion. **Emotional engagement:** belonging, interest, positive feelings.",
 "**Boost engagement:** meaningful choices (autonomy) · praise specific effort and strategies.",
 "**Disconnected learner:** high ability but gives up → first check if the task matches the cognitive stage.",

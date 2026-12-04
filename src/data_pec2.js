@@ -103,7 +103,7 @@ const add=[
 ["A Grade 1 teacher explains fractions only with symbols on the board, and pupils are lost. What went wrong?",["The lesson didn't match their cognitive stage","The pupils lack grit","The pupils are egocentric","The pupils are too old"],0,"**Developmental matching:** young learners need concrete objects."]]},
 
 {id:"pd7",tag:"Drill G",title:"Grit, PYD and the Five Cs: situations",notes:[
-"**Grit** = perseverance of effort + consistency of interest. **PYD** = start from strengths. **Five Cs:** Competence, Confidence, Connection, Character, Caring (+ Contribution).",
+"**Grit** = perseverance of effort + consistency of interest. **PYD** = start from strengths. **Five Cs:** Competence, Confidence, Connection, Character, Caring.",
 "**Behavioural** engagement = doing. **Emotional** engagement = belonging and caring about school."],q:[
 ["A student practises piano daily for three years despite failing two exams. This shows…",["consistency of interest only","perseverance of effort","the deficit model","emotional engagement"],1,"Keeps working after setbacks = **perseverance of effort**."],
 ["A student has wanted to be an engineer since Grade 5 and still does in Grade 10. This shows…",["consistency of interest","perseverance of effort only","egocentrism","Caring"],0,"Same long-term goal = **consistency of interest**."],
@@ -113,7 +113,7 @@ const add=[
 ["A report card comment lists only what a child does wrong. This reflects…",["Positive Youth Development","the deficit model","the Five Cs","grit"],1,"**Deficit model** = focus on weaknesses."],
 ["A student believes she can succeed in science after mastering a hard lab. Which C has grown?",["Confidence","Caring","Connection","Character"],0,"**Confidence** = belief in one's own ability."],
 ["A student learns to code a working app. Which C is this mainly?",["Competence","Caring","Character","Connection"],0,"**Competence** = skills and ability."],
-["A student organises a clean-up drive for the barangay. Which C does Lerner add for this?",["Contribution","Compliance","Control","Competition"],0,"The sixth C: **Contribution** to community."],
+["According to the Module 3 slides, when students build the Five Cs they show…",["deeper commitment and engagement in their schoolwork","less need for teachers","higher IQ scores","faster physical growth"],0,"Slide 13: the Five Cs lead to **deeper commitment and engagement**."],
 ["A student finds a lost wallet and returns it with all the money. Which C?",["Character","Competence","Connection","Confidence"],0,"**Character** = integrity and honesty."],
 ["A student participates actively and submits all work but says, 'I don't feel I belong here.' The teacher should build…",["behavioural engagement","emotional engagement","fine motor skills","seriation"],1,"She already shows **behavioural** engagement; belonging is **emotional**."],
 ["Letting students choose their project topic boosts engagement through…",["autonomy (meaningful choice)","punishment","ability grouping","unearned praise"],0,"**Meaningful choices** increase engagement."],
@@ -154,4 +154,35 @@ const add=[
 ];
 const mixIdx=S.sets.findIndex(t=>t.id==="mix");
 if(mixIdx>=0)S.sets.splice(mixIdx,0,...add);else S.sets.push(...add);
+})();
+/* Slide-by-slide check against the Canvas slides for Modules 1 to 3 (checked 4 Dec). */
+(function(){const S=APP.subjects.find(s=>s.key==="pec");if(!S)return;
+const set={id:"psc",tag:"Slide check",title:"Details straight from the slides",notes:[
+"Smaller details from the Module 1 to 3 slides that the other sets touch only lightly. Good for 'according to the slides' items.",
+"**Three age ranges for teens:** UNICEF 10–19 · Module 1 slides 11–21 · Module 2 'Teaching Adolescents' slide 12–18. Read which source the question names.",
+"**Adolescent brain:** prioritises **social rewards and novelty** → more risk-taking; channel it into safe, constructive challenges.",
+"**Filipino adolescents:** achievement honours the **family**; **peer connections** are the main engine of motivation; **spirituality and optimism** buffer stress."],q:[
+["According to Module 1, environmental factors such as prenatal nutrition, family and culture…",["actively regulate gene expression","have no effect on genes","only matter after age 18","replace genes entirely"],0,"Slide 5: environmental factors **regulate gene expression**."],
+["According to Module 1, genes provide…",["the foundational blueprint, innate tendencies and maturation patterns","all of a child's knowledge","cultural expectations","school readiness only"],0,"Slide 5: **biological factors**."],
+["Which describes infancy (birth to 2) in the Module 1 slides?",["Motor skills, cognitive processes and emotional attachments","Formal schooling and peers","Identity search","Career preparation"],0,"Slide 6."],
+["Language development, imaginative play and growing independence describe…",["early childhood (2–6)","infancy","middle childhood","adolescence"],0,"Slide 6: **early childhood**."],
+["According to Module 1, adolescents shift from concrete to abstract thinking, which enables…",["hypothetical reasoning and future planning","object permanence","reflexes","conservation of number only"],0,"Slide 11: the **adolescent shift**."],
+["Module 1 says puberty often triggers cognitive shifts and a heightened desire for…",["personal autonomy","more parental control","longer naps","imaginative play"],0,"Slide 14: puberty → **autonomy**."],
+["According to Module 1, educators should use developmental knowledge to build environments that are…",["responsive, supportive and empowering","strict, silent and uniform","test-focused","teacher-centred"],0,"Slides 16 and 18."],
+["The Module 2 slide on teaching adolescents uses which age range?",["12–18","10–19","11–21","7–11"],0,"Slide 15: 'Teaching Adolescents (Ages **12–18**)'."],
+["According to Module 2, the teenage brain prioritises social rewards and novelty, which can lead to…",["increased risk-taking","less interest in friends","earlier sleep","slower thinking"],0,"Slide 15: channel it into **safe, constructive** challenges."],
+["For widespread student exhaustion, Module 2 suggests teaching about circadian rhythms and…",["offering flexible deadlines for non-essential assignments","adding a test first thing","cancelling all homework forever","longer lectures"],0,"Slide 16."],
+["Animal walks and rhythmic stretching are Module 2's examples of…",["structured movement breaks for young children","fine motor drills","abstract reasoning tasks","sleep strategies"],0,"Slide 12: movement breaks about **every 20 minutes**."],
+["According to Module 2, consistent routines and simple choices help young children develop…",["self-regulation and confidence","abstract thinking","puberty","conservation"],0,"Slide 11."],
+["Module 2 says social play in early childhood mainly boosts…",["language development","fine motor skills only","grit","synaptic pruning"],0,"Slide 11: peer games build **communication and vocabulary**."],
+["Providing achievable challenges in middle childhood fosters…",["industry and a sense of competence","egocentrism","risk-taking","object permanence"],0,"Slide 13: echoes Erikson's **industry**."],
+["According to Module 2's interconnected milestones, social interaction shifts from…",["playing alongside peers to deep, meaningful friendships","friendships to isolation","adults only to peers only","competition to silence"],0,"Slide 18: **social milestones**."],
+["According to Module 2, early attachment patterns are the foundation for…",["emotional security, later self-regulation and resilience","fine motor skills","conservation","puberty"],0,"Slide 18: **emotional milestones**."],
+["In the Module 3 slides, the realisation that objects exist when hidden marks…",["the transition out of the sensorimotor stage","the start of adolescence","conservation","formal reasoning"],0,"Slide 4: **object permanence**."],
+["According to Module 3, conservation means understanding that…",["volume and mass stay constant when shape changes","objects exist when hidden","others see differently","hypotheses can be tested"],0,"Slide 6."],
+["According to Module 3, Filipino students often see academic achievement as a way to…",["honour their family and contribute to their collective future","compete against classmates","get away from home","please only teachers"],0,"Slide 15."],
+["According to Module 3, the primary engine for classroom motivation among Filipino students is…",["strong peer connections","grades alone","fear of punishment","technology"],0,"Slide 15."],
+["Module 3 suggests teaching students that intelligence is…",["a muscle that strengthens with effort and practice","fixed at birth","only measured by IQ","inherited only"],0,"Slide 18: **growth mindset**."],
+["According to Module 3, emotional safety in the classroom allows students to…",["take risks and grow","avoid all mistakes","finish early","skip difficult tasks"],0,"Slide 19: teacher as **facilitator**."]]};
+const mixIdx=S.sets.findIndex(t=>t.id==="mix");if(mixIdx>=0)S.sets.splice(mixIdx,0,set);else S.sets.push(set);
 })();
