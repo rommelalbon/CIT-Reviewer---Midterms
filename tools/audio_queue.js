@@ -2,7 +2,7 @@
 // Usage: node tools/audio_queue.js [subjectKeys...]   (default: pck pec ict)
 const fs=require('fs'),path=require('path');
 const R=path.join(__dirname,'..');
-const APP={subjects:[]};for(const f of ['data_pck.js','data_pck2.js','data_pck3.js','data_pec.js','data_ict.js','data_expl.js'])eval(fs.readFileSync(path.join(R,'src',f),'utf8'));
+const APP={subjects:[]};for(const f of ['data_pck.js','data_pck2.js','data_pck3.js','data_pec.js','data_pec2.js','data_ict.js','data_expl.js'])eval(fs.readFileSync(path.join(R,'src',f),'utf8'));
 const H=require(path.join(R,'src','hash.js'));
 const spoken=t=>String(t).replace(/\*\*/g,'').replace(/<[^>]+>/g,'').replace(/…/g,'...').replace(/___+/g,' blank ').replace(/→/g,' leads to ').replace(/≥/g,' at least ').replace(/±/g,' plus or minus ')
  .replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/\be\.g\./g,'for example').replace(/\bi\.e\./g,'that is').replace(/\bvs\.?\b/g,'versus').replace(/·/g,', ').replace(/\s+/g,' ').trim();
