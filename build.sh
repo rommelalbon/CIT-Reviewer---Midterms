@@ -10,7 +10,7 @@ UPD=$(TZ=Asia/Vientiane date +"%-d %b %Y")
   echo "const APP={subjects:[],updated:\"$UPD\"};"
   echo "const AUDIO_HAVE=new Set([$(ls audio 2>/dev/null | grep -E '^[0-9a-f]{16}\.mp3$' | sed 's/\.mp3$//;s/.*/"&"/' | paste -sd, -)]);"
   cat src/hash.js; cat src/gloss.js
-  for f in data_pck.js data_pck2.js data_pck3.js data_pec.js data_pec2.js data_pec3.js data_ict.js data_expl.js; do cat "src/$f"; echo; done
+  for f in data_pck.js data_pck2.js data_pck3.js data_pec.js data_pec2.js data_pec3.js data_pec4.js data_ict.js data_expl.js; do cat "src/$f"; echo; done
   cat src/app.js
   echo "</script>"
   echo "</body>"
