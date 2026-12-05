@@ -65,5 +65,6 @@ build("top3","Module 3: Piaget, grit, PYD and engagement",[
  ["PYD and the Five Cs","**PYD** sees students as active participants, strengths first (the **deficit model** sees only weaknesses). **Five Cs:** Competence, Confidence, Connection, Character, Caring.",["m3d.0","m3d.1","m3d.3","m3d.4","m3d.5","m3d.6","pd7.6","pd7.7"]],
  ["Engagement and growth mindset","**Behavioural** = does the work; **emotional** = feels they belong. Boost it with **choice**, praise for **specific effort and strategy**, and 'not yet'. A capable student giving up? First check the task fits.",["m3d.7","m3d.9","m3d.10","m3d.12","m3d.11"]]])
 ];
+S.podcast={src:"audio/podcast_pec.mp3",title:"Adolescence review podcast (49 min)",blurb:"Your review path as audio: key idea, questions with a pause to answer, then the answer and why. Download it before your ride so it plays offline with the screen locked."};
 S.sets.unshift(...add);
 })();
