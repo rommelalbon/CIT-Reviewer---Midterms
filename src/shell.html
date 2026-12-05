@@ -156,6 +156,34 @@ button{font:inherit;color:inherit}
 .fold ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:calc(var(--fs) - 1px)}
 .footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
 @media (prefers-reduced-motion:no-preference){.screen{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+
+/* review path, topics and key ideas */
+.sec{margin:22px 0 4px}
+.sub{font-size:14.5px;margin-bottom:12px}
+.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.step{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;cursor:pointer;padding:14px 16px}
+.step:hover:not([disabled]){border-color:var(--c)}
+.step[disabled]{opacity:.55;cursor:default}
+.step .num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--mono);border:2px solid var(--line);color:var(--muted)}
+.step .st{display:flex;flex-direction:column;gap:2px;min-width:0}
+.step .st b{font-size:16px;line-height:1.3}
+.step .st .muted{font-size:13.5px}
+.step .stat{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.step .pc,.setrow .pc{font:600 12px var(--mono);color:var(--muted)}
+.step.now{border:2px solid var(--c);background:var(--cs)}
+.step.now .num{background:var(--c);border-color:var(--c);color:var(--onc)}
+.step.done .num{background:var(--good);border-color:var(--good);color:var(--onc)}
+.setrow.mini{padding:10px 14px}
+.setrow.mini .t{font-weight:600;font-size:15px;margin-top:2px}
+.subj.past{opacity:.6}
+.topic{margin-top:14px;display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-left:4px solid var(--c);background:var(--cs);border-radius:0 10px 10px 0}
+.topic .tlbl{font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.topic b{font-size:15.5px}
+.hint{margin-top:10px;font-size:14.5px}
+.hint summary{cursor:pointer;color:var(--c);font-weight:600;min-height:32px;display:flex;align-items:center}
+.hint p{margin-top:6px;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.fb .key{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--cs);border:1px solid var(--line)}
+.fb .key b{color:var(--c)}
 </style>
 </head>
 <body>

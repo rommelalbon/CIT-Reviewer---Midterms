@@ -52,11 +52,12 @@ setPref("cx-theme",document.documentElement.dataset.theme||null,"theme");
 /* ---------- home ---------- */
 function home(){
  $app.style.removeProperty("--c");
- let h=prefsBar()+'<div class="eyebrow">Certificate in Teaching · First Wave</div><h1 style="margin-top:6px">CIT Exam Practice</h1><p class="muted" style="margin-top:8px">Short sets of exam-style questions, with quick notes before each set, instant feedback, a mistakes set and a timed mock exam. Ordered by priority.</p><div class="stack" style="margin-top:18px">';
+ let h=prefsBar()+'<div class="eyebrow">Certificate in Teaching · First Wave</div><h1 style="margin-top:6px">CIT Exam Practice</h1><p class="muted" style="margin-top:8px">Short sets of exam-style questions, with quick notes before each set, instant feedback, a mistakes set and a timed mock exam. Ordered by exam date.</p><div class="stack" style="margin-top:18px">';
  const runs=SUBJ.map(s=>[s,savedRun(s.key)]).filter(x=>x[1]).sort((a,b)=>b[1].at-a[1].at);
  if(runs.length){const [rs,r]=runs[0];h+='<button class="card cont" data-resume="'+rs.key+'" style="--c:var(--'+rs.key+');--cs:var(--'+rs.key+'-soft)"><div style="min-width:0"><div class="eyebrow">Pick up where you left off</div><h3 style="margin-top:4px">'+esc(rs.short)+' · '+esc(r.st.tag)+': '+esc(fullNames(r.st.title))+'</h3><p class="muted" style="font-size:14px;margin-top:2px">Back to '+runLabel(r)+'</p></div><span class="go">'+ICON.next+'</span></button>'}
- SUBJ.forEach(s=>{const d=new Date(s.date+"T00:00:00"),f=coverage(s);
-  h+='<button class="card subj" data-go="'+s.key+'" style="--c:var(--'+s.key+');--cs:var(--'+s.key+'-soft)"><div class="cal"><b>'+MON[d.getMonth()]+'</b><span>'+d.getDate()+'</span></div><div style="min-width:0"><span class="prio">Priority '+s.priority+'</span><h3 style="margin-top:6px">'+esc(s.code)+' · '+esc(s.short)+'</h3><p class="muted" style="font-size:14px">'+esc(s.when)+' · '+qCount(s)+' questions</p></div>'+ring(f,Math.round(f*100)+"%")+'</button>'});
+ const today=new Date();today.setHours(0,0,0,0);const past=s=>new Date(s.date+"T00:00:00")<today;
+ SUBJ.slice().sort((a,b)=>past(a)-past(b)||a.date.localeCompare(b.date)).forEach(s=>{const d=new Date(s.date+"T00:00:00"),f=coverage(s),dn=past(s),isToday=+d===+today;
+  h+='<button class="card subj'+(dn?' past':'')+'" data-go="'+s.key+'" style="--c:var(--'+s.key+');--cs:var(--'+s.key+'-soft)"><div class="cal"><b>'+MON[d.getMonth()]+'</b><span>'+d.getDate()+'</span></div><div style="min-width:0"><span class="prio">'+(dn?'Exam done':isToday?'Exam today':'Coming up')+'</span><h3 style="margin-top:6px">'+esc(s.code)+' · '+esc(s.short)+'</h3><p class="muted" style="font-size:14px">'+esc(s.when)+' · '+qCount(s)+' questions</p></div>'+ring(f,Math.round(f*100)+"%")+'</button>'});
  h+='</div><p class="footer">Progress is saved on this device only. Works offline once opened.<br>Updated '+APP.updated+'.</p>';
  show(h);$app.onclick=null;
 }
@@ -68,6 +69,27 @@ function subject(k){
  const nextI=s.sets.findIndex(st=>!(p.best[st.id]>=.75)),done=s.sets.filter(st=>p.best[st.id]>=.75).length;
  let h=topbar("home",s.code+" · "+s.short)+'<h2>'+esc(s.name)+'</h2><p class="muted" style="margin-top:4px">'+esc(s.when)+' · '+esc(s.format)+'</p>';
  const run=savedRun(k);
+ const path=s.sets.map((st,i)=>[st,i]).filter(x=>x[0].learn);
+ if(path.length){
+  if(run)h+='<button class="card cont" data-act="resume"><div style="min-width:0"><div class="eyebrow">Resume where you left off</div><h3 style="margin-top:4px">'+esc(fullNames(run.st.title))+'</h3><p class="muted" style="font-size:14px;margin-top:2px">Back to '+runLabel(run)+'</p></div><span class="go">'+ICON.next+'</span></button>';
+  const nextStep=path.findIndex(([st])=>!(p.best[st.id]>=.75));
+  h+='<h3 class="sec">Your review path</h3><p class="muted sub">Do these in order. Each question shows its topic, offers the key idea as a nudge, and repeats it after you answer.</p><ol class="path">';
+  const stepRow=(n,attr,title,sub,status,state)=>'<li><button class="card step '+state+'" '+attr+'><span class="num">'+(state==="done"?'✓':n)+'</span><span class="st"><b>'+title+'</b><span class="muted">'+sub+'</span></span><span class="stat">'+status+'</span></button></li>';
+  path.forEach(([st,i],n)=>{const b=p.best[st.id],done=b>=.75;
+   h+=stepRow(n+1,'data-set="'+i+'"',esc(fullNames(st.title)),st.q.length+' questions · '+[...new Set(st.q.map(q=>q.topic))].length+' topics',b!=null?starHTML(starsOf(b))+'<span class="pc">'+Math.round(b*100)+'%</span>':'',done?'done':n===nextStep?'now':'')});
+  h+=stepRow(path.length+1,'data-act="miss"'+(missN?'':' disabled'),'Retry missed',missN?missN+' question'+(missN>1?'s':'')+' to fix':'Nothing missed yet','', '');
+  h+=stepRow(path.length+2,'data-act="mock"','Mock exam',s.mock.n+' mixed questions · '+s.mock.min+' minutes, no hints',p.mock!=null?'<span class="pc">best '+p.mock+'%</span>':'',p.mock!=null?'done':'');
+  h+='</ol>';
+  const rest=s.sets.map((st,i)=>[st,i]).filter(x=>!x[0].learn);
+  h+='<details class="card fold" style="margin-top:18px"><summary>Extra practice ('+rest.length+' more sets, only if you have time)</summary><div class="stack" style="margin-top:12px">';
+  rest.forEach(([st,i])=>{const b=p.best[st.id];h+='<button class="card setrow mini" data-set="'+i+'"><div style="min-width:0"><div class="eyebrow">'+esc(st.tag)+' · '+st.q.length+'</div><div class="t">'+esc(fullNames(st.title))+'</div></div><div class="muted pc">'+(b!=null?Math.round(b*100)+'%':'')+'</div></button>'});
+  h+='</div></details>';
+  h+='<details class="card fold" style="margin-top:10px"><summary>What the exam will most likely test</summary><ul>'+s.eval.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul></details>';
+  show(h);
+  $app.onclick=e=>{const a=e.target.closest("[data-act]"),st=e.target.closest("[data-set]");
+   if(a){if(a.dataset.act==="home"){location.hash="";home()}else if(a.dataset.act==="resume"&&run)resumeSet(k,run);else if(a.dataset.act==="mock")startMock(k);else if(a.dataset.act==="miss"&&missN)startMiss(k)}
+   else if(st)notes(k,+st.dataset.set)};
+  return}
  if(run)h+='<button class="card cont" data-act="resume"><div style="min-width:0"><div class="eyebrow">Resume where you left off</div><h3 style="margin-top:4px">'+esc(run.st.tag)+': '+esc(fullNames(run.st.title))+'</h3><p class="muted" style="font-size:14px;margin-top:2px">Back to '+runLabel(run)+'</p></div><span class="go">'+ICON.next+'</span></button>';
  else if(nextI>=0){const st=s.sets[nextI];h+='<button class="card cont" data-set="'+nextI+'"><div style="min-width:0"><div class="eyebrow">'+(done?'Continue · '+done+' of '+s.sets.length+' sets done':'Start here')+'</div><h3 style="margin-top:4px">'+esc(st.tag)+': '+esc(fullNames(st.title))+'</h3><p class="muted" style="font-size:14px;margin-top:2px">Quick notes, then '+st.q.length+' questions</p></div><span class="go">'+ICON.next+'</span></button>'}
  else h+='<div class="card cont"><div><div class="eyebrow">All sets done</div><h3 style="margin-top:4px">Now take the mock exam and clear your mistakes.</h3></div></div>';
@@ -88,6 +110,7 @@ function subject(k){
 /* ---------- notes ---------- */
 function notes(k,i){
  const s=BY[k],st=s.sets[i];themed(s);stopAudio();
+ if(st.learn){const r=savedRun(k);if(r&&r.setId===st.id)resumeSet(k,r);else runSet(k,{title:st.title,tag:st.tag,items:st.q.map(q=>q),setId:st.id,feedback:true});return}
  show(topbar("sub",s.code+" · "+st.tag)+'<div class="card notes"><div class="eyebrow">Quick notes · read or listen first</div><h2 style="margin-top:4px">'+esc(fullNames(st.title))+'</h2><ul>'+st.notes.map(n=>'<li>'+rich(n)+'</li>').join("")+'</ul></div><p class="muted tip">Tip: say each bold term out loud and give your own classroom example before you start.</p>'+dock('',(()=>{const r=savedRun(k);return r&&r.setId===st.id?'<button class="btn ghost" data-act="go">Start over</button><button class="btn" data-act="resume">Resume, '+runLabel(r)+' '+ICON.next+'</button>':'<button class="btn" data-act="go">Start '+st.q.length+' questions '+ICON.next+'</button>'})()));
  document.querySelector(".screen").classList.add("has-dock");
  $app.onclick=e=>{const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act;
@@ -150,6 +173,9 @@ function runSet(k,cfg){
   let h=topbar("quit",s.code+" · "+(cfg.tag||cfg.title));
   h+='<div class="qhead"><span class="qnum">'+(retry?'Second chance':'Question '+(i+1)+' of '+items.length)+'</span>'+(cfg.minutes?'<span class="timer" id="tm"></span>':(streak>1?'<span class="streak">🔥 '+streak+' in a row</span>':''))+'</div><div class="bar"><i style="width:'+(Math.min(pos+(locked?1:0),seq.length)/seq.length*100)+'%"></i></div>';
   if(retry)h+='<p class="retry-note">You missed this one earlier. Try it again now while it\'s fresh.</p>';
+  if(q.topic){const fresh=!retry&&!cfg.miss&&(i===0||items[i-1].topic!==q.topic);const tn=[...new Set(items.map(x=>x.topic))],ti=tn.indexOf(q.topic)+1;
+   h+='<div class="topic'+(fresh?' fresh':'')+'"><span class="tlbl">'+(cfg.miss?'Topic':(fresh?'New topic · ':'Topic ')+ti+' of '+tn.length)+'</span><b>'+esc(q.topic)+'</b></div>';
+   if(!locked&&q.key)h+='<details class="hint"><summary>Need a nudge? Show the key idea</summary><p>'+rich(q.key)+'</p></details>'}
   h+='<div class="stem" id="stem">'+rich(q[0])+'</div><div class="opts" role="group" aria-label="Answer choices">';
   ord.forEach((j,p)=>{let cls="opt";if(locked){if(j===q[2])cls+=" right";else if(j===picked)cls+=" wrong";else cls+=" dim"}else if(picked===j)cls+=" sel";
    const mark=locked&&j===q[2]?'<span class="tick" aria-label="correct">✓</span>':locked&&j===picked?'<span class="tick x" aria-label="your answer">✗</span>':'';
@@ -160,6 +186,7 @@ function runSet(k,cfg){
    const others=ord.filter(j=>j!==q[2]&&j!==picked).map(j=>[q[1][j],gloss(q[1][j])]).filter(x=>x[1]);
    h+='<div class="fb '+(good?'ok':'no')+'" id="fb"><div class="fbh">'+(good?'<span class="ic">✓</span>'+pick(["Correct!","You got it!","Exactly right.","Nice work."]):'<span class="ic">✗</span>Not quite')+'</div>'+
      '<p class="ans"><span class="lbl">Answer</span>'+rich(q[1][q[2]])+'</p>'+
+     (q.key?'<div class="key"><span class="lbl">Remember</span>'+rich(q.key)+'</div>':'')+
      '<p class="why"><span class="lbl">Why</span>'+rich(q[3])+(gRight&&!overlap(gRight,q[3])?' <span class="gdef">'+esc(q[1][q[2]].replace(/\.$/,''))+': '+rich(gRight)+'</span>':'')+'</p>'+
      (gChosen?'<p class="chose"><span class="lbl">You chose</span><b>'+rich(q[1][picked])+'</b> <span class="gdef" style="display:inline">('+rich(gChosen)+')</span></p>':(!good?'<p class="chose"><span class="lbl">You chose</span>'+rich(q[1][picked])+'</p>':''))+
      (others.length?'<details class="cmp"><summary>Compare the other choices</summary><ul>'+others.map(([o,d])=>'<li><b>'+rich(o)+'</b>: '+rich(d)+'</li>').join('')+'</ul></details>':'')+
@@ -222,9 +249,9 @@ function result(k,cfg,items,ans){
 
 /* ---------- mock and mistakes ---------- */
 function startMock(k){
- const s=BY[k],total=qCount(s),n=Math.min(s.mock.n,total);
- let picked=[];s.sets.forEach(st=>{const share=Math.max(1,Math.round(n*st.q.length/total));picked=picked.concat(shuffle(st.q).slice(0,share))});
- picked=shuffle(picked).slice(0,n);
+ const s=BY[k],pool=s.sets.filter(st=>!st.learn),total=pool.reduce((a,st)=>a+st.q.length,0),n=Math.min(s.mock.n,total);
+ let picked=[];pool.forEach(st=>{const share=Math.max(1,Math.round(n*st.q.length/total));picked=picked.concat(shuffle(st.q).slice(0,share))});
+ const seen=new Set();picked=shuffle(picked).filter(q=>!seen.has(q[0])&&seen.add(q[0])).slice(0,n);
  runSet(k,{title:"Mock exam",tag:"Mock exam",items:picked,mock:true,feedback:false,minutes:s.mock.min});
 }
 function startMiss(k){
