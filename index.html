@@ -184,6 +184,9 @@ button{font:inherit;color:inherit}
 .hint p{margin-top:6px;padding:10px 12px;border-radius:10px;background:var(--soft)}
 .fb .key{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--cs);border:1px solid var(--line)}
 .fb .key b{color:var(--c)}
+.pod{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.pod audio{width:100%;margin-top:4px}
+.pod .btn{text-decoration:none;min-height:44px}
 </style>
 </head>
 <body>
@@ -2155,6 +2158,7 @@ function subject(k){
   h+=stepRow(path.length+1,'data-act="miss"'+(missN?'':' disabled'),'Retry missed',missN?missN+' question'+(missN>1?'s':'')+' to fix':'Nothing missed yet','', '');
   h+=stepRow(path.length+2,'data-act="mock"','Mock exam',s.mock.n+' mixed questions · '+s.mock.min+' minutes, no hints',p.mock!=null?'<span class="pc">best '+p.mock+'%</span>':'',p.mock!=null?'done':'');
   h+='</ol>';
+  if(s.podcast)h+='<div class="card pod"><div class="eyebrow">Listen on the go</div><h3 style="margin-top:4px">'+esc(s.podcast.title)+'</h3><p class="muted" style="font-size:14px;margin-top:2px">'+esc(s.podcast.blurb)+'</p><audio controls preload="none" src="'+s.podcast.src+'" title="'+esc(s.podcast.title)+'"></audio><a class="btn ghost wide" href="'+s.podcast.src+'" download>Download MP3 for offline listening</a></div>';
   const rest=s.sets.map((st,i)=>[st,i]).filter(x=>!x[0].learn);
   h+='<details class="card fold" style="margin-top:18px"><summary>Extra practice ('+rest.length+' more sets, only if you have time)</summary><div class="stack" style="margin-top:12px">';
   rest.forEach(([st,i])=>{const b=p.best[st.id];h+='<button class="card setrow mini" data-set="'+i+'"><div style="min-width:0"><div class="eyebrow">'+esc(st.tag)+' · '+st.q.length+'</div><div class="t">'+esc(fullNames(st.title))+'</div></div><div class="muted pc">'+(b!=null?Math.round(b*100)+'%':'')+'</div></button>'});
