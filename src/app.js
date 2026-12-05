@@ -63,6 +63,17 @@ function home(){
 }
 
 /* ---------- subject ---------- */
+function terms(k){
+ stopAudio();document.onkeydown=null;const s=BY[k],T=s.terms;themed(s);
+ let h=topbar("back",s.code+" · Theorists and terms")+'<h2>Theorists and technical terms</h2><p class="muted" style="margin-top:4px">Who said what, and what each term means. Type to filter.</p>';
+ h+='<input id="tf" class="tfilter" type="search" placeholder="Filter, e.g. Piaget, schema, MTSS" aria-label="Filter terms">';
+ h+='<h3 class="sec">Theorists and sources</h3><div class="stack" id="tl">'+T.theorists.map(([n,th,d])=>'<div class="card tcard" data-f="'+esc((n+' '+th+' '+d).toLowerCase())+'"><div class="eyebrow">'+esc(th)+'</div><h3 style="margin-top:4px">'+esc(n)+'</h3><p style="margin-top:6px;font-size:15px">'+rich(d)+'</p></div>').join('')+'</div>';
+ T.groups.forEach(([g,items])=>{h+='<h3 class="sec">'+esc(g)+'</h3><div class="card"><dl class="terms">'+items.map(([w,d])=>'<div class="trow" data-f="'+esc((w+' '+d).toLowerCase())+'"><dt>'+esc(w)+'</dt><dd>'+rich(d)+'</dd></div>').join('')+'</dl></div>'});
+ h+='<button class="btn wide" data-act="drill" style="margin-top:18px">Drill these terms (review path step 5)</button>';
+ show(h);
+ const f=document.getElementById("tf");f.oninput=()=>{const v=f.value.trim().toLowerCase();document.querySelectorAll("[data-f]").forEach(el=>{el.style.display=!v||el.dataset.f.includes(v)?"":"none"})};
+ $app.onclick=e=>{const a=e.target.closest("[data-act]");if(!a)return;if(a.dataset.act==="back")subject(k);else if(a.dataset.act==="drill"){const i=s.sets.findIndex(t=>t.id==="top4");if(i>=0)notes(k,i)}};
+}
 function subject(k){
  stopAudio();document.onkeydown=null;
  const s=BY[k];themed(s);const p=prog(k);const missN=Object.keys(p.miss).length;
@@ -80,6 +91,7 @@ function subject(k){
   h+=stepRow(path.length+1,'data-act="miss"'+(missN?'':' disabled'),'Retry missed',missN?missN+' question'+(missN>1?'s':'')+' to fix':'Nothing missed yet','', '');
   h+=stepRow(path.length+2,'data-act="mock"','Mock exam',s.mock.n+' mixed questions · '+s.mock.min+' minutes, no hints',p.mock!=null?'<span class="pc">best '+p.mock+'%</span>':'',p.mock!=null?'done':'');
   h+='</ol>';
+  if(s.terms)h+='<button class="card cont" data-act="terms" style="margin-top:14px"><div style="min-width:0"><div class="eyebrow">Cheat sheet</div><h3 style="margin-top:4px">Theorists and technical terms</h3><p class="muted" style="font-size:14px;margin-top:2px">'+s.terms.theorists.length+' theorists and sources · '+s.terms.groups.reduce((a,g)=>a+g[1].length,0)+' key terms, each explained in one line</p></div><span class="go">'+ICON.next+'</span></button>';
   if(s.podcast)h+='<div class="card pod"><div class="eyebrow">Listen on the go</div><h3 style="margin-top:4px">'+esc(s.podcast.title)+'</h3><p class="muted" style="font-size:14px;margin-top:2px">'+esc(s.podcast.blurb)+'</p><audio controls preload="none" src="'+s.podcast.src+'" title="'+esc(s.podcast.title)+'"></audio><a class="btn ghost wide" href="'+s.podcast.src+'" download>Download MP3 for offline listening</a></div>';
   const rest=s.sets.map((st,i)=>[st,i]).filter(x=>!x[0].learn);
   h+='<details class="card fold" style="margin-top:18px"><summary>Extra practice ('+rest.length+' more sets, only if you have time)</summary><div class="stack" style="margin-top:12px">';
@@ -88,7 +100,7 @@ function subject(k){
   h+='<details class="card fold" style="margin-top:10px"><summary>What the exam will most likely test</summary><ul>'+s.eval.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul></details>';
   show(h);
   $app.onclick=e=>{const a=e.target.closest("[data-act]"),st=e.target.closest("[data-set]");
-   if(a){if(a.dataset.act==="home"){location.hash="";home()}else if(a.dataset.act==="resume"&&run)resumeSet(k,run);else if(a.dataset.act==="mock")startMock(k);else if(a.dataset.act==="miss"&&missN)startMiss(k)}
+   if(a){if(a.dataset.act==="home"){location.hash="";home()}else if(a.dataset.act==="resume"&&run)resumeSet(k,run);else if(a.dataset.act==="mock")startMock(k);else if(a.dataset.act==="miss"&&missN)startMiss(k);else if(a.dataset.act==="terms")terms(k)}
    else if(st)notes(k,+st.dataset.set)};
   return}
  if(run)h+='<button class="card cont" data-act="resume"><div style="min-width:0"><div class="eyebrow">Resume where you left off</div><h3 style="margin-top:4px">'+esc(run.st.tag)+': '+esc(fullNames(run.st.title))+'</h3><p class="muted" style="font-size:14px;margin-top:2px">Back to '+runLabel(run)+'</p></div><span class="go">'+ICON.next+'</span></button>';
