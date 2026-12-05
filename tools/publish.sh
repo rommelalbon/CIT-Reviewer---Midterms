@@ -7,7 +7,7 @@ while true; do
   git add audio index.html sw.js 2>/dev/null
   if ! git diff --cached --quiet; then
     n=$(ls audio | grep -Ec '^[0-9a-f]{16}\.mp3$')
-    git -c user.name="Rommel Albon" -c user.email="rommelalbon@users.noreply.github.com" commit -q -m "Audio: $n clips recorded
+    git commit -q -m "Audio: $n clips recorded
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01MnJEgtMna5cydUMLzH1E3M"
