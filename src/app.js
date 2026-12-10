@@ -69,7 +69,7 @@ function terms(k){
  h+='<input id="tf" class="tfilter" type="search" placeholder="Filter, e.g. Piaget, schema, MTSS" aria-label="Filter terms">';
  h+='<h3 class="sec">Theorists and sources</h3><div class="stack" id="tl">'+T.theorists.map(([n,th,d])=>'<div class="card tcard" data-f="'+esc((n+' '+th+' '+d).toLowerCase())+'"><div class="eyebrow">'+esc(th)+'</div><h3 style="margin-top:4px">'+esc(n)+'</h3><p style="margin-top:6px;font-size:15px">'+rich(d)+'</p></div>').join('')+'</div>';
  T.groups.forEach(([g,items])=>{h+='<h3 class="sec">'+esc(g)+'</h3><div class="card"><dl class="terms">'+items.map(([w,d])=>'<div class="trow" data-f="'+esc((w+' '+d).toLowerCase())+'"><dt>'+esc(w)+'</dt><dd>'+rich(d)+'</dd></div>').join('')+'</dl></div>'});
- h+='<button class="btn wide" data-act="drill" style="margin-top:18px">Drill these terms (review path step 5)</button>';
+ if(s.sets.some(x=>x.id==="top4"))h+='<button class="btn wide" data-act="drill" style="margin-top:18px">Drill these terms (review path step 5)</button>';
  show(h);
  const f=document.getElementById("tf");f.oninput=()=>{const v=f.value.trim().toLowerCase();document.querySelectorAll("[data-f]").forEach(el=>{el.style.display=!v||el.dataset.f.includes(v)?"":"none"})};
  $app.onclick=e=>{const a=e.target.closest("[data-act]");if(!a)return;if(a.dataset.act==="back")subject(k);else if(a.dataset.act==="drill"){const i=s.sets.findIndex(t=>t.id==="top4");if(i>=0)notes(k,i)}};
