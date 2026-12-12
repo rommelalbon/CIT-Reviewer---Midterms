@@ -18,3 +18,4 @@ UPD=$(TZ=Asia/Vientiane date +"%-d %b %Y")
 } > index.html
 sed -i "s/^const VERSION=.*/const VERSION=\"cx-$VER\";/" sw.js
 echo "Built index.html ($VER)"
+node "$(dirname "$0")/tools/make_module4.js"
