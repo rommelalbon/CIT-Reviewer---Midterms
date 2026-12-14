@@ -59,5 +59,5 @@ const meta={badge:'PEC 112 · ICT · Finals',title:'Modules 4 to 6 Finals Quest'
  css:':root:not([data-theme="dark"]){--c:#1d6f67;--c2:#2f9a8c;--cs:#e0efe9}@media (prefers-color-scheme:dark){:root{--c:#7fcabd;--c2:#a6dcd2;--cs:#1d3532}}'};
 const data=JSON.stringify({meta,topics,terms,sort}).replace(/</g,'\\u003c');
 const tpl=fs.readFileSync(path.join(R,'src','module4_template.html'),'utf8');
-fs.writeFileSync(path.join(R,'ict-finals.html'),tpl.replace('/*TITLE*/Module 4 Quest','ICT Finals Quest').replace('/*DATA*/null',data));
-console.log('ict-finals.html',topics.length,'levels',topics.reduce((a,t)=>a+t.q.length,0),'questions',terms.length,'terms',sort.length,'sort rounds');
+fs.writeFileSync(path.join(R,'ict-finals-quest.html'),tpl.replace('/*TITLE*/Module 4 Quest','ICT Finals Quest').replace('/*DATA*/null',data));
+console.log('ict-finals-quest.html',topics.length,'levels',topics.reduce((a,t)=>a+t.q.length,0),'questions',terms.length,'terms',sort.length,'sort rounds');

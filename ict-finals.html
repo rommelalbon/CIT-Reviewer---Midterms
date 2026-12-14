@@ -1,160 +1,556 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ICT Finals Quest</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<title>ICT Finals Lesson Reviewer · Modules 4 to 6</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#fbf6ef;--panel:#fff;--ink:#1d1a16;--muted:#6b6358;--line:#eadfce;--soft:#f4ebdd;
- --c:#b0600a;--c2:#e08a2c;--cs:#fbecd9;--good:#13804a;--good-s:#dcf3e6;--bad:#c0352b;--bad-s:#fbe3e0;--teal:#0f7a73;--teal-s:#e2f3f1;--gold:#c98a12;
+:root{--bg:#f6f8f6;--panel:#fff;--ink:#17201e;--muted:#5d6b67;--line:#dfe8e4;--soft:#eef4f1;
+ --c:#1d6f67;--c2:#2f9a8c;--cs:#e0efe9;--ex:#fff6e8;--exl:#e3a04a;--rem:#f3eefc;--reml:#6b4fbf;--m5:#b0600a;--m6:#5b3fa0;
  --display:"Bricolage Grotesque","Inter",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15120e;--panel:#211c16;--ink:#f3ece2;--muted:#b3a897;--line:#3a3128;--soft:#2b241c;--c:#f0a454;--c2:#f6bd7c;--cs:#3a2a18;--good:#5fd08f;--good-s:#173726;--bad:#ff8a7e;--bad-s:#3d1d1a;--teal:#5cc9bf;--teal-s:#143331;--gold:#f0c15a}}
+@media (prefers-color-scheme:dark){:root{--bg:#111715;--panel:#19211f;--ink:#edf3f1;--muted:#a6b5b0;--line:#2c3835;--soft:#1f2926;--c:#7fcabd;--c2:#a6dcd2;--cs:#1d3532;--ex:#2c2416;--exl:#e3a04a;--rem:#241e33;--reml:#b9a4f5;--m5:#f0a454;--m6:#b9a4f5}}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-text-size-adjust:100%}
-#app{max-width:760px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left)) 60px}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}
-button{font:inherit;color:inherit;cursor:pointer}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:14px;text-decoration:none;color:var(--ink)}
-.chip.xp{background:var(--cs);border-color:transparent;color:var(--c)}
-.hero{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border-radius:22px;padding:20px;position:relative;overflow:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--body);-webkit-text-size-adjust:100%}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 80px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0}
+a{color:var(--c)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:780px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-left));display:flex;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font:600 14px var(--body);color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.prog{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--c);width:0;transition:width .3s}
+.pcount{font:600 13px var(--body);color:var(--muted);white-space:nowrap}
+.hero{margin:18px 0 8px;padding:22px 20px;border-radius:22px;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff}
 .hero h1{font-size:clamp(26px,6vw,34px);font-weight:800}
-.hero p{margin:6px 0 0;opacity:.95}
-.hero .bar{height:10px;background:rgba(255,255,255,.3);border-radius:99px;margin-top:14px;overflow:hidden}
-.hero .bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .4s}
-.hero .meta{display:flex;gap:14px;margin-top:8px;font-weight:600;font-size:14px;flex-wrap:wrap}
-.sec{margin:22px 0 10px;font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(max-width:520px){.grid{grid-template-columns:1fr}}
-.lvl{display:flex;gap:12px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%}
-.lvl:hover{border-color:var(--c)}
-.lvl .n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 18px var(--display);background:var(--cs);color:var(--c)}
-.lvl.done .n{background:var(--good);color:#fff}
-.lvl b{display:block;font-size:15px;line-height:1.3}
-.lvl small{color:var(--muted)}
-.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media(max-width:520px){.games{grid-template-columns:1fr}}
-.game{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left}
-.game:hover{border-color:var(--teal)}
-.game .e{font-size:26px}
-.game b{display:block;margin-top:4px}
-.game small{color:var(--muted)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0}
-.learn h2{font-size:22px;margin-bottom:8px}
-.learn ul{margin:6px 0 0;padding-left:20px}.learn li{margin:4px 0}
-.ex{border-left:4px solid var(--teal);background:var(--teal-s);border-radius:0 12px 12px 0;padding:10px 12px;margin-top:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font-weight:700;background:var(--c);color:#fff;min-height:48px}
-.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
-.btn.teal{background:var(--teal)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row .btn{flex:1 1 150px}
-.q{font-weight:600;font-size:18px;margin:6px 0 12px}
-.opts{display:flex;flex-direction:column;gap:9px}
-.opt{text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;min-height:50px}
-.opt:hover:not(:disabled){border-color:var(--c)}
-.opt.right{border-color:var(--good);background:var(--good-s)}.opt.wrong{border-color:var(--bad);background:var(--bad-s)}
-.opt:disabled{cursor:default}
-.fb{margin-top:12px;border-radius:14px;padding:12px 14px}.fb.ok{background:var(--good-s)}.fb.no{background:var(--bad-s)}
-.fb b.h{display:block;margin-bottom:2px}
-.meter{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:600;font-size:14px}
-.streak{color:var(--gold)}
-.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.cats .opt{text-align:center;font-weight:600}
-.scen{font:600 19px/1.4 var(--display);padding:18px;border-radius:16px;background:var(--soft);margin:8px 0 14px;text-align:center}
-.flipwrap{perspective:1000px}
-.flip{position:relative;height:220px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
-.flip.on{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;border:1px solid var(--line)}
-.front{background:linear-gradient(135deg,var(--teal),#2aa198);color:#fff;font:800 26px var(--display)}
-.back{background:var(--panel);transform:rotateY(180deg);font-size:17px}
-.big{font:800 56px var(--display);color:var(--c);line-height:1}
-.badge{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--cs);color:var(--c);font-weight:700;font-size:13px}
-.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.lights button{border-radius:14px;padding:12px;border:2px solid var(--line);background:var(--panel);font-weight:700}
-.lights button.on{border-color:var(--c);background:var(--cs)}
-textarea{width:100%;min-height:80px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;padding:10px;margin-top:8px}
-.foot{margin-top:24px;color:var(--muted);font-size:13px;text-align:center}
-.pop{animation:pop .35s ease}@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
-@media (prefers-reduced-motion:reduce){.flip{transition:none}.pop{animation:none}}
+.hero p{margin:8px 0 0;opacity:.95}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.how span{background:rgba(255,255,255,.18);border-radius:99px;padding:4px 10px;font-size:13.5px;font-weight:600}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:16px 0}
+.toc h3{font-size:18px;margin-bottom:6px}
+.toc .mod{font:700 12.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:6px 4px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.toc a:hover{background:var(--soft)}
+.toc a .t{flex:1}.toc a .ok{color:var(--c);font-weight:700;visibility:hidden}.toc a.done .ok{visibility:visible}
+.modhead{margin:34px 0 6px;padding:14px 16px;border-radius:16px;color:#fff;background:var(--c)}
+.modhead.m5{background:var(--m5)}.modhead.m6{background:var(--m6)}
+.modhead small{display:block;font:700 12.5px var(--body);letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.modhead h2{font-size:22px;margin-top:2px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px;margin:14px 0}
+.lesson .num{font:700 13px var(--body);color:var(--c);letter-spacing:.04em}
+.lesson h2{font-size:23px;margin:4px 0 10px}
+.what{font-size:17.5px;margin:0 0 12px;padding:12px 14px;background:var(--soft);border-radius:14px}
+.lesson h3{font-size:17px;margin:16px 0 6px}
+ul,ol{margin:4px 0 8px;padding-left:22px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+.ex{background:var(--ex);border-left:4px solid var(--exl);border-radius:0 14px 14px 0;padding:10px 14px;margin:12px 0}
+.ex h4,.rem h4{margin:0 0 4px;font:700 14px var(--body);letter-spacing:.04em;text-transform:uppercase}
+.ex ul{margin:0;padding-left:20px}
+.subj{display:inline-block;font:700 11.5px var(--body);padding:1px 7px;border-radius:99px;background:var(--panel);border:1px solid var(--line);margin-right:4px;letter-spacing:.03em}
+.rem{background:var(--rem);border-left:4px solid var(--reml);border-radius:0 14px 14px 0;padding:10px 14px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 14px;font:600 14.5px var(--body);cursor:pointer;min-height:44px}
+.btn.done{background:var(--c);border-color:var(--c);color:#fff}
+.btn.top{margin-left:auto}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
+.quest{display:block;margin:22px 0;padding:16px 18px;border-radius:18px;background:var(--cs);text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.quest b{font-family:var(--display);font-size:19px}
+@media print{.bar,.row,.toc,.quest{display:none}.lesson{break-inside:avoid-page}}
 </style></head><body>
-<canvas id="confetti"></canvas>
-<div id="app"></div>
+<div class="bar"><div class="in"><a class="chip" href="./#ict">← App</a><a class="chip" href="#toc">Contents</a><div class="prog"><i id="pb"></i></div><span class="pcount" id="pc">0/18</span></div></div>
+<div class="wrap">
+
+<header class="hero">
+<h1>ICT Finals · Lesson Reviewer</h1>
+<p>Technology for Teaching and Learning 1, Modules 4 to 6. Each lesson follows the Canvas order: what it is, the key points, how it looks in a real classroom, and one thing to remember.</p>
+<div class="how"><span>📖 Follow along in class</span><span>🔊 Listen to any lesson</span><span>✅ Tick when covered</span></div>
+</header>
+
+<nav class="toc" id="toc"><h3>Lessons</h3><div id="tocl"></div></nav>
+
+<!-- ================= MODULE 4 ================= -->
+<div class="modhead"><small>Module 4</small><h2>ICT in Various Content Areas</h2></div>
+
+<section class="lesson" id="l41" data-t="4.1 Digital literacy skills in the 21st century">
+<div class="num">LESSON 4.1</div><h2>Digital literacy skills in the 21st century</h2>
+<p class="what"><b>Digital literacies</b> are a person's abilities to work, learn and behave well and responsibly in a digital society. It's more than knowing how to use a gadget.</p>
+<h3>The 7 digital literacies</h3>
+<ol>
+<li><b>Media literacy:</b> reading media critically and using multimedia to create.</li>
+<li><b>Information literacy:</b> finding information online, interpreting it and checking if it's valid before sharing.</li>
+<li><b>ICT literacy:</b> choosing and using the right device, app or service for a task.</li>
+<li><b>Communications and collaborations:</b> taking part in digital networks for learning.</li>
+<li><b>Identity management:</b> keeping your online identity safe and your reputation positive.</li>
+<li><b>Learning skills:</b> knowing how to study and learn well with technology.</li>
+<li><b>Digital scholarship:</b> joining professional and research practice online.</li>
+</ol>
+<h3>The 4Cs, plus 2</h3>
+<ul>
+<li><b>Critical thinking:</b> solving problems, not accepting claims without checking, telling <b>facts from opinions</b>.</li>
+<li><b>Creativity:</b> thinking out of the box and looking at a problem from many angles.</li>
+<li><b>Communication:</b> expressing ideas clearly and in an organised way, face to face or online.</li>
+<li><b>Collaboration:</b> working well with others in pairs or teams.</li>
+<li>Added: <b>citizenship</b> (called <b>netizenship</b> online: following the norms of acceptable behaviour) and <b>character</b> (the reputable digital identity you project).</li>
+</ul>
+<h3>The 8 digital literacy skills</h3>
+<div class="tw"><table><tr><th>Skill</th><th>Meaning</th></tr>
+<tr><td>Coding</td><td>A universal language; basic HTML, CSS and JavaScript show how web pages work.</td></tr>
+<tr><td>Collaboration</td><td>Working together online, e.g. in Google Docs.</td></tr>
+<tr><td>Cloud software</td><td>Storing everything from photos to projects online.</td></tr>
+<tr><td>Word processing software</td><td>Google, Microsoft Online, Dropbox for making and managing documents.</td></tr>
+<tr><td>Screencasting</td><td>A video recording of your screen, usually with audio. (A picture of the screen is a <b>print screen</b>.)</td></tr>
+<tr><td>Personal archiving</td><td>Metadata, tags, keywords and categories: how you are represented online.</td></tr>
+<tr><td>Information evaluation</td><td>Using critical thinking to weed out fake news.</td></tr>
+<tr><td>Use of social media</td><td>Using it for the right purpose, e.g. following news in your field.</td></tr></table></div>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">ARALING PANLIPUNAN</span>Students check a viral “historical fact” post against two reliable sites before using it in a report: <b>information literacy</b> and <b>information evaluation</b>.</li>
+<li><span class="subj">ENGLISH</span>The class writes one story together in a shared Google Doc, each adding a paragraph: <b>collaboration</b>.</li>
+<li><span class="subj">MATHS</span>A student records a 2-minute screencast explaining how she solved a problem, for classmates who were absent: <b>screencasting</b>.</li>
+<li><span class="subj">HOMEROOM</span>Students set their accounts to private and talk about what their posts say about them: <b>identity management</b>.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Digital literacies = the 7 capabilities. Digital literacy <i>skills</i> = the 8 practical skills. Critical thinking is the one about <b>facts vs opinions</b>.</div>
+</section>
+
+<section class="lesson" id="l42" data-t="4.2 Instructional design models">
+<div class="num">LESSON 4.2</div><h2>Instructional design models</h2>
+<p class="what"><b>Instructional design</b> is a systematic process of turning what we know about learning into plans for materials and activities. You analyse the need, build a way to deliver it, then try it out and evaluate it.</p>
+<p>A design model helps you identify the problem, set goals, know your learners, plan strategies, assess outcomes and check if goals were met. Models give structure; some come from theory, some from practice.</p>
+<h3>ADDIE: five phases</h3>
+<div class="tw"><table><tr><th>Phase</th><th>What happens</th></tr>
+<tr><td><b>Analysis</b></td><td>The basis of all phases: define the problem, the audience, the causes, possible solutions.</td></tr>
+<tr><td><b>Design</b></td><td>How content is organised and presented, the format, activities and how learning is measured.</td></tr>
+<tr><td><b>Development</b></td><td>Producing the materials: guides, slides, quizzes, web pages.</td></tr>
+<tr><td><b>Implementation</b></td><td>Actually delivering the instruction.</td></tr>
+<tr><td><b>Evaluation</b></td><td>Collecting and analysing data to see if objectives were met and what to improve.</td></tr></table></div>
+<h3>Other models</h3>
+<ul>
+<li><b>ASSURE</b> (Smaldino): focuses on <b>selecting</b> materials rather than developing them; classroom-oriented. It starts with knowing the <b>learner</b> in detail, needs clear objectives, and ends with <b>reflection</b>. “It's not about the technology and media. It's about the learners.”</li>
+<li><b>ARCS</b> (Keller): a model for <b>motivation</b>: <b>Attention, Relevance, Confidence, Satisfaction</b>.</li>
+<li><b>Morrison, Ross and Kemp</b>: 9 steps, <b>circular and flexible</b> (you can start at any step), learner-centred, a <b>cognitive</b> model.</li>
+<li>ID models: <b>advantages</b> cost-effective, saves time, effective, systematic. <b>Disadvantages</b> very linear, can limit creativity, time-consuming.</li>
+</ul>
+<h3>Gagné's Nine Events of Instruction</h3>
+<div class="tw"><table><tr><th>Stage</th><th>Events</th></tr>
+<tr><td>Preparation</td><td>1 Gain attention · 2 Inform learners of objectives · 3 Stimulate recall of prior learning</td></tr>
+<tr><td>Instruction and practice</td><td>4 Present information · 5 Provide guidance · 6 Elicit performance · 7 Provide feedback</td></tr>
+<tr><td>Assessment and transfer</td><td>8 Assess performance · 9 Enhance retention and transfer</td></tr></table></div>
+<h3>Bloom's revised taxonomy (lowest to highest)</h3>
+<p><b>Remember</b> (list, define) → <b>Understand</b> (summarise, explain) → <b>Apply</b> (use, solve) → <b>Analyse</b> (compare, break down) → <b>Evaluate</b> (judge, justify) → <b>Create</b> (design, compose).</p>
+<h3>Merrill's Principles of Instruction</h3>
+<p><b>Problem-centred</b> (real-world problems) · <b>Activation</b> (bring out prior knowledge) · <b>Demonstration</b> (show the steps) · <b>Application</b> (let them practise) · <b>Integration</b> (use it in their own lives).</p>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">SCIENCE</span>A Grade 7 teacher plans a unit on waves. She finds out what students already know (<b>Analysis</b>), plans the activities and quiz (<b>Design</b>), makes the slides and worksheet (<b>Development</b>), teaches it (<b>Implementation</b>), then checks the quiz results to improve it (<b>Evaluation</b>).</li>
+<li><span class="subj">ENGLISH</span>Gagné in one lesson: open with a funny mixed-up sentence (<b>gain attention</b>), say “Today you'll fix run-on sentences” (<b>objectives</b>), ask what a sentence needs (<b>recall</b>), teach, guide, let them try, give feedback, a short quiz, then they write their own paragraph (<b>transfer</b>).</li>
+<li><span class="subj">MAPEH</span>Bloom's levels: name the parts of a drum (<b>remember</b>), compare two rhythms (<b>analyse</b>), compose a 4-beat pattern (<b>create</b>).</li>
+<li><span class="subj">TLE</span>ARCS: a cooking class starts with a short video of a dish (<b>attention</b>), links it to cooking at home (<b>relevance</b>), gives easy first steps (<b>confidence</b>) and lets them taste the result (<b>satisfaction</b>).</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>ADDIE starts with <b>Analysis</b>. ASSURE = <b>select</b>, not develop. ARCS = <b>motivation</b>. MRK = <b>circular</b>. Bloom's highest = <b>Create</b>.</div>
+</section>
+
+<section class="lesson" id="lrd" data-t="Reading: Teacher as educational designer">
+<div class="num">READING · TEACHING MODELS (KILBANE AND MILMAN), CHAPTER 1</div><h2>Teacher as educational designer</h2>
+<p class="what">An <b>educational designer</b> is a teacher who plans with purpose, uses systematic processes to spot learning challenges, and solves them with a wide range of models, strategies and technologies.</p>
+<ul>
+<li>It needs a <b>new mind-set</b> (you are a problem solver in control of your practice), a <b>broad skill set</b> (systematic planning and assessment) and a <b>high-quality tool set</b> (models, strategies, technologies).</li>
+<li><b>Five trends</b> changing education: <b>digital technologies, access to information, globalisation, equity, accountability</b>.</li>
+<li><b>P21 framework:</b> the <b>4Cs</b> (creativity, communication, collaboration, critical thinking) are as important as the <b>3Rs</b> (reading, writing, arithmetic).</li>
+<li><b>ISTE NETS•S</b> five areas for students: creativity and innovation · communication and collaboration · research and information fluency · digital citizenship · technology operations and concepts.</li>
+<li><b>Revised Bloom's knowledge types:</b> <b>factual</b> (key vocabulary) · <b>conceptual</b> (how categories relate) · <b>procedural</b> (how to do something) · <b>metacognitive</b> (knowing your own thinking).</li>
+<li>The book's 10 models: Direct Instruction, Concept Attainment, Concept Development, Inductive, Vocabulary Acquisition, Inquiry, Problem-Based Learning, Cooperative Learning, Integrative, Socratic Seminar.</li>
+</ul>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li>In the opening story, Betty, a Grade 2 teacher, gets a renovated school full of new technology. Her challenge isn't access any more: it's deciding <b>which</b> tools to use, <b>when</b> and <b>how</b>. That's thinking like an educational designer.</li>
+<li><span class="subj">SCIENCE</span>Knowledge types in one topic: the names of the planets (<b>factual</b>), why planets are grouped as rocky or gas (<b>conceptual</b>), how to make a scale model (<b>procedural</b>), “which study method helps me remember this best?” (<b>metacognitive</b>).</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Mind-set, skill set, tool set. 4Cs = 3Rs in importance.</div>
+</section>
+
+<section class="lesson" id="l43" data-t="4.3 Technology-enhanced lesson exemplars">
+<div class="num">LESSON 4.3</div><h2>Technology-enhanced teaching lesson exemplars</h2>
+<p class="what">Lesson exemplars are ready-to-use plans that show good teaching <b>amplified</b> by technology. The point is purposeful use, not “using a gadget” for effect.</p>
+<p>Standard structure: <b>Objectives → Subject Matter → Procedure → Evaluation → Assignment</b>. They should work with a full lab, one projector, or just phones.</p>
+<h3>Tools that enhance teaching</h3>
+<ul>
+<li><b>Blackboard:</b> a course management system for online content and courses.</li>
+<li><b>Clickers (classroom response systems):</b> students answer on a device and results show instantly. <b>Anonymity</b> encourages everyone to answer. Web versions like Poll Everywhere work on phones.</li>
+<li><b>Online collaboration tools:</b> shared docs, sites, wikis, blogs.</li>
+<li><b>Information visualisation:</b> infographics, maps, timelines that turn words into pictures.</li>
+<li><b>Flipped classroom:</b> the lecture moves out of class (videos, podcasts); class time is for applying and creating.</li>
+<li><b>Games:</b> can lead to deeper learning, e.g. role-play games set in the past.</li>
+<li><b>Going online:</b> <b>synchronous</b> = real time (live chat, video conferencing, virtual hand raising). <b>Asynchronous</b> = delayed (email, threaded discussions, bulletin boards).</li>
+</ul>
+<h3>Lesson plan formats in the module</h3>
+<div class="tw"><table><tr><th>Format</th><th>Parts</th></tr>
+<tr><td><b>4A's</b></td><td>Activity · Analysis · Abstraction · Application (after preliminaries, review and motivation), then assessment, assignment and a reflection on how many learners reached 80%.</td></tr>
+<tr><td><b>7Es</b></td><td><b>Elicit</b> (prior knowledge) · Engage · Explore · Explain · Elaborate · Evaluate · Extend</td></tr>
+<tr><td><b>ILAW</b></td><td><b>Intention</b> (competency, objectives, learner context) · <b>Learning Experience</b> (pre-lesson and flow) · <b>Assessment</b> · <b>Ways Forward</b> (extended learning, reflections). Also asks you to declare how AI was used.</td></tr></table></div>
+<p><b>ILAW's 8 design principles:</b> clear goals · scaffolding · checks for understanding · active retrieval and spacing · self-awareness and metacognition · social learning · values and purpose · inclusion.</p>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">ARALING PANLIPUNAN</span>Before discussing a law, the teacher runs a phone poll: “Should students wear uniforms?” Everyone answers because it's anonymous, and the split result starts the debate: <b>clicker / response system</b>.</li>
+<li><span class="subj">SCIENCE</span>Students watch a 6-minute video on photosynthesis at home, then do the leaf experiment in class: <b>flipped classroom</b>.</li>
+<li><span class="subj">SCIENCE</span>The module's 7Es sample on waves: review distance and displacement (<b>Elicit</b>), a video (<b>Engage</b>), rope and Slinky activity (<b>Explore</b>), students report (<b>Explain</b>), more questions (<b>Elaborate</b>), a quiz (<b>Evaluate</b>), why waves matter in real life (<b>Extend</b>).</li>
+<li><span class="subj">FILIPINO</span>4A's: a picture puzzle (<b>Activity</b>), “What did you notice?” (<b>Analysis</b>), the teacher sums up the rule (<b>Abstraction</b>), students write their own sentences (<b>Application</b>).</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>7Es starts with <b>Elicit</b>. ILAW template = Intention, Learning Experience, Assessment, Ways Forward. (The 4.4 intro also expands ILAW as Innovation, Leadership, Access, Well-being.)</div>
+</section>
+
+<section class="lesson" id="l44" data-t="4.4 Conventional and ICT-enhanced materials">
+<div class="num">LESSON 4.4</div><h2>ICT and conventional materials to enhance teaching</h2>
+<p class="what">Conventional materials (boards, books, charts) still work. ICT doesn't replace them; it <b>enriches</b> them, e.g. turning a static chart into an interactive diagram or a paper quiz into a self-checking one.</p>
+<div class="tw"><table><tr><th>Conventional learning</th><th>Non-conventional learning</th></tr>
+<tr><td>Teacher-centred</td><td>Student-centred</td></tr>
+<tr><td>Face-to-face, inside the classroom</td><td>Learn wherever you are</td></tr>
+<tr><td>Students passively receive</td><td>Interactive</td></tr>
+<tr><td>Limited access to information</td><td>Infinite access to information</td></tr>
+<tr><td>Teacher decides the course</td><td>Self-paced: learner decides what and when</td></tr>
+<tr><td>Listening and memorisation</td><td>Audio-visual, technology-based</td></tr>
+<tr><td>Materials cheap and easy</td><td>Materials often expensive, harder to use</td></tr></table></div>
+<h3>Conventional (non-digital) tools</h3>
+<p>Textbooks · charts and flip charts · pictures and posters · atlases, globes, maps · <b>flashcards</b> (for drills) · <b>worksheets</b> (check prior knowledge and progress) · boards · bulletin boards · dictionaries and encyclopaedias · <b>manipulatives</b> (objects to handle, great for maths) · science apparatus · <b>models</b> (3D replicas) · <b>dioramas</b> (3D scene with a flat painted background).</p>
+<h3>Non-conventional (digital) tools</h3>
+<p>Computers and laptops · slideshow presentations · e-books · <b>radio and TV</b> (used where places are unreachable, there are no teachers, or during calamities) · CDs, DVDs, audiotapes · phones and tablets · interactive whiteboards (smart boards).</p>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">MATHS</span>Grade 1 learners count with bottle caps (<b>manipulatives</b>), then drag counters on a tablet app: same idea, conventional and digital.</li>
+<li><span class="subj">ARALING PANLIPUNAN</span>A class builds a <b>diorama</b> of a rice terrace for the exhibit, then shows a Google Earth tour of the real Banaue terraces.</li>
+<li><span class="subj">ENGLISH</span>Vocabulary <b>flashcards</b> for drills on Monday; the same words in a self-checking online game on Friday.</li>
+<li>During a typhoon class suspension, lessons are aired on local <b>radio</b> so learners without Internet can follow.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Conventional = <b>teacher-centred, passive, cheap</b>. Non-conventional = <b>student-centred, interactive, self-paced, often expensive</b>.</div>
+</section>
+
+<section class="lesson" id="l45" data-t="4.5 Distance learning">
+<div class="num">LESSON 4.5</div><h2>Distance learning</h2>
+<p class="what"><b>Distance (remote) learning</b> is learning with little or no face-to-face contact between students and teachers, usually from home.</p>
+<h3>Advantages</h3>
+<ul><li>Borderless: study in schools abroad online</li><li>Flexible schedule</li><li>Saves money: fares, allowance, books</li><li>Self-paced</li><li>Many programmes and courses</li><li>Increases employability</li><li>Back-up during calamities and emergencies</li></ul>
+<h3>Disadvantages</h3>
+<ul><li>High chance of distraction at home</li><li>Hidden costs: gadgets, Internet, electricity</li><li>No access to technology for some learners</li><li>Compromised quality: labs and group work are hard</li><li>Network problems</li><li>Producing materials when unprepared</li></ul>
+<h3>Two modes</h3>
+<ul>
+<li><b>Synchronous:</b> everyone is present at the <b>same time</b>; tests are scheduled and timed. Virtual classrooms, web conferencing, educational TV and radio, LMSs.</li>
+<li><b>Asynchronous:</b> <b>self-paced</b>; no need to be online together. Modules, web-based courses, video and audio recordings.</li>
+</ul>
+<h3>Platforms in the module</h3>
+<div class="tw"><table><tr><th>Platform</th><th>Mode</th><th>Use</th></tr>
+<tr><td>Quipper, Moodle, Schoology</td><td>Synchronous</td><td>LMS: lessons, quizzes, tests</td></tr>
+<tr><td>Google Classroom, Edmodo</td><td>Synchronous</td><td>Virtual classroom, submit work</td></tr>
+<tr><td>Zoom, Messenger, Google Meet</td><td>Synchronous</td><td>Video meetings and consultations</td></tr>
+<tr><td>ProQuest, E-brary</td><td>Asynchronous</td><td>E-books and journals</td></tr>
+<tr><td>YouTube; Coursera, Udacity, edX</td><td>Asynchronous</td><td>Recorded lectures and courses</td></tr>
+<tr><td>PhET</td><td>Asynchronous</td><td>Science lab simulations</td></tr></table></div>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">SCIENCE</span>No lab at home? Students use a <b>PhET</b> circuit simulation to build a series circuit.</li>
+<li><span class="subj">ALL SUBJECTS</span>Monday is a live Google Meet class (<b>synchronous</b>); the rest of the week learners answer printed modules at their own pace (<b>asynchronous</b>).</li>
+<li>Our own Panpacific CIT course is blended: live online classes plus Canvas lessons and activities we do on our own time.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Same time = <b>synchronous</b>. Own time = <b>asynchronous</b>. Gadgets and electricity = <b>hidden costs</b>.</div>
+</section>
+
+<section class="lesson" id="l46" data-t="4.6 Tools for a collaborative classroom">
+<div class="num">LESSON 4.6</div><h2>Technology tools in a collaborative classroom</h2>
+<p class="what"><b>Collaboration</b> is two or more people sharing ideas, advice and information towards the same goal. Technology makes every student's contribution visible, even from different places.</p>
+<div class="tw"><table><tr><th>Tool</th><th>What it does</th></tr>
+<tr><td><b>Google Drive apps</b></td><td>Docs, Slides, Sheets: students contribute at the same time.</td></tr>
+<tr><td><b>Kahoot</b></td><td>A <b>game-based classroom response system</b>; students can even lead their own quizzes.</td></tr>
+<tr><td><b>Padlet</b></td><td>A wall where students post and combine ideas comfortably.</td></tr>
+<tr><td><b>Flipgrid</b></td><td>Discussion through short <b>videos</b>.</td></tr>
+<tr><td><b>MindMeister</b></td><td>Mind-map <b>brainstorming</b> to plan projects.</td></tr>
+<tr><td><b>SurveyMonkey</b></td><td>Surveys to find out what students think and where they need help.</td></tr></table></div>
+<p><b>Benefits:</b> manage large classes, deepen learning, more cooperation with classmates and teachers.</p>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">ARALING PANLIPUNAN</span>Groups plan a barangay clean-up proposal on <b>MindMeister</b>, then write it together in a Google Doc.</li>
+<li><span class="subj">ENGLISH</span>After reading a short story, students post one-word feelings about the ending on <b>Padlet</b>.</li>
+<li><span class="subj">ESP / VALUES</span>Shy students record a 1-minute <b>Flipgrid</b> video on “someone I look up to” instead of speaking in front.</li>
+<li><span class="subj">MATHS</span>A <b>Kahoot</b> on fractions to review before the quiz; the top group designs next week's Kahoot.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Kahoot = game-based response system. Flipgrid = <b>video</b>. MindMeister = <b>mind map</b>.</div>
+</section>
+
+<section class="lesson" id="l47" data-t="4.7 Relevance and appropriateness">
+<div class="num">LESSON 4.7</div><h2>Relevance and appropriateness in using technology</h2>
+<p class="what">Technology is a <b>means, not the end</b>. Its value is in how well it fits the lesson, the learners and the setting, not in how new it is.</p>
+<ul>
+<li><b>Relevance:</b> the tool directly serves the learning objectives and moves learners closer to mastery.</li>
+<li><b>Appropriateness:</b> it suits the learners' age and skills, the available resources, time and bandwidth, and doesn't distract.</li>
+<li>“What works for one does not necessarily work for all.” <b>The right tool for the right job.</b></li>
+<li><b>Instructional technology</b> includes the design process (analysis, design, development, evaluation, implementation) and choosing materials.</li>
+<li>An <b>instructional material</b> is anything that <b>aids</b> the teacher; it does <b>not replace</b> the teacher. Types: traditional (textbooks, workbooks) · graphic organisers (graphs, charts, tables) · teacher-made (handouts, worksheets) · audio, audio-visual and interactive electronic materials.</li>
+</ul>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">SCIENCE</span>A teacher in a school with weak Wi-Fi downloads the video the night before instead of streaming it: <b>appropriate</b> to the setting.</li>
+<li><span class="subj">KINDERGARTEN</span>A 3D anatomy app is impressive but too complex for 5-year-olds; a big picture book of the body is more <b>appropriate</b>.</li>
+<li><span class="subj">MATHS</span>A flashy animation about space doesn't help a lesson on long division: not <b>relevant</b>.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Relevance = fits the <b>objective</b>. Appropriateness = fits the <b>learners and setting</b>. Materials <b>aid</b>, never replace, the teacher.</div>
+</section>
+
+<section class="lesson" id="l48" data-t="4.8 Principles in selecting instructional materials">
+<div class="num">LESSON 4.8</div><h2>Principles in selecting instructional materials</h2>
+<p class="what">Materials work only when chosen <b>on purpose</b>. These 9 principles move you from random picking to intentional choice.</p>
+<ol>
+<li><b>Alignment with objectives and curriculum:</b> supports the competency and grade level.</li>
+<li><b>Appropriateness to learners:</b> age, prior knowledge, language, culture, special needs; no bias or stereotypes.</li>
+<li><b>Accuracy and currency:</b> correct and up to date.</li>
+<li><b>Clarity, simplicity and organisation:</b> easy to follow, key ideas stand out.</li>
+<li><b>Relevance and practicality:</b> connects to learners' lives; affordable, available, works in your school.</li>
+<li><b>Balance and variety:</b> print, visual, audio, digital, hands-on for different learning styles.</li>
+<li><b>Safety and inclusiveness:</b> no harmful content; respects all genders, cultures, religions.</li>
+<li><b>Engagement and learning value:</b> makes learners think and adds what a textbook can't.</li>
+<li><b>Technical and design quality:</b> clear, readable, works properly, durable.</li>
+</ol>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">SCIENCE</span>A colourful video on volcanoes is fun but teaches the wrong objective for a lesson on earthquakes. Don't use it: <b>alignment</b> comes first.</li>
+<li><span class="subj">MULTIGRADE</span>A class with limited Internet: prioritise <b>relevance and practicality</b> (printable, offline materials) and <b>appropriateness</b> (levelled for different grades).</li>
+<li><span class="subj">ARALING PANLIPUNAN</span>An old map still shows outdated region names: fails <b>accuracy and currency</b>.</li>
+<li><span class="subj">ENGLISH</span>Mixing a read-aloud audio, a picture story and a role-play for one story: <b>balance and variety</b>.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>If it doesn't match the objective, it doesn't matter how attractive it is.</div>
+</section>
+
+<section class="lesson" id="lfo" data-t="Final outputs 1, 2 and 4">
+<div class="num">MODULE 4 TASKS</div><h2>Final outputs: what each one needs</h2>
+<ul>
+<li><b>Final Output 1, Lesson plan with technology (40 pts):</b> any K-12 subject; 4A's, 7Es, ILAW or DepEd exemplar; competency; cognitive, psychomotor and affective objectives; <b>at least 3 tools</b> with reasons they beat non-tech options; differentiated instruction; digital assessment.</li>
+<li><b>Final Output 2, Digital teaching materials (30 pts):</b> an interactive presentation (PowerPoint, Google Slides, Canva, Prezi) · a <b>formative assessment tool</b> (Quizizz, Kahoot, Google Forms, Wordwall, Quizlet) · one supplementary resource (video, infographic, digital worksheet, simulation). Original or cited.</li>
+<li><b>Final Output 4, Recorded demonstration (100 pts):</b> teach your FO1 lesson with your FO2 materials in <b>5 to 7 minutes</b>, show each tool in use, answer 1 to 2 questions.</li>
+</ul>
+<div class="rem"><h4>Remember</h4>FO1 min <b>3 tools</b> · FO4 <b>5 to 7 minutes</b>.</div>
+</section>
+
+<!-- ================= MODULE 5 ================= -->
+<div class="modhead m5"><small>Module 5</small><h2>Innovative Technologies for Teaching, Learning and Assessment</h2></div>
+
+<section class="lesson" id="l51" data-t="5.1 ICT and assessment in learning">
+<div class="num">LESSON 5.1</div><h2>ICT and assessment in learning</h2>
+<p class="what"><b>Assessment</b> is identifying, gathering and interpreting information about students' learning (Bilbao et al., 2019). We assess to know where learners are, then improve our teaching.</p>
+<div class="tw"><table><tr><th>Type</th><th>When</th><th>Purpose</th></tr>
+<tr><td><b>Diagnostic</b></td><td>Before instruction</td><td>Find strengths and weaknesses; plan what and how to teach</td></tr>
+<tr><td><b>Formative</b></td><td>During instruction</td><td>Feedback while learning is ongoing (e.g. impromptu quizzes)</td></tr>
+<tr><td><b>Summative</b></td><td>After instruction</td><td>Measure achievement at the end of the grading period</td></tr>
+<tr><td><b>Authentic</b></td><td>Any time</td><td>Real performance tasks rated with <b>rubrics</b></td></tr></table></div>
+<h3>21st century assessment trends</h3>
+<ul><li>Using <b>multiple measures</b> · <b>increasing use of technology</b> · focusing on the learner's <b>progress and development</b> · different roles for teachers, administrators and other stakeholders.</li>
+<li>Technology makes assessment <b>more efficient and effective</b>: instant scoring, quick feedback, easy records.</li></ul>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">MATHS</span>A 5-item Google Form pre-test before fractions shows most can't simplify yet: <b>diagnostic</b>.</li>
+<li><span class="subj">SCIENCE</span>Halfway through the lesson, a 3-question Wayground or Kahoot check shows half the class confused about evaporation, so the teacher reteaches: <b>formative</b>.</li>
+<li><span class="subj">ENGLISH</span>The quarterly exam: <b>summative</b>.</li>
+<li><span class="subj">TLE</span>Students cook a dish and are scored with a rubric on preparation, taste and safety: <b>authentic</b>.</li>
+<li>The module's Activity 5.1 case: students <i>say</i> they understand but don't. The teacher should use a quick formative check, like an exit ticket or online quiz, to find exactly which part they missed.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4><b>Before</b> = diagnostic · <b>during</b> = formative · <b>after</b> = summative · <b>task + rubric</b> = authentic.</div>
+</section>
+
+<section class="lesson" id="l52" data-t="5.2 Evaluating assessment tools: rubrics and e-portfolios">
+<div class="num">LESSON 5.2</div><h2>Tools in evaluating appropriate assessment tools</h2>
+<p class="what">An <b>assessment tool</b> is any strategy, technique or instrument used to check if learners reached the outcomes. Choosing one is a process.</p>
+<h3>A good assessment tool</h3>
+<ul><li>Measures the <b>desired level of performance</b> · <b>cost-effective</b> in effort, time and money · <b>useful</b> for decisions · reasonably <b>accurate and truthful</b> · <b>dependable</b> (consistent over time) · <b>ongoing</b>, not once and done.</li></ul>
+<h3>Rubrics</h3>
+<ul><li>A set of criteria for scoring assignments, performances and products. Students know what's expected <b>before</b> the task.</li>
+<li>Used for papers, projects, speeches, <b>not</b> for multiple-choice tests.</li>
+<li><b>Analytic rubric:</b> each criterion scored separately. <b>Holistic rubric:</b> one overall score for the whole performance.</li>
+<li><b>Making a rubric:</b> 1 record the objective → 2 list the dimensions (e.g. delivery, voice) → 3 set levels (poor, average, excellent) → 4 assign points → 5 describe each level → 6 make the table.</li></ul>
+<h3>E-portfolios</h3>
+<ul><li>A collection of a student's work in electronic form, uploaded online and managed by the student.</li>
+<li><b>Developmental</b> (learning or reflection portfolio): shows the <b>process</b> and growth.</li>
+<li><b>Showcase</b> (professional or career portfolio): shows the <b>best work</b>, a product.</li>
+<li><b>Assessment</b> portfolio: documents what was learned; used for formative and summative assessment.</li></ul>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">ENGLISH</span>A speech contest rubric scores mastery, voice, delivery and audience contact separately (<b>analytic</b>). A quick “3 = excellent, 2 = good, 1 = needs work” for the whole speech is <b>holistic</b>.</li>
+<li><span class="subj">ARTS</span>Students keep a Google Site of every sketch from first draft to final, with a reflection on each: <b>developmental</b> e-portfolio.</li>
+<li><span class="subj">SENIOR HIGH</span>A Grade 12 student collects her best research and certificates on one page for college applications: <b>showcase</b>.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Analytic = <b>each criterion</b>. Holistic = <b>one score</b>. Rubrics: <b>not</b> for multiple choice. Developmental = process; showcase = best work.</div>
+</section>
+
+<section class="lesson" id="l53" data-t="5.3 Innovative technologies and ASSURE">
+<div class="num">LESSON 5.3</div><h2>Technology-enhanced lessons using ASSURE</h2>
+<p class="what"><b>Technology integration</b> means using current technologies to aid teaching and learning. According to the NEA, teachers integrate technology to build the <b>4Cs</b>: creativity, critical thinking, communication, collaboration.</p>
+<h3>Innovative technologies in education</h3>
+<ul>
+<li><b>Virtual reality (VR):</b> explore environments and do experiments safely.</li>
+<li><b>Artificial intelligence (AI):</b> assistants like Siri, Alexa, Google Assistant; search, support, data processing; robotics.</li>
+<li><b>Cloud computing:</b> access and upload files anywhere with Internet.</li>
+<li><b>3D printing:</b> print models (artefacts, DNA strands, maths manipulatives).</li>
+<li><b>Biometrics:</b> fingerprint attendance; parents get a message when the child arrives.</li>
+</ul>
+<h3>The ASSURE sample lesson (Year 4 English: singular and plural nouns, 30 minutes)</h3>
+<div class="tw"><table><tr><th>Step</th><th>In the sample</th></tr>
+<tr><td><b>A</b>nalyse learners</td><td>35 students, mixed auditory, visual and kinaesthetic learners, short attention span; entry skill: determiners for singular and plural.</td></tr>
+<tr><td><b>S</b>tate objectives</td><td>Identify singular and plural nouns; tell regular from irregular plurals; change singular to plural.</td></tr>
+<tr><td><b>S</b>elect media</td><td>Projector, speakers, computer, whiteboard, marker.</td></tr>
+<tr><td><b>U</b>tilise media</td><td>Preview the clip, prepare the equipment, arrange seats, prepare learners, then provide the experience (mind map, slides, clip, worksheet).</td></tr>
+<tr><td><b>R</b>equire participation</td><td>Groups complete the worksheet with a group leader.</td></tr>
+<tr><td><b>E</b>valuate and revise</td><td>Group leaders write plurals on the board; correct answers get a reward.</td></tr></table></div>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">ARALING PANLIPUNAN</span>A free VR tour of the pyramids lets students “walk around” ancient Egypt: <b>VR</b>.</li>
+<li><span class="subj">SCIENCE</span>The teacher 3D-prints a DNA model so groups can hold and twist it: <b>3D printing</b>.</li>
+<li><span class="subj">ALL SUBJECTS</span>Students save projects to Google Drive and keep working at home: <b>cloud computing</b>.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Biometrics = attendance and safety. ASSURE's U step = <b>preview and prepare</b> before using the media.</div>
+<p><b>Final Output 3, Reflection paper (20 pts):</b> 500 to 700 words, linked to FO1 and FO2: at least <b>two</b> learning theories, challenges and fixes, safe and ethical use, your strengths and areas to improve.</p>
+</section>
+
+<!-- ================= MODULE 6 ================= -->
+<div class="modhead m6"><small>Module 6</small><h2>Social, Ethical and Legal Responsibilities</h2></div>
+
+<section class="lesson" id="l61" data-t="6.1 Digital citizenship">
+<div class="num">LESSON 6.1</div><h2>Digital citizenship</h2>
+<p class="what">A <b>digital citizen</b> follows the guidelines for ethical and responsible use of technology (Debroy, 2019). A <b>global digital citizen</b> is aware of the power of the Internet and responsible for the well-being of the global community (Watanabe-Crockett, 2017).</p>
+<h3>Good citizen → good digital citizen</h3>
+<div class="tw"><table><tr><th>A good citizen…</th><th>A good digital citizen…</th></tr>
+<tr><td>Advocates equal human rights</td><td>Advocates equal digital rights and access</td></tr>
+<tr><td>Treats others with respect</td><td>Seeks to understand all perspectives</td></tr>
+<tr><td>Doesn't steal or damage property</td><td>Respects privacy and intellectual property</td></tr>
+<tr><td>Communicates with empathy</td><td>Shows empathy through digital channels</td></tr>
+<tr><td>Doesn't repeat rumours</td><td>Thinks critically; doesn't share fake news</td></tr>
+<tr><td>Makes the world better</td><td>Uses technology for social causes</td></tr>
+<tr><td>Protects self and others</td><td>Minds physical and mental health online</td></tr>
+<tr><td>Works on community projects</td><td>Uses tech to collaborate</td></tr>
+<tr><td>Projects a positive image</td><td>Manages a permanent digital identity</td></tr></table></div>
+<h3>5 tenets of global digital citizenship</h3>
+<p><b>Personal responsibility</b> · <b>global citizenship</b> (respect diversity) · <b>digital citizenship</b> (safe, respectful online behaviour) · <b>altruistic service</b> (serving others out of compassion) · <b>environmental stewardship</b> (care for our one world).</p>
+<h3>ISTE's 9 elements</h3>
+<div class="tw"><table>
+<tr><td><b>Access</b></td><td>Help disadvantaged students get online safely</td></tr>
+<tr><td><b>Etiquette</b></td><td>Respect; aware of cyberbullying</td></tr>
+<tr><td><b>Commerce</b></td><td>Buying and selling online responsibly</td></tr>
+<tr><td><b>Rights and responsibilities</b></td><td>Free speech, privacy, fairness</td></tr>
+<tr><td><b>Literacy</b></td><td>Internet skills taught in class</td></tr>
+<tr><td><b>Law</b></td><td>Rules: no plagiarism, phones away in class</td></tr>
+<tr><td><b>Communication</b></td><td>Safe, effective text, email, social media</td></tr>
+<tr><td><b>Health and wellness</b></td><td>Posture, screen time</td></tr>
+<tr><td><b>Security</b></td><td>Privacy, cyberbullies, viruses, scams, strangers</td></tr></table></div>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">HOMEROOM</span>A class agreement: phones in bags unless the lesson needs them, always cite sources: <b>digital law</b>.</li>
+<li><span class="subj">MAPEH (HEALTH)</span>The 20-20-20 eye break and a talk on late-night scrolling: <b>health and wellness</b>.</li>
+<li><span class="subj">ESP / VALUES</span>Students run an online fundraiser for typhoon victims: <b>altruistic service</b> using technology for a cause.</li>
+<li><span class="subj">ICT</span>Spotting a fake “free load” text message and not clicking the link: <b>digital security</b>.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Altruistic service = <b>compassion</b>. Environmental stewardship = <b>care for the planet</b>. Law = <b>rules</b>; security = <b>safety from threats</b>.</div>
+</section>
+
+<section class="lesson" id="l62" data-t="6.2 Intellectual property and copyright">
+<div class="num">LESSON 6.2</div><h2>Intellectual property rights: copyright and plagiarism</h2>
+<p class="what"><b>Intellectual property rights</b> are a creator's exclusive rights over the use of their creation for a set period.</p>
+<h3>Two main areas (WTO)</h3>
+<ul>
+<li><b>Copyright and related rights:</b> books, writings, computer programs, films, music, paintings, sculptures, protected for <b>at least 50 years after the author's death</b>. Related rights protect performers, sound recording producers and broadcasters.</li>
+<li><b>Industrial property:</b> distinctive signs (<b>trademarks</b>, <b>geographical indications</b>) and inventions and designs (<b>patents</b>, <b>industrial designs</b>, <b>trade secrets</b>).</li>
+</ul>
+<h3>Using material online (guidelines)</h3>
+<ul>
+<li>Everything online is copyrighted unless stated otherwise, <b>even without the © symbol</b>.</li>
+<li>Emails are covered: don't forward without permission.</li>
+<li>Copying newspaper web articles for class follows photocopying guidelines, but individually bylined, copyrighted articles can't be copied for distribution.</li>
+<li>Don't post students' essays, poems or work online without permission from the <b>students and their parents or guardians</b>.</li>
+<li>Treat online material like print. <b>When in doubt, ask!</b></li>
+</ul>
+<h3>Plagiarism vs copyright infringement</h3>
+<div class="tw"><table><tr><th>Plagiarism</th><th>Copyright infringement</th></tr>
+<tr><td>Failure to <b>cite</b> (give credit)</td><td>Failure to get <b>permission</b></td></tr>
+<tr><td><b>Ethical</b> violation</td><td><b>Legal</b> violation (piracy)</td></tr>
+<tr><td>Passing off work or ideas as yours, no quotation marks, changing words but keeping the structure, pasting images or music into your work, covers of copyrighted songs</td><td>Using or copying protected work without the holder's permission. Note: the <b>publisher</b> may hold the copyright, not the author.</td></tr></table></div>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">ENGLISH</span>A student pastes a paragraph from a website into his essay with no citation: <b>plagiarism</b>. Fix: quote and cite, or paraphrase properly and cite.</li>
+<li><span class="subj">MAPEH</span>A class video uses a popular song as background music without permission: may be <b>copyright infringement</b>. Use royalty-free music instead.</li>
+<li><span class="subj">FILIPINO</span>The teacher wants to post the best tula on the school page: she asks the students <b>and</b> parents first.</li>
+<li><span class="subj">ALL SUBJECTS</span>Using Canva's free images inside Canva follows its licence; grabbing any Google Images picture for a poster doesn't.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Plagiarism = no <b>credit</b> = <b>ethical</b>. Infringement = no <b>permission</b> = <b>legal</b>. 50 years after death.</div>
+</section>
+
+<section class="lesson" id="l63" data-t="6.3 Netizens and netiquette">
+<div class="num">LESSON 6.3</div><h2>Netizens and netiquette</h2>
+<p class="what">What you post can stay online forever, like a <b>digital tattoo</b>. Everything you leave behind (posts, comments, app use, emails) is your <b>digital footprint</b>.</p>
+<h3>5 things to ask before you post (ThinkUKnow)</h3>
+<ol><li>What do I look like? (People may read it differently.)</li><li>Is this ink permanent? (Deleting doesn't stop copies.)</li><li>Am I giving away too much?</li><li>Would I want this shared about me? (Ask before posting others.)</li><li>Does it pass the <b>Billboard Test</b>? (Would you be fine seeing it on a billboard?)</li></ol>
+<h3>10 netiquette rules (Hartney, 2020)</h3>
+<ol>
+<li>Make real people a priority (don't scroll while someone talks to you).</li>
+<li>Use respectful language; <b>ALL CAPS = yelling</b>.</li>
+<li>Share with discretion.</li>
+<li>Don't exclude others (send jokes privately, or not at all).</li>
+<li>Choose friends wisely.</li>
+<li>Don't email large files; <b>send a link</b>.</li>
+<li>Respect privacy: use <b>BCC</b> for group emails; ask before tagging.</li>
+<li><b>Fact-check before reposting.</b></li>
+<li>Respond to emails promptly.</li>
+<li>Keep your online information updated.</li>
+</ol>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">HOMEROOM</span>Before posting a class trip photo, a student asks the friends in it first: <b>would I want this shared about me?</b></li>
+<li><span class="subj">ENGLISH</span>A lesson on formal emails: no all caps, a clear subject, “please” and “thank you”, BCC when writing to all parents.</li>
+<li><span class="subj">ARALING PANLIPUNAN</span>During elections, students check a viral claim on two news sites before sharing: <b>fact-check before reposting</b>.</li>
+<li><span class="subj">ICT</span>Sharing the 200 MB project video as a Drive link instead of an email attachment.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Billboard Test · ALL CAPS = yelling · BCC · send a link · fact-check first.</div>
+</section>
+
+<section class="lesson" id="l64" data-t="6.4 Educational sites, portals and online communities">
+<div class="num">LESSON 6.4</div><h2>Educational sites, portals and online communities</h2>
+<p class="what"><b>Educational sites and portals</b> give an educational community access to resources: lessons, materials, news and tools that support student-centred learning.</p>
+<div class="tw"><table><tr><th>Site</th><th>Key fact</th></tr>
+<tr><td>AWS Educate</td><td>By Amazon; education-to-career focus</td></tr>
+<tr><td>Coursera</td><td>Founded by Daphne Koller and Andrew Ng</td></tr>
+<tr><td>edX</td><td>Founded by <b>Harvard and MIT</b></td></tr>
+<tr><td>Khan Academy</td><td>Practice, videos, learn at your own pace</td></tr>
+<tr><td>TED-Ed</td><td>TED's youth and education programme; animated videos and lessons</td></tr></table></div>
+<h3>Online communities for teachers</h3>
+<p>They grow your <b>personal learning network (PLN)</b>: Classroom 2.0 · Edmodo for teachers · Discovery Educator Network · Edthena (video-based coaching) · Common Sense Educators (digital citizenship) · Educator Innovator · Teaching Channel · EducatorsConnect · Edudemic · BetterLesson (lesson plans) · <b>TeacherTube</b> (share and rate teaching videos) · TeachAde.</p>
+<h3>An effective portal…</h3>
+<p>personalises the learning journey · makes content easy to find · enables community interaction · recognises achievement · blends online and offline learning · works on <b>all devices</b>. Also check: aligned to the curriculum, accurate and unbiased, updated, good links, suits learners' level.</p>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">MATHS</span>Learners who missed a lesson watch the Khan Academy video and do the practice set at their own pace.</li>
+<li><span class="subj">SCIENCE</span>A TED-Ed animation hooks the class before a lesson on the water cycle.</li>
+<li>A new teacher finds a ready lesson idea on BetterLesson and asks for tips in a teachers' online group: building her <b>PLN</b>.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>edX = Harvard + MIT · Coursera = Koller + Ng · TeacherTube = teaching videos · PLN = personal learning network.</div>
+</section>
+
+<section class="lesson" id="l65" data-t="6.5 Collaborative projects and technology tools">
+<div class="num">LESSON 6.5</div><h2>Collaborative projects and technology tools</h2>
+<p class="what"><b>Technology tools</b> are software or apps that develop or support learning content. When teachers are trained to use them, they support higher-order thinking and new ways for students to show understanding.</p>
+<div class="tw"><table><tr><th>Tool</th><th>Use in teaching</th></tr>
+<tr><td><b>Google Forms</b></td><td>Forms, surveys, quizzes; check <b>prior knowledge</b> at the start, collect feedback, research data</td></tr>
+<tr><td><b>Google Docs</b></td><td>Online word processing saved on Google Drive; open anywhere</td></tr>
+<tr><td><b>Edmodo</b></td><td>“<b>Facebook for education</b>”: assignments, quizzes, polls</td></tr>
+<tr><td><b>Google Classroom</b></td><td>Post questions and materials, works with Google Forms</td></tr>
+<tr><td><b>Canvas</b></td><td>Online learning platform (what we use at Panpacific)</td></tr>
+<tr><td><b>Moodle</b></td><td><b>Open-source</b>, community-driven LMS: classes, attendance, quizzes, feedback</td></tr>
+<tr><td><b>Zoom</b></td><td>Video conferencing for live classes on any device</td></tr>
+<tr><td><b>Schoology</b></td><td>Cloud-based LMS linking students, teachers, parents and administrators</td></tr></table></div>
+<p>Also: the <b>flipped classroom</b> (students watch lectures at home; class time is for interactive exercises) and replacing chalkboards with interactive whiteboards.</p>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">SCIENCE</span>A Google Form survey of “What do you already know about plants?” on the first day.</li>
+<li><span class="subj">ENGLISH</span>Groups co-write a news report in Google Docs; the teacher comments live.</li>
+<li><span class="subj">ALL SUBJECTS</span>Parents check assignments and grades on Schoology.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Edmodo = Facebook for education · Moodle = open-source · Google Forms = check prior knowledge.</div>
+</section>
+
+<a class="quest" href="ict-finals-quest.html"><b>🎮 Done reading? Test yourself</b><br><span style="color:var(--muted)">Finals Quest: levels, sort-it game, flip cards and a boss round</span></a>
+<p class="foot">Built from the Canvas Module 4 to 6 lessons, slides and reading. Your ticks are saved in this browser.</p>
+</div>
 <script>
-const M4={"meta":{"badge":"PEC 112 · ICT · Finals","title":"Modules 4 to 6 Finals Quest","back":"./#ict","store":"ictf_","closure":false,"css":":root:not([data-theme=\"dark\"]){--c:#1d6f67;--c2:#2f9a8c;--cs:#e0efe9}@media (prefers-color-scheme:dark){:root{--c:#7fcabd;--c2:#a6dcd2;--cs:#1d3532}}"},"topics":[{"topic":"M4 · Digital literacies (4.1)","key":"**Digital literacies** = capabilities to function effectively and responsibly in a digital society. The 7: **media** (read critically, create with multimedia) · **information** (locate, interpret, evaluate validity) · **ICT** (select and use devices and apps) · **communications and collaborations** (take part in digital networks) · **identity management** (safe online identity, positive reputation) · **learning skills** (learn well in a tech-rich setting) · **digital scholarship** (join professional and research practice). **Example:** checking whether a viral post is true before sharing it = information literacy.","q":[["Which digital literacy is about locating information online, interpreting it and evaluating its validity before sharing?",["Media literacy","Information literacy","ICT literacy","Digital scholarship"],1,"**Information literacy** = locate, interpret and evaluate the validity of information so it can be shared."],["A student sets her profile to private and thinks about how her posts shape her reputation. Which digital literacy is this?",["Identity management","Learning skills","Communications and collaborations","Media literacy"],0,"**Identity management** = keeping your online identity safe and secure and building a positive digital reputation."],["Knowing how to select and use devices, apps or services to do tasks that need the Internet is…",["digital scholarship","media literacy","ICT literacy","learning skills"],2,"**ICT literacy** = selecting and using digital devices, applications or services for Internet-based tasks."],["Being able to link to and take part in professional and research practice is called…",["information literacy","identity management","digital scholarship","communications and collaborations"],2,"**Digital scholarship** = linking and participating in professional and research practice."]]},{"topic":"M4 · 4Cs and the 8 digital literacy skills (4.1)","key":"**4Cs:** critical thinking (solve problems, tell **facts from opinions**) · creativity (think out of the box, many perspectives) · communication (express ideas clearly and in an organised way) · collaboration (work well with others). Plus **citizenship** (= netizenship online) and **character** (your reputable digital identity). **8 skills:** coding · collaboration · cloud software · word processing software · screencasting · personal archiving · information evaluation · use of social media. **Screencast** = video of your screen, usually with audio; a picture of the screen = **print screen**. **Personal archiving** = metadata, tagging, keywords, categories.","q":[["Which of the 4Cs includes the ability to differentiate facts from opinions?",["Creativity","Communication","Critical thinking","Collaboration"],2,"**Critical thinking** = learning how to solve problems, not accepting claims without seeking the truth, telling facts from opinions."],["A video recording of the computer screen, usually with audio, is a…",["print screen","screencast","podcast","personal archive"],1,"A **screencast** records the screen, usually with audio. Taking a picture of the screen is a **print screen**."],["Teaching students about metadata, tags, keywords and categories so they know how they are represented online is…",["personal archiving","cloud software","information evaluation","coding"],0,"**Personal archiving** = metadata, tagging, keywords and categories."],["Besides the 4Cs, which two are added in the module?",["Citizenship and character","Coding and cloud","Content and context","Curiosity and confidence"],0,"**Citizenship** (netizenship in the virtual world) and **character** (a reputable digital identity)."],["Using critical thinking to weed out fake news belongs to which digital literacy skill?",["Use of social media","Screencasting","Information evaluation","Word processing software"],2,"**Information evaluation**: critical thinking to weed out fake news is a crucial 21st century skill."]]},{"topic":"M4 · Instructional design and ADDIE (4.2)","key":"**Instructional design** = a systematic process of turning principles of learning into plans for materials and activities: analyse needs → develop a delivery system → try out and evaluate. **ADDIE:** **A**nalysis (define the problem, audience, causes, solutions: the basis for all phases) · **D**esign (how content is organised, presented, measured) · **D**evelopment (produce the materials) · **I**mplementation (actual delivery) · **E**valuation (did it meet its objectives?). ID models: **advantages** cost-effective, saves time, effective, systematic · **disadvantages** very linear, limits creativity, time-consuming.","q":[["Which ADDIE phase is the basis for all the others, where you define the problem and identify the audience?",["Design","Analysis","Development","Evaluation"],1,"**Analysis** is the basis for all other phases: define problems, identify audiences, causes and possible solutions."],["A teacher is producing the slides, worksheets and quiz she planned. Which ADDIE phase is she in?",["Development","Implementation","Design","Analysis"],0,"**Development** = generating the course documents and materials."],["The actual delivery of the instruction as designed is the… phase.",["Evaluation","Design","Implementation","Development"],2,"**Implementation** = the actual delivery of the instruction."],["Which is listed as a DISADVANTAGE of instructional design models?",["Cost-effective","Systematic","Very linear and can limit creativity","Promotes effective learning"],2,"Disadvantages: **very linear, constraining (limits creativity), time-consuming**."]]},{"topic":"M4 · ASSURE, ARCS and Morrison, Ross and Kemp (4.2)","key":"**ASSURE** (Smaldino): note the **selection** of materials instead of development; starts with knowing the **learner** in detail; ends with **reflection** (evaluate and revise). “It's not about the technology and media. It's about the learners.” **ARCS** (Keller) = motivation: **Attention, Relevance, Confidence, Satisfaction**. **Morrison, Ross and Kemp (MRK):** 9 steps, **circular and flexible** (start at any step), **learner-centred**, a **cognitive** design model.","q":[["Keller's ARCS model focuses on…",["assessment","motivation","media selection","lesson timing"],1,"ARCS = **Attention, Relevance, Confidence, Satisfaction**, elements that encourage and sustain motivation."],["Which model is circular, so a designer can start at any step?",["ADDIE","ASSURE","Morrison, Ross and Kemp","Gagné's Nine Events"],2,"**MRK** is circular and flexible; its 9 steps are interdependent and need not be done in order."],["What does the module say ASSURE emphasises compared with other models?",["Selection of materials instead of development","Writing software","Testing only at the end","Large-scale training"],0,"ASSURE: note the **selection** of materials instead of development (classroom orientation)."],["According to Smaldino, ASSURE starts with…",["choosing the technology","looking at the learner in detail","writing the test","the reflection"],1,"“ASSURE starts with looking at the **learner** in detail.”"]]},{"topic":"M4 · Gagné, Bloom and Merrill (4.2)","key":"**Gagné's Nine Events:** *Preparation* 1 gain attention · 2 inform objectives · 3 stimulate recall · *Instruction and practice* 4 present information · 5 provide guidance · 6 elicit performance · 7 provide feedback · *Assessment and transfer* 8 assess performance · 9 enhance retention and transfer. **Bloom's revised:** remember → understand → apply → analyse → evaluate → create. **Merrill's principles:** problem-centred · activation (prior knowledge) · demonstration · application · integration. **Example:** opening a Year 6 lesson with a puzzling question = gain attention.","q":[["A teacher starts by posing a puzzling problem to the class. Which of Gagné's events is this?",["Gain attention","Present information","Provide feedback","Assess performance"],0,"Event 1 **gain attention (reception)**: pose thought-provoking questions or an intriguing problem."],["“Remember what we learnt about spreadsheets last week?” This is Gagné's…",["elicit performance","stimulate recall of prior information","enhance retention","inform objectives"],1,"Event 3 **stimulate recall** links prior knowledge to the new lesson (schema theory)."],["Which is the highest level of Bloom's revised taxonomy?",["Evaluate","Analyse","Create","Apply"],2,"Remember → understand → apply → analyse → evaluate → **create**."],["Students compare and contrast land and water animals. Which Bloom's level?",["Remember","Analyse","Create","Understand"],1,"**Analyse** = break material into parts and see how they relate, e.g. compare and contrast."],["In Merrill's principles, the phase that builds on existing knowledge before new information is…",["Demonstration","Integration","Activation","Application"],2,"**Activation** activates prior knowledge so learners can connect new information."],["Learners use what they learnt in their own work or lives. Which Merrill principle?",["Integration","Activation","Problem-centred","Demonstration"],0,"**Integration** helps learners connect what they learn to their work or lives."]]},{"topic":"M4 · Reading: teacher as educational designer","key":"**Educational designer** = a teacher who plans with purpose, uses systematic processes and a broad repertoire of models, strategies and technologies. Needs a **new mind-set, a broad skill set and a high-quality tool set**. **Five trends:** digital technologies · access to information · globalisation · equity · accountability. **P21:** the **4Cs** are as important as the **3Rs** (reading, writing, arithmetic). **ISTE NETS•S** 5 domains: creativity and innovation · communication and collaboration · research and information fluency · digital citizenship · technology operations and concepts. **Revised Bloom's knowledge types:** factual · conceptual · procedural · metacognitive.","q":[["According to the reading, an educational designer needs a new mind-set, a broad skill set and…",["a large budget","a high-quality tool set","a new classroom","a teaching assistant"],1,"New **mind-set**, broad **skill set**, high-quality **tool set**."],["Which is NOT one of the five 21st century trends in the reading?",["Globalisation","Equity","Accountability","Standardised uniforms"],3,"The five trends: **digital technologies, access to information, globalisation, equity, accountability**."],["The P21 framework says the 4Cs are as important as the…",["3Rs: reading, writing and arithmetic","5 Ps","4As","ARCS"],0,"The 4Cs are as important as the **3Rs** for college and work readiness."],["Knowing about your own thinking and how you learn is which knowledge type in revised Bloom's?",["Factual","Procedural","Conceptual","Metacognitive"],3,"**Metacognitive** knowledge = knowledge about cognitive tasks and one's own cognition."],["Knowing HOW to do something and when it is appropriate is…",["procedural knowledge","factual knowledge","conceptual knowledge","declarative knowledge"],0,"**Procedural** knowledge = how to do something and when."]]},{"topic":"M4 · Lesson exemplars and lesson plan formats (4.3)","key":"Exemplar structure: **Objectives → Subject Matter → Procedure → Evaluation → Assignment**. Tools: **Blackboard** (course management system) · **clickers** (classroom response system; anonymity encourages participation, e.g. Poll Everywhere) · online collaboration · **information visualisation** (infographics) · **flipped classroom** (lecture at home, class time for applying) · games. **Synchronous** = real time: live chat, video conferencing, virtual hand raising. **Asynchronous** = time-delayed: email, threaded discussion, bulletin boards. **4As:** Activity, Analysis, Abstraction, Application. **7Es:** Elicit, Engage, Explore, Explain, Elaborate, Evaluate, Extend. **ILAW template:** Intention, Learning Experience, Assessment, Ways Forward (8 design principles incl. scaffolding, checks for understanding, inclusion).","q":[["Why do clickers encourage participation, according to the module?",["Students get prizes","Responses are anonymous","They replace the teacher","They are cheap"],1,"The **anonymity** encourages participation, and results show when more discussion is needed."],["Students watch the lecture video at home and use class time to apply and create. This is…",["a flipped classroom","asynchronous only","a clicker system","a diorama"],0,"**Flipping** moves the lecture out of class so in-person time is for applying, synthesising and creating."],["Which is an ASYNCHRONOUS tool?",["Video conferencing","Live chat","Threaded discussion","Virtual hand raising"],2,"Asynchronous = time-delayed: **email, threaded discussion, newsgroups, bulletin boards**."],["The 4A's lesson proper follows which order?",["Activity, Analysis, Abstraction, Application","Analysis, Activity, Application, Abstraction","Abstraction, Activity, Analysis, Application","Activity, Application, Analysis, Abstraction"],0,"**Activity → Analysis → Abstraction → Application**."],["Which is the FIRST phase of the 7Es?",["Engage","Explore","Elicit","Explain"],2,"7Es: **Elicit**, Engage, Explore, Explain, Elaborate, Evaluate, Extend. Elicit draws out prior knowledge."],["The four main sections of the ILAW lesson plan template are…",["Intention, Learning Experience, Assessment, Ways Forward","Introduction, Lesson, Activity, Wrap-up","Input, Learning, Application, Work","Inquiry, Lecture, Assignment, Worksheet"],0,"The template's parts: **Intention, Learning Experience, Assessment, Ways Forward**."]]},{"topic":"M4 · Conventional and digital materials (4.4)","key":"**Conventional** learning = face-to-face, **teacher-centred**, students passively receive, limited access, listening and memorisation, materials cheap and easy. **Non-conventional** = **student-centred**, learn anywhere, interactive, self-paced, audio-visual and tech-based, materials often expensive. Conventional tools: textbooks, charts and flip charts, pictures and posters, maps and globes, **flashcards** (drills), worksheets, boards, bulletin boards, dictionaries, **manipulatives** (handle objects, maths), lab apparatus, **models** (3D replicas), **diorama** (3D scene with a flat background). Digital tools: computers, slideshows, e-books, radio and TV, CDs and DVDs, phones and tablets, smart boards.","q":[["Which describes CONVENTIONAL learning?",["Student-centred and self-paced","Teacher-centred; students passively receive information","Infinite access to information","Learning anywhere"],1,"Conventional = **teacher-centred**, face-to-face, students **passively receive** information."],["A realistic 3D scene of a jungle with figures in front of a flat painted background is a…",["model","diorama","manipulative","flip chart"],1,"A **diorama** = realistic scenic display with 3D figures and a flat scenic background."],["Which conventional material is used mostly for drills, like quick recall of maths facts or words?",["Flashcards","Diorama","Atlas","Bulletin board"],0,"**Flashcards** aid drills and quick retrieval of information."],["Which is a disadvantage of non-conventional materials, according to the comparison table?",["Teacher-centred","Limited access to information","Often expensive and harder to use","Passive learning"],2,"Non-conventional materials are **mostly expensive and difficult to use/manipulate**."],["Radio and TV are used for education especially when…",["students are in a computer lab","places are unreachable, teachers are lacking, or during calamities","there is fast Internet","the class is small"],1,"They broadcast lessons where places are not reachable, teachers are lacking, or in **calamities and emergencies**."]]},{"topic":"M4 · Distance learning (4.5)","key":"**Distance (remote) learning** = little or no face-to-face learning. **Advantages:** borderless · flexible schedule · saves money · self-paced · many programmes · employability · backup in calamities. **Disadvantages:** distraction · hidden costs · access to technology · compromised quality · network problems · producing materials. **Synchronous** = everyone present at the same time (virtual classrooms, web conferencing, educational TV and radio, LMS). **Asynchronous** = self-paced (modules, web-based courses, video and audio tapes). Platforms: **Zoom, Messenger, Google Meet** = synchronous; **YouTube, Coursera, edX, PhET** = asynchronous.","q":[["Which mode requires all participants to be virtually present at the same time?",["Asynchronous","Synchronous","Modular","Blended"],1,"**Synchronous** = instructor-facilitated; everyone present at the same time; tests scheduled and timed."],["Printed modules a learner works through at home at their own pace are…",["synchronous","asynchronous","web conferencing","a virtual classroom"],1,"**Modules** are asynchronous: self-directed and self-paced."],["Buying gadgets, routers and paying electricity are examples of which disadvantage?",["Hidden costs","Compromised quality","Distraction","Network problems"],0,"**Hidden costs**: even cheaper courses need gadgets, Internet and electricity."],["In the module's platform table, PhET Interactive Simulations is used for…",["video chat","science laboratory simulations","e-books","attendance"],1,"**PhET** = science laboratory activity simulations (asynchronous)."],["Which is an ADVANTAGE of distance learning listed in the module?",["High chances of distraction","Back-up during calamities and emergencies","Problems on the network","Production of materials"],1,"It keeps education going when face-to-face learning cannot happen: **back-up during calamities and emergencies**."]]},{"topic":"M4 · Collaborative tools (4.6)","key":"**Collaboration** = two or more people sharing ideas, advice and information towards the same goal. **Google Drive apps** (work on documents at the same time) · **Kahoot** (game-based classroom response system) · **Padlet** (share ideas on a wall) · **Flipgrid** (discussion through **video**) · **MindMeister** (mind-map brainstorming for projects) · **SurveyMonkey** (ask what students think, find where they need help). Benefits: manage many students, deepen learning, more cooperation. **Example:** Year 6 groups building one Canva or Google Slides deck together.","q":[["Kahoot is described in the module as…",["a video discussion tool","a game-based classroom response system","a cloud storage app","a mind-mapping tool"],1,"**Kahoot** = game-based classroom response system."],["Students record short videos to share opinions in a discussion. Which tool?",["Padlet","Flipgrid","MindMeister","SurveyMonkey"],1,"**Flipgrid**: discussion and engagement through **video**."],["Which tool lets a group brainstorm and plan a project as a mind map?",["MindMeister","Kahoot","SurveyMonkey","Google Forms"],0,"**MindMeister** = brainstorming to plan projects."],["Several students edit the same slide deck at the same time. Which tools fit this best?",["Google Drive apps","Diorama","Flashcards","Biometrics"],0,"**Google Drive apps** let students contribute simultaneously."]]},{"topic":"M4 · Relevance, appropriateness and selecting IMs (4.7, 4.8)","key":"**Relevance** = the tool serves the learning objectives. **Appropriateness** = it fits the learners' age and skills, the resources and setting. “**The right tool for the right job.**” **Instructional material** = a device that **aids** the teacher; it does **not replace** the teacher. **9 principles:** 1 alignment with objectives and curriculum · 2 appropriateness to learners · 3 accuracy and currency · 4 clarity, simplicity, organisation · 5 relevance and practicality · 6 balance and variety · 7 safety and inclusiveness · 8 engagement and learning value · 9 technical and design quality. **Example:** a colourful video that doesn't match the objective should not be used (alignment first).","q":[["A very colourful video does not match the lesson objectives. Based on the principles, the teacher should…",["use it because it is engaging","not use it, because materials must align with objectives","use it only at the end","shorten it"],1,"Principle 1 **alignment with objectives**: materials must directly support the learning objectives."],["An instructional material, according to the module, is…",["a replacement for the teacher","a device that aids the teacher","only digital tools","only textbooks"],1,"Instructional materials **aid** the teacher; they do **not replace** the teacher."],["Content must be factually correct and up to date. Which principle?",["Balance and variety","Accuracy and currency","Technical and design quality","Engagement"],1,"**Accuracy and currency**: correct, current, error-free."],["Mixing print, visual, audio, digital and hands-on materials for different learning styles is…",["balance and variety","safety and inclusiveness","alignment","clarity"],0,"**Balance and variety** caters to different learning styles and keeps lessons engaging."],["A multigrade class has limited Internet. Which principle is most directly about using what is affordable and available?",["Relevance and practicality","Technical and design quality","Accuracy and currency","Balance and variety"],0,"**Relevance and practicality**: feasible, affordable, available, compatible with classroom resources."],["“Relevance” in using technology means the tool…",["is the newest","directly serves the learning objectives","is free","looks modern"],1,"Relevance = the tool **directly serves the learning objectives**. Its value is in how well it fits, not how advanced it is."]]},{"topic":"M4 · Final outputs 1, 2 and 4","key":"**FO1 lesson plan (40 pts):** 4A's, 7Es, ILAW or DepEd exemplar · competency · objectives (cognitive, psychomotor, affective) · **at least 3 tools** with justification · differentiated instruction · digital assessment. **FO2 digital materials (30 pts):** an interactive presentation · a **formative assessment tool** (Quizizz, Kahoot, Google Forms, Wordwall, Quizlet) · a supplementary resource; all original or cited. **FO4 recorded demo (100 pts):** **5 to 7 minutes**, show each tool, answer 1 to 2 questions.","q":[["Final Output 1 requires a minimum of how many different technology tools?",["One","Two","Three","Five"],2,"At least **three** different tools, apps or software, each justified."],["For Final Output 2, Quizizz, Kahoot and Google Forms are examples of…",["the supplementary resource","the formative assessment tool","the interactive presentation","the lesson plan format"],1,"They are listed as the **formative assessment tool**."],["How long is the recorded demonstration in Final Output 4?",["2 to 3 minutes","5 to 7 minutes","15 minutes","30 minutes"],1,"A **5 to 7 minute** presentation of the lesson and materials."]]},{"topic":"M5 · Types of assessment (5.1)","key":"**Assessment** = identifying, gathering and interpreting information about students' learning (Bilbao et al., 2019). **Diagnostic** = **before** instruction, strengths and weaknesses, helps plan. **Formative** = **during**, feedback while learning (e.g. **impromptu quizzes**). **Summative** = **after**, end of grading period, measures achievement. **Authentic** = performance **tasks rated with rubrics**. **Example:** a Wayground check halfway through a lesson = formative; a pre-test on the first day = diagnostic.","q":[["A pre-test given before a unit to find students' strengths and weaknesses is…",["formative","summative","diagnostic","authentic"],2,"**Diagnostic** assessment is given **before** instruction and helps the teacher plan."],["An impromptu quiz during the lesson to check understanding is…",["summative","formative","diagnostic","a portfolio"],1,"**Formative**: during instruction; the typical example is an **impromptu quiz**."],["Which assessment measures achievement at the end of the grading period?",["Summative","Formative","Diagnostic","Authentic"],0,"**Summative** = after learning, at the end of the grading period."],["Students perform a task, like presenting a project, rated with a rubric. This is…",["diagnostic assessment","authentic assessment","an impromptu quiz","a pre-test"],1,"**Authentic** assessment involves performance tasks rated with **rubrics**."],["Teacher A's students say they understand, but she isn't sure. What best confirms it?",["Accept their word","A quick formative check, e.g. an online quiz or exit question, to see which part they missed","Move to the next topic","Give the final exam"],1,"Use a **formative** check to gather real evidence of understanding, then reteach the weak part."]]},{"topic":"M5 · 21st century assessment trends (5.1)","key":"Traditional paper-and-pencil tests are criticised but still widely used. **21st century assessment** (Bilbao et al., 2019): 1 **multiple measures** · 2 **increasing use of technology** · 3 focus on the learner's **progress and development** · 4 **differentiating roles** of teachers, administrators and other stakeholders. Technology makes assessment more **efficient and effective**.","q":[["Which is a current trend in 21st century assessment?",["Using only one test","Utilising multiple measures","Avoiding technology","Grading only at the end"],1,"Trends: **multiple measures**, more technology, focus on progress, differentiated roles."],["According to the module, technology makes assessment…",["slower but safer","more efficient and effective","unnecessary","only summative"],1,"Technology offers tools that make assessment **more efficient and effective**."],["Focusing on how a learner grows over time reflects which trend?",["Focus on the progress and development of the learner","Increasing paper tests","Differentiating roles","Cost-cutting"],0,"One trend is the **focus on the progress and development of the learner**."]]},{"topic":"M5 · Choosing assessment tools (5.2)","key":"Characteristics of a good assessment tool: measures the **desired level of performance** · **cost-effective** (effort, time, money) · **useful** for decisions · reasonably **accurate and truthful** · **dependable and consistent** over time · **ongoing**, not once and done. **Rubrics** = criteria for scoring tasks, performances, products; students know expectations beforehand; **not** for multiple-choice tests. **Analytic** = each criterion scored separately. **Holistic** = one overall score. Making a rubric: objective → dimensions → gradations → points → criteria per level → table.","q":[["A rubric that scores each criterion separately is…",["holistic","analytic","diagnostic","developmental"],1,"**Analytic** rubric describes and scores each criterion separately."],["A rubric that gives one overall score for the whole performance is…",["holistic","analytic","summative","showcase"],0,"**Holistic** rubric uses one scale for an overall score."],["Rubrics are NOT used for grading…",["research papers","speeches","multiple-choice tests","projects"],2,"Rubrics rate papers, projects and speeches, but **not multiple-choice tests**."],["“Does the tool give consistent results over time?” checks whether it is…",["cost-effective","dependable","useful","ongoing"],1,"**Dependable** = consistent responses over time."],["What is the FIRST step in creating a rubric?",["Create the rubric table","Assign point values","Record the performance objective","Identify gradations of quality"],2,"Step 1: **record the performance objective**. The table comes last."]]},{"topic":"M5 · E-portfolios (5.2)","key":"**E-portfolio** = a collection of a student's products in electronic format, uploaded online and managed by the student. **Developmental** (learning, reflection, working) = **process** and self-reflection. **Showcase** (professional, presentation, career) = shows best skills and achievements, a **product**. **Assessment** = documents what students learned, used for **formative and summative** assessment. **Example:** a Year 7 student's Google Site of best coding projects = showcase.","q":[["Which e-portfolio focuses on the PROCESS and self-reflection?",["Showcase","Developmental","Assessment","Summative"],1,"**Developmental** (learning/reflection/working) portfolio focuses on the process."],["A student builds a site of her best work for a job application. Which type?",["Developmental","Showcase","Assessment","Diagnostic"],1,"**Showcase** portfolio = skills and achievements; a product, not process."],["Which e-portfolio type documents what students learned and is used for both formative and summative assessment?",["Assessment","Showcase","Developmental","Professional"],0,"The **assessment** e-portfolio documents learning for formative and summative use."]]},{"topic":"M5 · Innovative technologies and ASSURE (5.3)","key":"**Technology integration** = using present technologies to aid teaching and learning. NEA: teachers integrate technology to build the **4Cs** (creativity, critical thinking, communication, collaboration). Innovative technologies: **VR** (explore environments, experiments) · **AI** (assistants like Siri, Alexa) · **cloud computing** (access files anywhere with Internet) · **3D printing** (models like DNA, artefacts) · **biometrics** (attendance and safety, alerts parents). **ASSURE sample:** Analyse learners · State objectives · Select media (projector, speakers, computer) · Utilise (preview, prepare materials, environment, learners, provide) · Require participation (group worksheet) · Evaluate and revise.","q":[["A school scans fingerprints for attendance and texts parents when the child arrives. This is…",["cloud computing","biometrics","virtual reality","3D printing"],1,"**Biometrics** records attendance for safety and notifies parents."],["Printing a DNA strand model for biology uses…",["3D printing","AI","VR","biometrics"],0,"**3D printing** creates models like DNA strands or historical artefacts."],["Storing and accessing files anytime with an Internet connection describes…",["biometrics","cloud computing","VR","clickers"],1,"**Cloud computing** lets teachers and students access and upload files anywhere online."],["According to NEA, teachers integrate technology mainly to develop…",["the 3Rs","the 4Cs","the 5 Ps","ARCS"],1,"The **4Cs**: creativity, critical thinking, communication, collaboration."],["In the ASSURE sample, testing the projector and speakers before class falls under…",["State objectives","Utilise media and materials","Evaluate and revise","Analyse learners"],1,"**Utilise**: preview and prepare the materials and environment."],["In the ASSURE sample, group leaders come to the board to change singular nouns to plural. This is…",["Evaluate and revise","Select media","State objectives","Analyse learners"],0,"The board task at the end is the **evaluate and revise** step."]]},{"topic":"M5 · Final Output 3 reflection","key":"**FO3 (20 pts):** 500 to 700 words, linked to FO1 and FO2: connect your lesson to **at least two learning theories** (e.g. constructivism, behaviourism, connectivism, TPACK) · challenges in integrating technology and how you'd fix them · how your design supports **safe, responsible, ethical** use · your strengths and areas to improve as a tech-using teacher.","q":[["Final Output 3 asks you to connect your lesson design to at least how many learning theories?",["One","Two","Three","Four"],1,"At least **two** learning theories, e.g. constructivism and TPACK."],["How long should the Final Output 3 reflection be?",["200 to 300 words","500 to 700 words","1,000 words","2 pages"],1,"**500 to 700 words**."]]},{"topic":"M6 · Digital citizenship (6.1)","key":"**Digital citizen** = follows guidelines for ethical, responsible use of technology (Debroy, 2019). **Global digital citizen** = aware of responsibility for the power of the Internet and the global community (Watanabe-Crockett, 2017). Good citizen → good digital citizen, e.g. doesn't steal → respects **intellectual property**; doesn't spread rumours → doesn't share **fake news**; positive self-image → manages a permanent **digital identity**. **5 tenets:** personal responsibility · global citizenship · digital citizenship · **altruistic service** · **environmental stewardship**.","q":[["Which of the 5 tenets is about concern for others' well-being and a desire to serve out of compassion?",["Environmental stewardship","Altruistic service","Personal responsibility","Global citizenship"],1,"**Altruistic service** = serving others out of compassion."],["Preserving our one world for future generations is which tenet?",["Environmental stewardship","Digital citizenship","Altruistic service","Personal responsibility"],0,"**Environmental stewardship**."],["A good citizen doesn't repeat rumours. The matching digital citizen…",["shares news quickly","applies critical thinking and doesn't share fake news","avoids the Internet","only reads ads"],1,"Applies **critical thinking** to online sources and doesn't share non-credible content."],["Recognising and respecting diverse cultures, religions and values is which tenet?",["Global citizenship","Digital citizenship","Personal responsibility","Altruistic service"],0,"**Global citizenship** = respecting diversity."]]},{"topic":"M6 · ISTE's nine elements (6.1)","key":"**Access** (help disadvantaged students get online) · **etiquette** (respect, avoid cyberbullying) · **commerce** (buying and selling online responsibly) · **rights and responsibilities** (free speech, privacy) · **literacy** (Internet skills) · **law** (rules like no plagiarism, phones away) · **communication** (safe text, email, social media) · **health and wellness** (posture, screen time) · **security** (privacy, viruses, scams, strangers). **Example:** a Year 8 rule “phones in bags during class” = digital law.","q":[["Teaching students to sit correctly and avoid too much screen time is digital…",["security","health and wellness","etiquette","commerce"],1,"**Digital health and wellness**."],["A school rule against plagiarism and phones in class falls under digital…",["law","access","literacy","communication"],0,"**Digital law** = guidelines, policies and rules for Internet use."],["Teaching students how to avoid viruses, scams and strangers online is digital…",["security","commerce","rights","access"],0,"**Digital security** = Internet safety: privacy, viruses, scams, strangers."],["Helping students from disadvantaged communities get online is digital…",["etiquette","access","law","wellness"],1,"**Digital access**."],["Buying and selling in the digital market responsibly is digital…",["commerce","communication","law","literacy"],0,"**Digital commerce**."]]},{"topic":"M6 · Intellectual property and copyright (6.2)","key":"**IPR** = exclusive rights of creators over their creations for a period. WTO's two areas: **copyright and related rights** (books, programs, films, music, paintings; at least **50 years after the author's death**; also performers, sound recordings, broadcasters) and **industrial property** (trademarks, geographical indications, patents, industrial designs, trade secrets). **Rules:** everything online is copyrighted unless stated, **even without ©** · don't forward emails without permission · don't post students' work without **student and parent permission** · **When in doubt, ask!**","q":[["Copyright protects literary and artistic works for a minimum of how long after the author's death?",["10 years","25 years","50 years","100 years"],2,"At least **50 years** after the author's death."],["Trademarks and geographical indications belong to…",["copyright","industrial property","related rights","fair use"],1,"**Industrial property**: distinctive signs (trademarks, geographical indications) plus patents, designs, trade secrets."],["A photo online has no © symbol. According to the guidelines, it is…",["free to use","still copyrighted unless stated otherwise","public domain","only protected in print"],1,"All Internet materials are **copyrighted unless stated otherwise**, even without the symbol."],["A teacher wants to post students' poems on the school website. She needs…",["nothing, it's for school","permission from the students and their parents or guardians","only the principal's approval","to remove names only"],1,"You **cannot** post students' work without permission from the **students and parents/guardians**."],["The best guideline for using copyrighted material from the Internet is…",["copy if it's free","When in doubt, ask!","change a few words","use it only once"],1,"Get permission: **When in doubt, ask!**"]]},{"topic":"M6 · Plagiarism vs copyright infringement (6.2)","key":"**Plagiarism** = using someone's work or ideas **without giving credit**; an **ethical** violation (failure to **cite**). **Copyright infringement** = using work **without permission**; a **legal** violation (failure to obtain **permission**); also called piracy. Plagiarism includes: no quotation marks · changing words but keeping the sentence structure · copying images, videos or music into your work · covers of copyrighted songs. The **publisher** may hold the copyright, not the author.","q":[["Plagiarism is a failure to…, while copyright infringement is a failure to…",["obtain permission / cite the source","cite the source / obtain permission","pay / register","translate / quote"],1,"Plagiarism = failure to **cite**; infringement = failure to get **permission**."],["Which is an ETHICAL violation?",["Copyright infringement","Plagiarism","Piracy","Trademark theft"],1,"**Plagiarism** = ethical violation. Copyright infringement = legal violation."],["Changing some words but keeping the source's sentence structure without credit is…",["paraphrasing properly","plagiarism","fair use","citation"],1,"Listed as **plagiarism**: altering words but keeping the structure without credit."],["Who may hold the copyright of an article instead of the author?",["The reader","The publisher","The school","The government"],1,"Not all authors hold the copyright; sometimes the **publisher** does."]]},{"topic":"M6 · Netiquette and digital footprints (6.3)","key":"**Digital tattoo/footprint** = everything you leave online; it can stay forever. **ThinkUKnow, 5 questions before posting:** What do I look like? · Is this ink permanent? · Am I giving away too much? · Would I want this shared about me? · Does it pass the **Billboard Test**? **Hartney's 10 netiquette rules:** real people first · respectful language (**ALL CAPS = yelling**) · share with discretion · don't exclude others · choose friends wisely · **don't email large files, send a link** · respect privacy (**BCC** not CC) · **fact-check before reposting** · reply to emails promptly · update online information.","q":[["“Would I be happy to see this on a billboard where my family and school could see it?” This is the…",["Billboard Test","Privacy Act","digital tattoo","BCC rule"],0,"The **Billboard Test** from ThinkUKnow's five questions."],["Typing a message in ALL CAPS is generally seen as…",["polite","yelling","formal","professional"],1,"All caps is **perceived as yelling**: use respectful language."],["When emailing many people who don't know each other, the module says use…",["CC","BCC","Reply all","Forward"],1,"Use **BCC** (blind carbon copy) to respect privacy."],["Your class has a 50 MB video to share. Netiquette says…",["attach it to the email","post it to your own space and send a link","split it into ten emails","print it"],1,"**Don't email large files**: post them and send a link."],["All the things you leave online, like posts, comments and app use, are your…",["digital footprint","digital commerce","digital law","cloud"],0,"Your **digital footprint**, also called a digital tattoo."]]},{"topic":"M6 · Educational sites, communities and tools (6.4, 6.5)","key":"**Educational sites/portals** give access to resources for an educational community. **AWS Educate** (Amazon, education-to-career) · **Coursera** (Daphne Koller and Andrew Ng) · **edX** (Harvard and MIT) · **Khan Academy** (practice, videos, own pace) · **TED-Ed** (animated videos, lessons). **Online communities** build your **PLN** (personal learning network): Classroom 2.0, Edmodo, TeacherTube (share and rate teaching videos), Common Sense Educators (digital citizenship), BetterLesson, Teaching Channel. Good portals: personalise learning · discoverable content · community interaction · recognise achievement · blend online and offline · accessible on all devices. **Tools:** Google Forms (surveys, quizzes, check prior knowledge) · Google Docs (saved on Drive) · Edmodo (“Facebook for education”) · Google Classroom · Canvas · Moodle (open-source) · Zoom · Schoology (cloud LMS for students, teachers, parents).","q":[["edX was founded by…",["Amazon","Harvard and MIT","Daphne Koller and Andrew Ng","TED"],1,"**edX**: founded by **Harvard and MIT**."],["Coursera was founded by…",["Daphne Koller and Andrew Ng","Harvard and MIT","Sal Khan","Amazon"],0,"**Coursera**: Daphne Koller and Andrew Ng."],["Which platform is called “Facebook for education”?",["Moodle","Edmodo","Zoom","Coursera"],1,"**Edmodo** is known as “Facebook for education”."],["Teachers joining online communities to share tools and ideas extend their…",["PLN (personal learning network)","LMS","IPR","BCC"],0,"Online communities extend your **personal learning network (PLN)**."],["Which online community lets educators share teaching videos and rate them?",["TeacherTube","Khan Academy","AWS Educate","Padlet"],0,"**TeacherTube**: share, rate and discuss teaching videos."],["Using Google Forms at the start of class to gauge what students already know is an example of…",["summative testing","checking pre-existing knowledge","digital commerce","screencasting"],1,"Google Forms can **evaluate students and gauge pre-existing knowledge** at the start of class."],["Which is a quality of an effective educational portal?",["Works only on desktop","Accessible on all devices","No interaction","Hides achievements"],1,"Effective portals are **accessible on all devices**, personalise learning and recognise achievement."]]}],"terms":[["Digital literacies","Capabilities to function effectively and responsibly in a digital society"],["Identity management","Safe online identity, positive digital reputation"],["Digital scholarship","Taking part in professional and research practice"],["Screencast","Video of the screen, usually with audio"],["Personal archiving","Metadata, tagging, keywords, categories"],["ADDIE","Analysis, Design, Development, Implementation, Evaluation"],["ARCS (Keller)","Attention, Relevance, Confidence, Satisfaction: motivation"],["MRK model","Morrison, Ross and Kemp: 9 steps, circular, start anywhere"],["Gagné's Nine Events","Attention, objectives, recall, present, guide, perform, feedback, assess, retention"],["Merrill's principles","Problem-centred, activation, demonstration, application, integration"],["Educational designer","New mind-set, broad skill set, high-quality tool set"],["7Es","Elicit, Engage, Explore, Explain, Elaborate, Evaluate, Extend"],["ILAW template","Intention, Learning Experience, Assessment, Ways Forward"],["Flipped classroom","Lecture at home, class time for applying"],["Diorama","3D scene with a flat background"],["Synchronous","Everyone online at the same time (Zoom, Meet)"],["Asynchronous","Self-paced, time-delayed (modules, YouTube, email)"],["Flipgrid","Video discussion tool"],["Instructional material","Aids the teacher; does not replace the teacher"],["Diagnostic","Before instruction: strengths and weaknesses"],["Formative","During instruction: e.g. impromptu quiz"],["Summative","After: measures achievement"],["Authentic","Performance tasks rated with rubrics"],["Analytic rubric","Each criterion scored separately"],["Holistic rubric","One overall score"],["Developmental e-portfolio","Process and reflection"],["Showcase e-portfolio","Best work, a product"],["Biometrics","Fingerprint attendance, alerts parents"],["Altruistic service","Serving others out of compassion"],["Environmental stewardship","Preserving our one world"],["Digital law","Rules: no plagiarism, phones away"],["Copyright term","At least 50 years after the author's death"],["Industrial property","Trademarks, geographical indications, patents, designs, trade secrets"],["Plagiarism","No credit: ethical violation"],["Copyright infringement","No permission: legal violation"],["Billboard Test","Would you be happy seeing it on a billboard?"],["BCC","Blind carbon copy: protects recipients' privacy"],["PLN","Personal learning network"],["edX","Founded by Harvard and MIT"]],"sort":[{"title":"Type of assessment","cats":["Diagnostic","Formative","Summative","Authentic"],"items":[["A pre-test on the first day of a new unit to see what students already know.","Diagnostic","Given before instruction to find strengths and weaknesses."],["A quick Wayground quiz halfway through the lesson.","Formative","During learning: an impromptu quiz gives feedback while learning is ongoing."],["The end-of-term exam.","Summative","After learning: measures achievement at the end of the grading period."],["Students present a website they built, scored with a rubric.","Authentic","A performance task rated with a rubric."],["An exit question before the bell to see who understood.","Formative","A check during the learning process."]]},{"title":"Synchronous or asynchronous?","cats":["Synchronous","Asynchronous"],"items":[["A live Zoom class where everyone joins at 7 pm.","Synchronous","Everyone is present at the same time."],["A recorded YouTube lecture watched whenever you like.","Asynchronous","Self-paced and time-delayed."],["A printed module answered at home.","Asynchronous","Modules are self-directed and self-paced."],["Raising a virtual hand during a Google Meet lesson.","Synchronous","Real-time interaction."],["Replying to a threaded discussion on Canvas the next day.","Asynchronous","Threaded discussions are time-delayed."],["A live chat with the teacher during class.","Synchronous","Live chat happens in real time."]]},{"title":"ADDIE phase","cats":["Analysis","Design","Development","Implementation","Evaluation"],"items":[["Finding out who the learners are and what problem needs solving.","Analysis","The basis for all other phases."],["Deciding how content will be organised, presented and measured.","Design","Planning the structure and delivery."],["Making the slides, worksheets and quiz.","Development","Producing the materials."],["Teaching the lesson to the class.","Implementation","The actual delivery of instruction."],["Checking whether the lesson met its objectives.","Evaluation","Collecting and analysing data on results."]]},{"title":"Which collaborative tool?","cats":["Kahoot","Padlet","Flipgrid","MindMeister","Google Drive apps"],"items":[["A game-based quiz the whole class answers on their devices.","Kahoot","A game-based classroom response system."],["Students post ideas as notes on a shared wall.","Padlet","Share and integrate ideas comfortably."],["Students record short videos to share opinions.","Flipgrid","Discussion through video."],["A group brainstorms its project as a mind map.","MindMeister","Brainstorming to plan projects."],["The class edits one slide deck at the same time.","Google Drive apps","Students can contribute simultaneously."]]},{"title":"Digital citizenship element (ISTE)","cats":["Digital law","Health and wellness","Digital security","Digital etiquette","Digital access"],"items":[["A rule: phones in bags during class, no plagiarism.","Digital law","Rules and policies for using the Internet."],["Reminding students to sit properly and limit screen time.","Health and wellness","Protecting physical and psychological well-being."],["Teaching students to spot scams and avoid viruses.","Digital security","Internet safety: privacy, viruses, scams, strangers."],["Treating everyone online with respect and not cyberbullying.","Digital etiquette","Respect and avoiding inappropriate conduct."],["Helping students from poor communities get online.","Digital access","Supporting disadvantaged students."]]},{"title":"Plagiarism or copyright infringement?","cats":["Plagiarism","Copyright infringement"],"items":[["Copying a paragraph into your essay without citing it.","Plagiarism","Failure to give credit: an ethical violation."],["Selling copies of a film without the owner's permission.","Copyright infringement","Failure to get permission: a legal violation (piracy)."],["Changing a few words but keeping the source's sentence structure, with no credit.","Plagiarism","Listed as plagiarism in the module."],["Posting a whole published book online without the publisher's permission.","Copyright infringement","Using protected work without permission."],["Using someone's idea in your report without saying where it came from.","Plagiarism","Using ideas without giving credit."]]},{"title":"E-portfolio type","cats":["Developmental","Showcase","Assessment"],"items":[["A journal of drafts and reflections showing how a student improved.","Developmental","Focuses on process and reflection."],["A polished site of a student's best projects for a scholarship.","Showcase","Shows skills and achievements: a product."],["A collection the teacher uses to grade what students learnt during and at the end of the term.","Assessment","Documents learning for formative and summative assessment."]]},{"title":"Bloom's revised level","cats":["Remember","Understand","Apply","Analyse","Evaluate","Create"],"items":[["List the parts of a computer.","Remember","Simple recall."],["Summarise a story in your own words.","Understand","Explaining and summarising."],["Use a formula to solve a new problem.","Apply","Using a skill in a new situation."],["Compare and contrast land and water animals.","Analyse","Breaking into parts and relating them."],["Judge which website is more reliable using criteria.","Evaluate","Judging against criteria and standards."],["Compose a poem or design a new app.","Create","Putting elements together into something new."]]}]};
-const $app=document.getElementById('app');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const MT=Object.assign({badge:'PEC 111 · Module 4',title:'Socio-Emotional Development Quest',back:'./#pec',store:'m4q_',closure:true},M4.meta||{});
-if(MT.css){const st=document.createElement('style');st.textContent=MT.css;document.head.append(st)}
-const store={get(k,d){try{const v=localStorage.getItem(MT.store+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(MT.store+k,JSON.stringify(v))}catch(e){}}};
-let S={xp:store.get('xp',0),done:store.get('done',{}),best:store.get('best',null),light:store.get('light',null),note:store.get('note','')};
-const save=()=>{store.set('xp',S.xp);store.set('done',S.done);store.set('best',S.best)};
-const addXP=n=>{S.xp+=n;save()};
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*\*/g,''));u.rate=1.05;speechSynthesis.speak(u)}catch(e){}}
-function confetti(){const c=document.getElementById('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#b0600a','#e08a2c','#0f7a73','#13804a','#c98a12','#6b3fb5'];
- const P=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.3,r:4+Math.random()*5,c:cols[Math.random()*cols.length|0],vy:2+Math.random()*3,vx:-1.5+Math.random()*3,a:Math.random()*6}));let t=0;
- (function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=.1;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++t<140)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
-// split a key idea into readable bullets
-function bullets(key){const [main,ex]=key.split(/\*\*Examples?:\*\*/);const parts=main.split(/ · |(?<=\.) (?=[A-Z0-9*])/).map(s=>s.trim()).filter(Boolean);return {parts,ex:ex&&ex.trim()}}
-const doneCount=()=>M4.topics.filter((t,i)=>S.done[i]).length;
-function topBar(back){return '<div class="top">'+(back?'<button class="chip" data-go="home">← Back</button>':'<a class="chip" href="'+MT.back+'">← Reviewer app</a>')+'<span style="flex:1"></span><span class="chip xp">⭐ '+S.xp+' XP</span></div>'}
-
-function home(){speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();const n=M4.topics.length,d=doneCount();
- let h=topBar(false)+'<div class="hero pop"><span class="badge" style="background:rgba(255,255,255,.2);color:#fff">'+esc(MT.badge)+'</span><h1 style="margin-top:8px">'+esc(MT.title)+'</h1><p>Learn each idea, check yourself, then beat the boss round.</p><div class="bar"><i style="width:'+Math.round(d/n*100)+'%"></i></div><div class="meta"><span>🏁 '+d+'/'+n+' levels</span><span>⭐ '+S.xp+' XP</span><span>🏆 Boss best: '+(S.best==null?'—':S.best+'/10')+'</span></div></div>';
- h+='<h2 class="sec">🎮 Quick games</h2><div class="games">'+
-  '<button class="game" data-go="sort"><div class="e">🧩</div><b>Sort it!</b><small>Real situations: which concept is it?</small></button>'+
-  '<button class="game" data-go="flip"><div class="e">🃏</div><b>Flip cards</b><small>'+M4.terms.length+' key terms with examples</small></button>'+
-  '<button class="game" data-go="boss"><div class="e">👑</div><b>Boss round</b><small>10 random questions, no hints</small></button></div>';
- h+='<h2 class="sec">🗺️ Levels</h2><div class="grid">'+M4.topics.map((t,i)=>'<button class="lvl'+(S.done[i]?' done':'')+'" data-lvl="'+i+'"><span class="n">'+(S.done[i]?'✓':i+1)+'</span><span><b>'+esc(t.topic)+'</b><small>'+t.q.length+' quick checks</small></span></button>').join('')+'</div>';
- if(MT.closure)h+='<h2 class="sec">🚦 Optimistic closure</h2><div class="card"><p style="margin:0">How did today\'s study go? Pick a light, then write one line.</p><div class="lights">'+[['red','🔴 Stop'],['yellow','🟡 Continue'],['green','🟢 Start']].map(([k,l])=>'<button data-light="'+k+'" class="'+(S.light===k?'on':'')+'">'+l+'</button>').join('')+'</div><textarea id="note" placeholder="e.g. Start: reviewing the CASEL examples before bed.">'+esc(S.note)+'</textarea></div>';
- h+='<p class="foot">Your progress is saved in this browser only.</p>';
- $app.innerHTML=h;
- $app.onclick=e=>{const g=e.target.closest('[data-go]'),l=e.target.closest('[data-lvl]'),li=e.target.closest('[data-light]');
-  if(g){({sort:sortGame,flip:flipGame,boss:boss})[g.dataset.go]()}else if(l)learn(+l.dataset.lvl);else if(li){S.light=li.dataset.light;store.set('light',S.light);home()}};
- const ta=document.getElementById('note');if(ta)ta.oninput=()=>{S.note=ta.value;store.set('note',S.note)};}
-
-function learn(i){const t=M4.topics[i],b=bullets(t.key);window.scrollTo(0,0);
- let h=topBar(true)+'<div class="card learn pop"><span class="badge">Level '+(i+1)+' of '+M4.topics.length+'</span><h2 style="margin-top:8px">'+esc(t.topic)+'</h2><ul>'+b.parts.map(p=>'<li>'+md(p)+'</li>').join('')+'</ul>'+(b.ex?'<div class="ex"><b>Real life:</b> '+md(b.ex)+'</div>':'')+
-  '<div class="row"><button class="btn ghost" data-act="say">🔊 Listen</button><button class="btn" data-act="go">Check yourself →</button></div></div>';
- $app.innerHTML=h;
- $app.onclick=e=>{const a=e.target.closest('[data-act]'),g=e.target.closest('[data-go]');if(g)return home();if(!a)return;if(a.dataset.act==='say')say(t.topic+'. '+b.parts.join('. ')+(b.ex?'. Real life: '+b.ex:''));else quiz(t.q,{title:t.topic,level:i})}}
-
-function quiz(qs,opt){let idx=0,score=0,streak=0;const items=opt.boss?qs:shuffle(qs);
- function draw(){const q=items[idx];const order=shuffle(q[1].map((_,k)=>k));window.scrollTo(0,0);
-  let h=topBar(true)+'<div class="card pop"><div class="meter"><span>'+esc(opt.title)+' · '+(idx+1)+'/'+items.length+'</span><span class="streak">'+(streak>1?'🔥 '+streak+' in a row':'')+'</span></div><div class="q">'+md(q[0])+'</div><div class="opts">'+order.map(k=>'<button class="opt" data-k="'+k+'">'+md(q[1][k])+'</button>').join('')+'</div><div id="fb"></div></div>';
-  $app.innerHTML=h;
-  $app.onclick=e=>{const g=e.target.closest('[data-go]');if(g)return home();const o=e.target.closest('.opt');if(o&&!o.disabled){const k=+o.dataset.k,ok=k===q[2];
-    document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===q[2])b.classList.add('right')});if(!ok)o.classList.add('wrong');
-    if(ok){score++;streak++;addXP(opt.boss?15:10)}else streak=0;
-    document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+' pop"><b class="h">'+(ok?['Nice! ✅','Correct! 🎯','You got it! 🙌'][Math.random()*3|0]:'Not quite ❌')+'</b>'+md(q[3])+'</div><div class="row"><button class="btn" data-act="next">'+(idx+1<items.length?'Next →':'See results')+'</button></div>';
-    document.querySelector('[data-act="next"]').onclick=e=>{e.stopPropagation();idx++;idx<items.length?draw():end()}}}}
- function end(){const pct=Math.round(score/items.length*100);if(pct>=70)confetti();
-  if(opt.level!=null&&pct>=70){S.done[opt.level]=1;save()}
-  if(opt.boss){if(S.best==null||score>S.best){S.best=score;save()}}
-  let h=topBar(true)+'<div class="card pop" style="text-align:center"><div class="big">'+score+'/'+items.length+'</div><p style="font-weight:700;margin-top:8px">'+(pct>=90?'Outstanding! 🌟':pct>=70?'Level cleared! 🎉':'Almost there. Try again 💪')+'</p><p class="muted" style="color:var(--muted)">'+(opt.boss?'Boss best: '+S.best+'/10':pct>=70?'This level is marked done.':'Clear 70% to mark this level done.')+'</p><div class="row"><button class="btn ghost" data-act="again">↻ Try again</button>'+(opt.level!=null&&opt.level+1<M4.topics.length?'<button class="btn" data-act="nextlvl">Next level →</button>':'<button class="btn" data-go="home">Home</button>')+'</div></div>';
-  $app.innerHTML=h;$app.onclick=e=>{const a=e.target.closest('[data-act]'),g=e.target.closest('[data-go]');if(g)return home();if(!a)return;if(a.dataset.act==='again')opt.boss?boss():quiz(qs,opt);else if(a.dataset.act==='nextlvl')learn(opt.level+1)}}
- draw()}
-
-function boss(){const all=M4.topics.flatMap(t=>t.q);quiz(shuffle(all).slice(0,10),{title:'👑 Boss round',boss:true})}
-
-function sortGame(){const rounds=M4.sort;let r=0,i=0,score=0,total=0;
- function draw(){const R=rounds[r],it=R.items[i];window.scrollTo(0,0);
-  let h=topBar(true)+'<div class="card pop"><div class="meter"><span>🧩 '+esc(R.title)+' · '+(i+1)+'/'+R.items.length+'</span><span>Round '+(r+1)+'/'+rounds.length+'</span></div><div class="scen">'+esc(it[0])+'</div><div class="cats">'+R.cats.map(c=>'<button class="opt" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div><div id="fb"></div></div>';
-  $app.innerHTML=h;
-  $app.onclick=e=>{const g=e.target.closest('[data-go]');if(g)return home();const o=e.target.closest('.opt');if(o&&!o.disabled){const ok=o.dataset.c===it[1];total++;
-   document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.c===it[1])b.classList.add('right')});if(!ok)o.classList.add('wrong');if(ok){score++;addXP(5)}
-   document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+' pop"><b class="h">'+(ok?'Yes! ✅':'It\'s '+esc(it[1])+' ❌')+'</b>'+esc(it[2]||'')+'</div><div class="row"><button class="btn teal" id="nx">Next →</button></div>';
-   document.getElementById('nx').onclick=e=>{e.stopPropagation();i++;if(i>=R.items.length){i=0;r++}r<rounds.length?draw():end()}}}}
- function end(){if(score/total>=.7)confetti();$app.innerHTML=topBar(true)+'<div class="card pop" style="text-align:center"><div class="big">'+score+'/'+total+'</div><p style="font-weight:700">Sorting complete! 🧩</p><div class="row"><button class="btn ghost" id="ag">↻ Play again</button><button class="btn" data-go="home">Home</button></div></div>';
-  $app.onclick=e=>{if(e.target.closest('[data-go]'))home();if(e.target.id==='ag')sortGame()}}
- draw()}
-
-function flipGame(){let i=0;const T=shuffle(M4.terms);
- function draw(){const [term,mean]=T[i];window.scrollTo(0,0);
-  $app.innerHTML=topBar(true)+'<div class="card pop"><div class="meter"><span>🃏 Card '+(i+1)+'/'+T.length+'</span><span>Tap to flip</span></div><div class="flipwrap" style="margin-top:10px"><div class="flip" id="fl"><div class="face front">'+esc(term)+'</div><div class="face back">'+md(mean)+'</div></div></div><div class="row"><button class="btn ghost" id="pv">← Prev</button><button class="btn ghost" id="sp">🔊</button><button class="btn" id="nx">Next →</button></div></div>';
-  const fl=document.getElementById('fl');fl.onclick=()=>{fl.classList.toggle('on');if(fl.classList.contains('on'))addXP(1)};
-  document.getElementById('nx').onclick=()=>{i=(i+1)%T.length;draw()};document.getElementById('pv').onclick=()=>{i=(i-1+T.length)%T.length;draw()};
-  document.getElementById('sp').onclick=()=>say(term+'. '+mean);
-  $app.onclick=e=>{if(e.target.closest('[data-go]'))home()}}
- draw()}
-home();
-</script></body></html>
+const L=[...document.querySelectorAll('.lesson')];
+const get=k=>{try{return JSON.parse(localStorage.getItem('ictfl_'+k))}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem('ictfl_'+k,JSON.stringify(v))}catch(e){}};
+let done=get('done')||{};
+const toc=document.getElementById('tocl');let mod='';
+L.forEach(s=>{const m=s.id.startsWith('l5')?'Module 5':s.id.startsWith('l6')?'Module 6':'Module 4';
+ if(m!==mod){mod=m;const d=document.createElement('div');d.className='mod';d.textContent=m;toc.append(d)}
+ const a=document.createElement('a');a.href='#'+s.id;a.dataset.id=s.id;const t=document.createElement('span');t.className='t';t.textContent=s.dataset.t;const ok=document.createElement('span');ok.className='ok';ok.textContent='✓';a.append(t,ok);toc.append(a);
+ const row=document.createElement('div');row.className='row';
+ const sp=document.createElement('button');sp.className='btn';sp.textContent='🔊 Listen';
+ sp.onclick=()=>{try{if(speechSynthesis.speaking){speechSynthesis.cancel();sp.textContent='🔊 Listen';return}const c=s.cloneNode(true);c.querySelectorAll('.row,.subj').forEach(x=>x.remove());const u=new SpeechSynthesisUtterance(c.innerText.replace(/[→·]/g,', '));u.rate=1.02;u.onend=()=>sp.textContent='🔊 Listen';speechSynthesis.speak(u);sp.textContent='⏹ Stop'}catch(e){}};
+ const dn=document.createElement('button');dn.className='btn';const paint=()=>{dn.classList.toggle('done',!!done[s.id]);dn.textContent=done[s.id]?'✅ Covered':'☐ Mark as covered'};paint();
+ dn.onclick=()=>{done[s.id]=!done[s.id];set('done',done);paint();upd()};
+ const tp=document.createElement('a');tp.className='btn top';tp.href='#toc';tp.textContent='↑ Contents';
+ row.append(sp,dn,tp);s.append(row)});
+function upd(){const n=L.filter(s=>done[s.id]).length;document.getElementById('pb').style.width=(n/L.length*100)+'%';document.getElementById('pc').textContent=n+'/'+L.length;
+ toc.querySelectorAll('a').forEach(a=>a.classList.toggle('done',!!done[a.dataset.id]))}
+upd();
+</script>
+</body></html>
