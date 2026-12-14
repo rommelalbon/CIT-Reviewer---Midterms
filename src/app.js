@@ -262,9 +262,10 @@ function result(k,cfg,items,ans){
 
 /* ---------- mock and mistakes ---------- */
 function startMock(k){
- const s=BY[k],pool=s.sets.filter(st=>!st.learn),total=pool.reduce((a,st)=>a+st.q.length,0),n=Math.min(s.mock.n,total);
+ const s=BY[k],pool=s.mockFrom?s.sets.filter(st=>s.mockFrom.includes(st.id)):s.sets.filter(st=>!st.learn),total=pool.reduce((a,st)=>a+st.q.length,0),n=Math.min(s.mock.n,total);
  let picked=[];pool.forEach(st=>{const share=Math.max(1,Math.round(n*st.q.length/total));picked=picked.concat(shuffle(st.q).slice(0,share))});
  const seen=new Set();picked=shuffle(picked).filter(q=>!seen.has(q[0])&&seen.add(q[0])).slice(0,n);
+ picked=picked.map(q=>{const c=q.slice();if(q.topic)c.topic=q.topic;return c});
  runSet(k,{title:"Mock exam",tag:"Mock exam",items:picked,mock:true,feedback:false,minutes:s.mock.min});
 }
 function startMiss(k){
