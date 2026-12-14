@@ -52,12 +52,13 @@ th{background:var(--soft)}
 .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 14px;font:600 14.5px var(--body);cursor:pointer;min-height:44px}
 .btn.done{background:var(--c);border-color:var(--c);color:#fff}
 .btn.top{margin-left:auto}
+.muted{color:var(--muted)}
 .foot{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
 .quest{display:block;margin:22px 0;padding:16px 18px;border-radius:18px;background:var(--cs);text-decoration:none;color:var(--ink);border:1px solid var(--line)}
 .quest b{font-family:var(--display);font-size:19px}
 @media print{.bar,.row,.toc,.quest{display:none}.lesson{break-inside:avoid-page}}
 </style></head><body>
-<div class="bar"><div class="in"><a class="chip" href="./#ict">← App</a><a class="chip" href="#toc">Contents</a><div class="prog"><i id="pb"></i></div><span class="pcount" id="pc">0/18</span></div></div>
+<div class="bar"><div class="in"><a class="chip" href="./#ict">← App</a><a class="chip" href="#toc">Contents</a><div class="prog"><i id="pb"></i></div><span class="pcount" id="pc"></span></div></div>
 <div class="wrap">
 
 <header class="hero">
@@ -111,40 +112,151 @@ th{background:var(--soft)}
 <div class="rem"><h4>Remember</h4>Digital literacies = the 7 capabilities. Digital literacy <i>skills</i> = the 8 practical skills. Critical thinking is the one about <b>facts vs opinions</b>.</div>
 </section>
 
-<section class="lesson" id="l42" data-t="4.2 Instructional design models">
-<div class="num">LESSON 4.2</div><h2>Instructional design models</h2>
-<p class="what"><b>Instructional design</b> is a systematic process of turning what we know about learning into plans for materials and activities. You analyse the need, build a way to deliver it, then try it out and evaluate it.</p>
-<p>A design model helps you identify the problem, set goals, know your learners, plan strategies, assess outcomes and check if goals were met. Models give structure; some come from theory, some from practice.</p>
-<h3>ADDIE: five phases</h3>
-<div class="tw"><table><tr><th>Phase</th><th>What happens</th></tr>
-<tr><td><b>Analysis</b></td><td>The basis of all phases: define the problem, the audience, the causes, possible solutions.</td></tr>
-<tr><td><b>Design</b></td><td>How content is organised and presented, the format, activities and how learning is measured.</td></tr>
-<tr><td><b>Development</b></td><td>Producing the materials: guides, slides, quizzes, web pages.</td></tr>
-<tr><td><b>Implementation</b></td><td>Actually delivering the instruction.</td></tr>
-<tr><td><b>Evaluation</b></td><td>Collecting and analysing data to see if objectives were met and what to improve.</td></tr></table></div>
-<h3>Other models</h3>
+<section class="lesson" id="l42" data-t="4.2a Instructional design and ADDIE">
+<div class="num">LESSON 4.2 · PART 1 OF 4</div><h2>Instructional design and the ADDIE model</h2>
+<p class="what"><b>Instructional design</b> is a systematic process of translating general principles of learning and instruction into plans for instructional materials and activities.</p>
+<h3>What instructional design covers</h3>
 <ul>
-<li><b>ASSURE</b> (Smaldino): focuses on <b>selecting</b> materials rather than developing them; classroom-oriented. It starts with knowing the <b>learner</b> in detail, needs clear objectives, and ends with <b>reflection</b>. “It's not about the technology and media. It's about the learners.”</li>
-<li><b>ARCS</b> (Keller): a model for <b>motivation</b>: <b>Attention, Relevance, Confidence, Satisfaction</b>.</li>
-<li><b>Morrison, Ross and Kemp</b>: 9 steps, <b>circular and flexible</b> (you can start at any step), learner-centred, a <b>cognitive</b> model.</li>
-<li>ID models: <b>advantages</b> cost-effective, saves time, effective, systematic. <b>Disadvantages</b> very linear, can limit creativity, time-consuming.</li>
+<li>The <b>entire process</b>: analysing learning needs and goals, then developing a delivery system to meet those needs.</li>
+<li>Developing the instructional materials and activities.</li>
+<li><b>Tryout and evaluation</b> of all instruction and learner activities.</li>
 </ul>
-<h3>Gagné's Nine Events of Instruction</h3>
-<div class="tw"><table><tr><th>Stage</th><th>Events</th></tr>
-<tr><td>Preparation</td><td>1 Gain attention · 2 Inform learners of objectives · 3 Stimulate recall of prior learning</td></tr>
-<tr><td>Instruction and practice</td><td>4 Present information · 5 Provide guidance · 6 Elicit performance · 7 Provide feedback</td></tr>
-<tr><td>Assessment and transfer</td><td>8 Assess performance · 9 Enhance retention and transfer</td></tr></table></div>
-<h3>Bloom's revised taxonomy (lowest to highest)</h3>
-<p><b>Remember</b> (list, define) → <b>Understand</b> (summarise, explain) → <b>Apply</b> (use, solve) → <b>Analyse</b> (compare, break down) → <b>Evaluate</b> (judge, justify) → <b>Create</b> (design, compose).</p>
-<h3>Merrill's Principles of Instruction</h3>
-<p><b>Problem-centred</b> (real-world problems) · <b>Activation</b> (bring out prior knowledge) · <b>Demonstration</b> (show the steps) · <b>Application</b> (let them practise) · <b>Integration</b> (use it in their own lives).</p>
+<h3>The role of instructional design: it lets you…</h3>
+<ol>
+<li>Identify a performance problem</li>
+<li>Determine the goals and objectives</li>
+<li>Define your learners and their needs</li>
+<li>Develop strategies to meet the needs and goals</li>
+<li>Assess learning outcomes</li>
+<li>Evaluate if goals, objectives and needs are met</li>
+</ol>
+<h3>Instructional design models</h3>
+<ul>
+<li>They can be <b>procedural</b> (step by step) or <b>conceptual</b> (an idea of how parts relate).</li>
+<li>They are based on <b>theory</b> (learning theory, systems theory) or <b>practice</b> (companies, the military, software development).</li>
+<li>They give <b>structure and meaning</b> to a problem.</li>
+<li>Examples in the module: <b>ADDIE · ASSURE · ARCS · Morrison, Ross and Kemp · Dick and Carey · Gagné's approach and Nine Events · Bloom's Revised Taxonomy · Merrill's Principles of Instruction</b>.</li>
+</ul>
+<div class="tw"><table><tr><th>Advantages of ID models</th><th>Disadvantages of ID models</th></tr>
+<tr><td>Cost-effective · saves time and trouble · promotes effective learning · systematic</td><td>Very linear · constraining, limits creativity · time-consuming to implement</td></tr></table></div>
+<h3>ADDIE: five essential phases</h3>
+<div class="tw"><table><tr><th>Phase</th><th>What happens</th></tr>
+<tr><td><b>A · Analysis</b></td><td>The <b>basis for all other phases</b>. Identify barriers or constraints: define the problem, identify the audience, identify the cause of the problem, determine possible solutions.</td></tr>
+<tr><td><b>D · Design</b></td><td>Answer the planning questions: How will the content be organised? How will it be presented? What delivery format? What activities and exercises? How will learners' accomplishments be measured?</td></tr>
+<tr><td><b>D · Development</b></td><td>Generate the course documents and materials used by teachers, trainers and participants. Outputs: competency-based learning guides and checklists, pre- and mid-course questionnaires, computer-based learning, web pages, trainer's notes, presentation plans, assignment sheets, case studies.</td></tr>
+<tr><td><b>I · Implementation</b></td><td>The <b>actual delivery</b> of the instruction as designed: competency-based (mastery learning), in-service or pre-service, group-based or computer-based.</td></tr>
+<tr><td><b>E · Evaluation</b></td><td>The systematic collection, processing, analysis and interpretation of data to see if the instruction met its objectives and what to strengthen. Types: <b>participant reaction, participant learning, on-the-job performance, effect of training</b>.</td></tr></table></div>
 <div class="ex"><h4>In the classroom</h4><ul>
-<li><span class="subj">SCIENCE</span>A Grade 7 teacher plans a unit on waves. She finds out what students already know (<b>Analysis</b>), plans the activities and quiz (<b>Design</b>), makes the slides and worksheet (<b>Development</b>), teaches it (<b>Implementation</b>), then checks the quiz results to improve it (<b>Evaluation</b>).</li>
-<li><span class="subj">ENGLISH</span>Gagné in one lesson: open with a funny mixed-up sentence (<b>gain attention</b>), say “Today you'll fix run-on sentences” (<b>objectives</b>), ask what a sentence needs (<b>recall</b>), teach, guide, let them try, give feedback, a short quiz, then they write their own paragraph (<b>transfer</b>).</li>
-<li><span class="subj">MAPEH</span>Bloom's levels: name the parts of a drum (<b>remember</b>), compare two rhythms (<b>analyse</b>), compose a 4-beat pattern (<b>create</b>).</li>
-<li><span class="subj">TLE</span>ARCS: a cooking class starts with a short video of a dish (<b>attention</b>), links it to cooking at home (<b>relevance</b>), gives easy first steps (<b>confidence</b>) and lets them taste the result (<b>satisfaction</b>).</li>
+<li><span class="subj">SCIENCE</span>Grade 7 waves unit. <b>Analysis:</b> a pre-test shows learners mix up transverse and longitudinal waves. <b>Design:</b> the teacher decides on a rope and Slinky activity, a video and a 5-item quiz. <b>Development:</b> she makes the worksheet, slides and quiz. <b>Implementation:</b> she teaches it. <b>Evaluation:</b> quiz results show item 3 was missed most, so she revises that part.</li>
+<li><span class="subj">TLE</span>A teacher designing a short online course on food safety for parents: Analysis (what do parents not know?), Design (3 short videos and a checklist), Development (records the videos), Implementation (posts on the class page), Evaluation (a feedback form: <b>participant reaction</b>).</li>
+<li><span class="subj">SCHOOL TRAINING</span>After a teacher workshop on Canva, the coordinator checks if teachers actually use Canva in class a month later: that's evaluating <b>on-the-job performance</b>.</li>
 </ul></div>
-<div class="rem"><h4>Remember</h4>ADDIE starts with <b>Analysis</b>. ASSURE = <b>select</b>, not develop. ARCS = <b>motivation</b>. MRK = <b>circular</b>. Bloom's highest = <b>Create</b>.</div>
+<div class="rem"><h4>Remember</h4>Analysis is the <b>basis</b> of everything. Development = <b>making</b> the materials; Implementation = <b>delivering</b>. ID models are systematic but can be <b>linear and limit creativity</b>.</div>
+</section>
+
+<section class="lesson" id="l42b" data-t="4.2b ASSURE, ARCS, Morrison-Ross-Kemp, Dick and Carey">
+<div class="num">LESSON 4.2 · PART 2 OF 4</div><h2>ASSURE, ARCS, Morrison-Ross-Kemp and Dick and Carey</h2>
+<h3>The ASSURE model (Smaldino et al., 2008)</h3>
+<p class="what">A <b>classroom-oriented</b> model. Note that it focuses on the <b>selection</b> of materials instead of their development.</p>
+<p><b>A</b>nalyse learners · <b>S</b>tate objectives · <b>S</b>elect methods, media and materials · <b>U</b>tilise media and materials · <b>R</b>equire learner participation · <b>E</b>valuate and revise.</p>
+<p>Dr Sharon Smaldino says there isn't one single thing to ASSURE good learning, but there are <b>three areas of emphasis</b>:</p>
+<ol>
+<li><b>Look at the learner in detail first.</b> Nothing you plan works unless you know your learners. (In Illinois it is state law that all teachers assess students' knowledge and skills <b>before</b> instruction so they can differentiate.)</li>
+<li><b>Know the intended outcomes (the S).</b> Everyone should understand what is supposed to happen; without a road map some learners get “lost”. There is more than one right way and more than one right medium, and you cannot assess learning without knowing what was expected.</li>
+<li><b>Reflection in evaluation.</b> After teaching, consider what went well and what to change, then redesign. Reflection is not wasted time.</li>
+</ol>
+<p>Her closing idea: “It's <b>not about the technology and media</b>. It's about the <b>learners</b> and the decisions we make.”</p>
+<h3>Keller's ARCS model of motivation</h3>
+<p>A <b>problem-solving approach</b> designers use to make learning activities more engaging. Four elements that <b>encourage and sustain motivation</b>:</p>
+<div class="tw"><table><tr><th>Element</th><th>Plain meaning</th></tr>
+<tr><td><b>Attention</b></td><td>Get and keep learners' interest.</td></tr>
+<tr><td><b>Relevance</b></td><td>Show why it matters to them.</td></tr>
+<tr><td><b>Confidence</b></td><td>Help them believe they can succeed.</td></tr>
+<tr><td><b>Satisfaction</b></td><td>Make the success feel rewarding.</td></tr></table></div>
+<p id="arcs-detail" class="muted"></p>
+<h3>Morrison, Ross and Kemp (MRK) model</h3>
+<ul>
+<li><b>Nine basic steps</b> in a systematic design process; a comprehensive ID plan; classroom orientation.</li>
+<li><b>Circular (flexible) design:</b> the steps are interdependent, so they <b>don't have to be followed in order</b>. A designer can start at any point that makes sense and change the order.</li>
+<li><b>Learner-centred</b>, and a good example of the <b>systems approach</b>: design is a <b>continuous cycle</b>, with emphasis on managing the design process.</li>
+<li>A <b>cognitive learning design model</b>: it emphasises the <b>mental process</b> of learning, and instruction is organised into pieces that fit the learner's capabilities.</li>
+<li>Final thought on the slides: in today's world, designers are often <b>told</b> what the delivery technology and sometimes the strategies will be.</li>
+</ul>
+<h3>Dick and Carey design model</h3>
+<div id="dc-detail"><p>The slide for this model is an image. Its content is being added from the slide itself.</p></div>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">ENGLISH</span><b>ASSURE:</b> the teacher notes most of her Grade 4 class are visual learners with short attention spans (<b>A</b>), sets “change singular nouns to plural” (<b>S</b>), chooses a short video and slides (<b>S</b>), tests the projector and speakers first (<b>U</b>), has groups do a worksheet (<b>R</b>), then checks answers on the board and reflects on what to change (<b>E</b>).</li>
+<li><span class="subj">MATHS</span><b>ARCS:</b> a teacher opens fractions with a pizza-sharing problem (<b>attention</b>), links it to splitting merienda with siblings (<b>relevance</b>), starts with halves before harder fractions (<b>confidence</b>), and ends with a class “fraction champion” badge (<b>satisfaction</b>).</li>
+<li><span class="subj">ARALING PANLIPUNAN</span><b>MRK:</b> the school has already decided all classes must use Google Classroom, so the teacher starts her planning from the delivery method and works around the circle from there.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>ASSURE = <b>select</b> materials, <b>learner first</b>, ends in <b>reflection</b>. ARCS = <b>motivation</b>. MRK = <b>9 steps, circular, start anywhere, cognitive</b>.</div>
+</section>
+
+<section class="lesson" id="l42c" data-t="4.2c Gagné's approach and Nine Events">
+<div class="num">LESSON 4.2 · PART 3 OF 4</div><h2>Robert Gagné: instructional design approach and the Nine Events</h2>
+<p class="what">Gagné's Nine Events of Instruction give teachers an <b>organised process</b> for keeping teaching and learning efficient. Each event matches a step in how the mind learns (the word in brackets).</p>
+<h3>The nine events</h3>
+<div class="tw"><table><tr><th>Stage</th><th>Event (learning process)</th><th>What it means</th><th>Techniques from the slides</th></tr>
+<tr><td rowspan="3">a. Preparation</td><td><b>1 Gain attention</b> (reception)</td><td>Get learners' attention and keep them focused before the content.</td><td>Thought-provoking questions · an intriguing problem · meaningful challenges</td></tr>
+<tr><td><b>2 Inform learners of the objective</b> (expectancy)</td><td>Set your expectations so learners see how they'll be assessed and why the content matters.</td><td>Say what they'll be able to do · describe the performance and criteria · explain the benefit</td></tr>
+<tr><td><b>3 Stimulate recall of prior learning</b> (retrieval)</td><td>Based on <b>schema theory</b>: link prior knowledge to the new.</td><td>Ask about past experience · ask about previous concepts · give a similar situation</td></tr>
+<tr><td rowspan="4">b. Instruction and practice</td><td><b>4 Present information</b> (selective perception)</td><td>Organise new content systematically; <b>differentiate</b> for learning styles.</td><td>Organise clearly · chunk information · use many methods, texts and graphics</td></tr>
+<tr><td><b>5 Provide guidance</b> (semantic encoding)</td><td>Facilitate as learners connect new knowledge to old, to avoid negative transfer.</td><td>Concept maps · mnemonics · analogies · case studies</td></tr>
+<tr><td><b>6 Elicit performance</b> (responding)</td><td>Learners show what they learned: individual or group, output or process, in class or homework.</td><td>Demonstrate the skill · answer thought-provoking questions · apply to a case</td></tr>
+<tr><td><b>7 Provide feedback</b> (reinforcement)</td><td>Learners find out if learning succeeded or needs revisiting.</td><td>Be positive · be objective · focused, concise feedback on what they can control</td></tr>
+<tr><td rowspan="2">c. Assessment and transfer</td><td><b>8 Assess performance</b> (retrieval)</td><td>Check whether the objectives were met.</td><td>Written test · oral questions · short essays · questionnaires</td></tr>
+<tr><td><b>9 Enhance retention and transfer</b> (generalisation)</td><td>Extra practice and summarising so learning lasts and transfers.</td><td>Summarise · generate examples · create concept maps</td></tr></table></div>
+<h3>Gagné's approach: who does each event?</h3>
+<p>The slides show each event changes depending on the setting:</p>
+<div class="tw"><table><tr><th>Event</th><th>Group instruction</th><th>Tutorial</th><th>Individual learning</th></tr>
+<tr><td>Motivation</td><td>Instructor sets common motivation</td><td>Tutor finds individual motivation</td><td>Learner supplies own</td></tr>
+<tr><td>Objective</td><td>Instructor communicates it</td><td>Tutor communicates it</td><td>Learner confirms or selects it</td></tr>
+<tr><td>Attention</td><td>Instructor stimulates it</td><td>Tutor adapts to the learner</td><td>Learner adopts an attentional set</td></tr>
+<tr><td>Recall</td><td>Instructor asks for recall</td><td>Tutor checks key terms</td><td>Learner retrieves items</td></tr>
+<tr><td>Guidance</td><td>Instructor gives hints and prompts</td><td>Only when needed</td><td>Learner uses own strategies</td></tr>
+<tr><td>Retention</td><td>Instructor gives retrieval cues</td><td>Encourages own cues</td><td>Learner supplies own cues</td></tr>
+<tr><td>Transfer</td><td>Same transfer task for all</td><td>Task adapted to the learner</td><td>Learner thinks out generalisations</td></tr>
+<tr><td>Performance</td><td>A test for all learners</td><td>When the learner is ready</td><td>Learner verifies own performance</td></tr>
+<tr><td>Feedback</td><td>Varies in timing and precision</td><td>Accurate and immediate</td><td>Learner gives own feedback</td></tr></table></div>
+<div class="ex"><h4>In the classroom: one Science lesson on the water cycle</h4><ol>
+<li><b>Gain attention:</b> “Where does the rain in Baguio come from?”</li>
+<li><b>Objective:</b> “By the end, you'll explain the 4 stages of the water cycle.”</li>
+<li><b>Recall:</b> “What happens to wet clothes on the line?”</li>
+<li><b>Present:</b> a short video and a labelled diagram, chunked stage by stage.</li>
+<li><b>Guidance:</b> a mnemonic and a concept map they fill in together.</li>
+<li><b>Elicit performance:</b> pairs explain the cycle using a cup of hot water and a cold lid.</li>
+<li><b>Feedback:</b> “Good, you got evaporation. Check what happens at the lid again.”</li>
+<li><b>Assess:</b> a 5-item quiz.</li>
+<li><b>Retention and transfer:</b> “Draw how the water cycle affects farmers in your province.”</li>
+</ol>
+<ul><li><span class="subj">TUTORING</span>In one-on-one tutoring, feedback is <b>accurate and immediate</b>; in a big class it varies in timing. That's Gagné's group vs tutorial difference.</li></ul></div>
+<div class="rem"><h4>Remember</h4>Order: <b>attention → objective → recall → present → guidance → performance → feedback → assess → retention</b>. Recall uses <b>schema theory</b>.</div>
+</section>
+
+<section class="lesson" id="l42d" data-t="4.2d Bloom's revised taxonomy and Merrill's principles">
+<div class="num">LESSON 4.2 · PART 4 OF 4</div><h2>Bloom's revised taxonomy and Merrill's principles</h2>
+<p class="what">The revised Bloom's taxonomy has <b>six levels of cognitive learning</b>, each different. Teachers use them to write objectives at the right level and to assess at that level.</p>
+<div class="tw"><table><tr><th>Level</th><th>Meaning</th><th>Slide examples</th><th>Sample verbs</th></tr>
+<tr><td><b>1 Remember</b></td><td>Retrieve, recall, recognise knowledge</td><td>Identify parts of speech · tell the basic dance step · label food as go, glow, grow</td><td>define, list, label, name, recall, state</td></tr>
+<tr><td><b>2 Understand</b></td><td>Show comprehension by explaining</td><td>Summarise a story · rephrase an article · outline emergency steps</td><td>classify, compare, explain, paraphrase, summarise</td></tr>
+<tr><td><b>3 Apply</b></td><td>Use information or a skill in a new situation</td><td>Translate dialect to a second language · demonstrate teaching approaches · execute the dance step</td><td>apply, calculate, demonstrate, solve, use</td></tr>
+<tr><td><b>4 Analyse</b></td><td>Break into parts and see how they relate</td><td>Compare land and water animals · relationships between characters in a play · family members</td><td>break down, compare, contrast, differentiate, organise</td></tr>
+<tr><td><b>5 Evaluate</b></td><td>Judge using criteria and standards</td><td>Judge a manuscript against a standard · judge if a demonstration's method is valid · find fallacies in an article</td><td>appraise, critique, judge, justify, rate</td></tr>
+<tr><td><b>6 Create</b></td><td>Put elements together into something new</td><td>Compose a poem · write a thesis · write an essay on an event</td><td>compose, design, construct, develop, invent</td></tr></table></div>
+<h3>Merrill's Principles of Instruction</h3>
+<p>Dr David Merrill identified principles common to many design theories that lead to <b>effective, efficient and engaging</b> instruction.</p>
+<div class="tw"><table><tr><th>Principle</th><th>Purpose</th></tr>
+<tr><td><b>1 Problem-centred</b></td><td>Learning is promoted when learners solve <b>real-world problems</b>.</td></tr>
+<tr><td><b>2 Activation</b></td><td>Activities that build on <b>existing knowledge</b> before new information.</td></tr>
+<tr><td><b>3 Demonstration</b></td><td>Show the steps and procedures. Learners are mentally active but not yet doing it physically.</td></tr>
+<tr><td><b>4 Application</b></td><td>Learners practise: do a procedure, play a game, answer questions.</td></tr>
+<tr><td><b>5 Integration</b></td><td>Learners express what they learned and connect it to their <b>work or lives</b>.</td></tr></table></div>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">MAPEH (HEALTH)</span>Bloom's ladder on nutrition: label foods as go, glow, grow (<b>remember</b>) → explain why we need each (<b>understand</b>) → plan a balanced baon (<b>apply</b>) → compare two canteen menus (<b>analyse</b>) → judge which is healthier using criteria (<b>evaluate</b>) → design a weekly class menu (<b>create</b>).</li>
+<li><span class="subj">TLE</span>Merrill in a sewing lesson: “Your uniform button fell off, what now?” (<b>problem-centred</b>) → “Who has sewn before?” (<b>activation</b>) → teacher shows each stitch (<b>demonstration</b>) → students sew on scrap cloth (<b>application</b>) → they fix a real item at home and share a photo (<b>integration</b>).</li>
+<li><span class="subj">ENGLISH</span>Writing objectives: “list the elements of a story” is <b>Remember</b>; “write an alternative ending” is <b>Create</b>.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Bloom's: <b>Remember, Understand, Apply, Analyse, Evaluate, Create</b>. Merrill: <b>Problem, Activation, Demonstration, Application, Integration</b>. Demonstration = watching; Application = doing.</div>
 </section>
 
 <section class="lesson" id="lrd" data-t="Reading: Teacher as educational designer">
