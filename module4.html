@@ -83,7 +83,9 @@ const $app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const store={get(k,d){try{const v=localStorage.getItem('m4q_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('m4q_'+k,JSON.stringify(v))}catch(e){}}};
+const MT=Object.assign({badge:'PEC 111 · Module 4',title:'Socio-Emotional Development Quest',back:'./#pec',store:'m4q_',closure:true},M4.meta||{});
+if(MT.css){const st=document.createElement('style');st.textContent=MT.css;document.head.append(st)}
+const store={get(k,d){try{const v=localStorage.getItem(MT.store+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(MT.store+k,JSON.stringify(v))}catch(e){}}};
 let S={xp:store.get('xp',0),done:store.get('done',{}),best:store.get('best',null),light:store.get('light',null),note:store.get('note','')};
 const save=()=>{store.set('xp',S.xp);store.set('done',S.done);store.set('best',S.best)};
 const addXP=n=>{S.xp+=n;save()};
@@ -94,21 +96,21 @@ function confetti(){const c=document.getElementById('confetti'),x=c.getContext('
 // split a key idea into readable bullets
 function bullets(key){const [main,ex]=key.split(/\*\*Examples?:\*\*/);const parts=main.split(/ · |(?<=\.) (?=[A-Z0-9*])/).map(s=>s.trim()).filter(Boolean);return {parts,ex:ex&&ex.trim()}}
 const doneCount=()=>M4.topics.filter((t,i)=>S.done[i]).length;
-function topBar(back){return '<div class="top">'+(back?'<button class="chip" data-go="home">← Back</button>':'<a class="chip" href="./#pec">← Reviewer app</a>')+'<span style="flex:1"></span><span class="chip xp">⭐ '+S.xp+' XP</span></div>'}
+function topBar(back){return '<div class="top">'+(back?'<button class="chip" data-go="home">← Back</button>':'<a class="chip" href="'+MT.back+'">← Reviewer app</a>')+'<span style="flex:1"></span><span class="chip xp">⭐ '+S.xp+' XP</span></div>'}
 
 function home(){speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();const n=M4.topics.length,d=doneCount();
- let h=topBar(false)+'<div class="hero pop"><span class="badge" style="background:rgba(255,255,255,.2);color:#fff">PEC 111 · Module 4</span><h1 style="margin-top:8px">Socio-Emotional Development Quest</h1><p>Learn each idea, check yourself, then beat the boss round.</p><div class="bar"><i style="width:'+Math.round(d/n*100)+'%"></i></div><div class="meta"><span>🏁 '+d+'/'+n+' levels</span><span>⭐ '+S.xp+' XP</span><span>🏆 Boss best: '+(S.best==null?'—':S.best+'/10')+'</span></div></div>';
+ let h=topBar(false)+'<div class="hero pop"><span class="badge" style="background:rgba(255,255,255,.2);color:#fff">'+esc(MT.badge)+'</span><h1 style="margin-top:8px">'+esc(MT.title)+'</h1><p>Learn each idea, check yourself, then beat the boss round.</p><div class="bar"><i style="width:'+Math.round(d/n*100)+'%"></i></div><div class="meta"><span>🏁 '+d+'/'+n+' levels</span><span>⭐ '+S.xp+' XP</span><span>🏆 Boss best: '+(S.best==null?'—':S.best+'/10')+'</span></div></div>';
  h+='<h2 class="sec">🎮 Quick games</h2><div class="games">'+
   '<button class="game" data-go="sort"><div class="e">🧩</div><b>Sort it!</b><small>Real situations: which concept is it?</small></button>'+
   '<button class="game" data-go="flip"><div class="e">🃏</div><b>Flip cards</b><small>'+M4.terms.length+' key terms with examples</small></button>'+
   '<button class="game" data-go="boss"><div class="e">👑</div><b>Boss round</b><small>10 random questions, no hints</small></button></div>';
  h+='<h2 class="sec">🗺️ Levels</h2><div class="grid">'+M4.topics.map((t,i)=>'<button class="lvl'+(S.done[i]?' done':'')+'" data-lvl="'+i+'"><span class="n">'+(S.done[i]?'✓':i+1)+'</span><span><b>'+esc(t.topic)+'</b><small>'+t.q.length+' quick checks</small></span></button>').join('')+'</div>';
- h+='<h2 class="sec">🚦 Optimistic closure</h2><div class="card"><p style="margin:0">How did today\'s study go? Pick a light, then write one line.</p><div class="lights">'+[['red','🔴 Stop'],['yellow','🟡 Continue'],['green','🟢 Start']].map(([k,l])=>'<button data-light="'+k+'" class="'+(S.light===k?'on':'')+'">'+l+'</button>').join('')+'</div><textarea id="note" placeholder="e.g. Start: reviewing the CASEL examples before bed.">'+esc(S.note)+'</textarea></div>';
+ if(MT.closure)h+='<h2 class="sec">🚦 Optimistic closure</h2><div class="card"><p style="margin:0">How did today\'s study go? Pick a light, then write one line.</p><div class="lights">'+[['red','🔴 Stop'],['yellow','🟡 Continue'],['green','🟢 Start']].map(([k,l])=>'<button data-light="'+k+'" class="'+(S.light===k?'on':'')+'">'+l+'</button>').join('')+'</div><textarea id="note" placeholder="e.g. Start: reviewing the CASEL examples before bed.">'+esc(S.note)+'</textarea></div>';
  h+='<p class="foot">Your progress is saved in this browser only.</p>';
  $app.innerHTML=h;
  $app.onclick=e=>{const g=e.target.closest('[data-go]'),l=e.target.closest('[data-lvl]'),li=e.target.closest('[data-light]');
   if(g){({sort:sortGame,flip:flipGame,boss:boss})[g.dataset.go]()}else if(l)learn(+l.dataset.lvl);else if(li){S.light=li.dataset.light;store.set('light',S.light);home()}};
- const ta=document.getElementById('note');ta.oninput=()=>{S.note=ta.value;store.set('note',S.note)};}
+ const ta=document.getElementById('note');if(ta)ta.oninput=()=>{S.note=ta.value;store.set('note',S.note)};}
 
 function learn(i){const t=M4.topics[i],b=bullets(t.key);window.scrollTo(0,0);
  let h=topBar(true)+'<div class="card learn pop"><span class="badge">Level '+(i+1)+' of '+M4.topics.length+'</span><h2 style="margin-top:8px">'+esc(t.topic)+'</h2><ul>'+b.parts.map(p=>'<li>'+md(p)+'</li>').join('')+'</ul>'+(b.ex?'<div class="ex"><b>Real life:</b> '+md(b.ex)+'</div>':'')+

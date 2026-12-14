@@ -86,4 +86,5 @@ if(S.terms)S.terms.groups.push(["Module 4: socio-emotional development",[
  ["CASEL","Collaborative for Academic, Social and Emotional Learning"],["Five competencies","Self-awareness, self-management, social awareness, relationship skills, responsible decision-making"],
  ["Attachment","Integrates affect, cognition and behaviour in infancy; normal attachment = secure base"],["Family systems theory","Family as a whole: hierarchical and self-organising"],
  ["Teaching Pyramid","Model for promoting social-emotional development and addressing challenging behaviour"],["Resilience","Capacity to rebound from adversity; a dynamic process"]]]);
+{const P=APP.subjects.find(s=>s.key==="pec");if(P)P.quest={href:"module4.html",title:"Module 4 Quest: socio-emotional development",blurb:"Levels with quick checks, a sort-it game, flip cards and a boss round"};}
 })();

@@ -49,5 +49,5 @@ const sort=[
   ['"I don\'t know the answer, but let\'s find out together."','Psychological safety','The teacher goes first and models that it\'s okay not to know.']]}];
 const data=JSON.stringify({topics,terms,sort}).replace(/</g,'\\u003c');
 const tpl=fs.readFileSync(path.join(R,'src','module4_template.html'),'utf8');
-fs.writeFileSync(path.join(R,'module4.html'),tpl.replace('/*DATA*/null',data));
+fs.writeFileSync(path.join(R,'module4.html'),tpl.replace('/*TITLE*/','').replace('/*DATA*/null',data));
 console.log('module4.html',topics.length,'levels',terms.length,'terms',sort.length,'sort rounds');
