@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Facilitating Learner-Centered Teaching · Module 4 onwards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f6f8f6;--panel:#fff;--ink:#17201e;--muted:#5d6b67;--line:#dfe8e4;--soft:#eef4f1;
+ --c:#2b5ea7;--c2:#4a82cf;--cs:#e3ecf8;--ex:#fff6e8;--exl:#e3a04a;--rem:#f3eefc;--reml:#6b4fbf;--m5:#b0600a;--m6:#5b3fa0;
+ --display:"Bricolage Grotesque","Inter",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#111715;--panel:#19211f;--ink:#edf3f1;--muted:#a6b5b0;--line:#2c3835;--soft:#1f2926;--c:#8db4ee;--c2:#b3cdf4;--cs:#1d2a3d;--ex:#2c2416;--exl:#e3a04a;--rem:#241e33;--reml:#b9a4f5;--m5:#f0a454;--m6:#b9a4f5}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--body);-webkit-text-size-adjust:100%}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 80px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0}
+a{color:var(--c)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:780px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-left));display:flex;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font:600 14px var(--body);color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.prog{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--c);width:0;transition:width .3s}
+.pcount{font:600 13px var(--body);color:var(--muted);white-space:nowrap}
+.hero{margin:18px 0 8px;padding:22px 20px;border-radius:22px;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff}
+.hero h1{font-size:clamp(26px,6vw,34px);font-weight:800}
+.hero p{margin:8px 0 0;opacity:.95}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.how span{background:rgba(255,255,255,.18);border-radius:99px;padding:4px 10px;font-size:13.5px;font-weight:600}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:16px 0}
+.toc h3{font-size:18px;margin-bottom:6px}
+.toc .mod{font:700 12.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:6px 4px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.toc a:hover{background:var(--soft)}
+.toc a .t{flex:1}.toc a .ok{color:var(--c);font-weight:700;visibility:hidden}.toc a.done .ok{visibility:visible}
+.modhead{margin:34px 0 6px;padding:14px 16px;border-radius:16px;color:#fff;background:var(--c)}
+.modhead.m5{background:var(--m5)}.modhead.m6{background:var(--m6)}
+.modhead small{display:block;font:700 12.5px var(--body);letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.modhead h2{font-size:22px;margin-top:2px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px;margin:14px 0}
+.lesson .num{font:700 13px var(--body);color:var(--c);letter-spacing:.04em}
+.lesson h2{font-size:23px;margin:4px 0 10px}
+.what{font-size:17.5px;margin:0 0 12px;padding:12px 14px;background:var(--soft);border-radius:14px}
+.lesson h3{font-size:17px;margin:16px 0 6px}
+ul,ol{margin:4px 0 8px;padding-left:22px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+@media(max-width:480px){table{font-size:13.5px}th,td{padding:6px 6px;hyphens:auto;-webkit-hyphens:auto}}
+.tw{overflow-x:auto}
+.ex{background:var(--ex);border-left:4px solid var(--exl);border-radius:0 14px 14px 0;padding:10px 14px;margin:12px 0}
+.ex h4,.rem h4{margin:0 0 4px;font:700 14px var(--body);letter-spacing:.04em;text-transform:uppercase}
+.ex ul{margin:0;padding-left:20px}
+.subj{display:inline-block;font:700 11.5px var(--body);padding:1px 7px;border-radius:99px;background:var(--panel);border:1px solid var(--line);margin-right:4px;letter-spacing:.03em}
+.rem{background:var(--rem);border-left:4px solid var(--reml);border-radius:0 14px 14px 0;padding:10px 14px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 14px;font:600 14.5px var(--body);cursor:pointer;min-height:44px}
+.btn.done{background:var(--c);border-color:var(--c);color:#fff}
+.btn.top{margin-left:auto}
+.muted{color:var(--muted)}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
+.quest{display:block;margin:22px 0;padding:16px 18px;border-radius:18px;background:var(--cs);text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.quest b{font-family:var(--display);font-size:19px}
+@media print{.bar,.row,.toc,.quest{display:none}.lesson{break-inside:avoid-page}}
+</style></head><body>
+<div class="bar"><div class="in"><a class="chip" href="./#pck">← App</a><a class="chip" href="#toc">Contents</a><div class="prog"><i id="pb"></i></div><span class="pcount" id="pc"></span></div></div>
+<div class="wrap">
+
+<header class="hero">
+<h1>Facilitating Learner-Centered Teaching · Module 4 onwards</h1>
+<p>PEC 123 (PCK). Module 4: Bruner's Constructivist Theory. Module 5: the group research presentation. Each lesson gives what it is, the key points, real classroom examples and one thing to remember.</p>
+<div class="how"><span>📖 Follow along in class</span><span>🔊 Listen to any lesson</span><span>✅ Tick when covered</span></div>
+</header>
+
+<nav class="toc" id="toc"><h3>Lessons</h3><div id="tocl"></div></nav>
+
+<div class="modhead"><small>Module 4</small><h2>Jerome Bruner's Constructivist Theory</h2></div>
+
+<section class="lesson" id="b1" data-t="Bruner's big idea: learning is active construction">
+<div class="num">MODULE 4 · PART 1</div><h2>Bruner's big idea: learners construct knowledge</h2>
+<p class="what"><b>Jerome Bruner</b> was a cognitive psychologist whose <b>constructivist theory</b> says learning is an <b>active process</b>: learners build new ideas or concepts on top of what they <b>already know</b>.</p>
+<ul>
+<li>The learner <b>selects and transforms</b> information, forms hypotheses and makes decisions, using their existing <b>cognitive structure</b> (mental models, schemas).</li>
+<li>The cognitive structure gives <b>meaning and organisation</b> to experiences and lets the learner <b>go beyond the information given</b>.</li>
+<li>So the teacher's job is not to pour in facts but to help students <b>discover principles</b> for themselves, through active dialogue and well-organised material.</li>
+<li>Bruner is grouped with the <b>cognitive</b> theorists, like Ausubel, Gestalt and information processing, rather than the behaviourists.</li>
+</ul>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">SCIENCE</span>Instead of telling the class “metals conduct heat”, the teacher lets groups touch a metal spoon and a plastic spoon left in hot water and work out the rule themselves.</li>
+<li><span class="subj">ENGLISH</span>Students read three short ads and figure out together what makes writing persuasive, before the teacher names the techniques.</li>
+<li><span class="subj">ICT</span>Year 6 students explore a new app on their own for five minutes, then share what each button does, before the teacher gives the full demo.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Bruner = <b>constructivism</b>: learners are <b>active</b> and build on what they already know.</div>
+</section>
+
+<section class="lesson" id="b2" data-t="Three modes of representation">
+<div class="num">MODULE 4 · PART 2</div><h2>Three modes of representation</h2>
+<p class="what">Bruner says we represent (store and show) knowledge in three ways. Learners move from <b>doing</b>, to <b>picturing</b>, to <b>using symbols</b>.</p>
+<div class="tw"><table><tr><th>Mode</th><th>Learning through…</th><th>Example</th></tr>
+<tr><td><b>Enactive</b></td><td><b>Action</b>: handling and doing (muscle memory)</td><td>Cutting a real pizza or paper circle into equal parts</td></tr>
+<tr><td><b>Iconic</b></td><td><b>Images</b>: pictures, diagrams, illustrations</td><td>Looking at a drawing of a circle divided into quarters</td></tr>
+<tr><td><b>Symbolic</b></td><td><b>Symbols and language</b>: words, numbers, formulas</td><td>Writing and calculating ¼ + ½ = ¾</td></tr></table></div>
+<ul>
+<li>The modes are <b>not strict stages</b>: older learners and adults still use all three, but meet new ideas best in the order <b>enactive → iconic → symbolic</b>.</li>
+<li><b>Language</b> is central. It gives us a <b>symbolic system</b> that lets learners go <b>beyond what they can see</b> and handle abstract ideas.</li>
+</ul>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">MATHS</span>The Quiz 3 fraction case: real objects → illustrations → numbers only. That's <b>enactive → iconic → symbolic</b>. (Watch for the trap option that reverses the order.)</li>
+<li><span class="subj">SCIENCE</span>A student first understands a circuit by building it (enactive), then by reading a circuit diagram (iconic), then by explaining voltage and current in scientific terms (symbolic). The science vocabulary is what lets her explain what she <b>can't directly see</b>.</li>
+<li><span class="subj">MAPEH</span>Learning a dance: do the steps (enactive) → follow a diagram of foot positions (iconic) → read the count notation “1-2-cha-cha-cha” (symbolic).</li>
+<li><span class="subj">ARALING PANLIPUNAN</span>Build a clay model of a volcano, then study a map, then discuss “plate tectonics”.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4><b>E-I-S</b>: Enactive = <b>do</b>, Iconic = <b>see</b>, Symbolic = <b>words and numbers</b>. Language lets learners move <b>beyond appearances</b> to abstract ideas.</div>
+</section>
+
+<section class="lesson" id="b3" data-t="Readiness and the spiral curriculum">
+<div class="num">MODULE 4 · PART 3</div><h2>Readiness and the spiral curriculum</h2>
+<p class="what">Bruner's famous claim: <b>any subject can be taught effectively in some intellectually honest form to any child at any stage of development</b>. You don't wait for a fixed age; you <b>present it in a form the learner can handle</b>.</p>
+<h3>Readiness, Bruner's way</h3>
+<ul>
+<li>Readiness is something the teacher can <b>build</b>, not just wait for.</li>
+<li>Complex ideas can be introduced early if they are <b>structured to fit the learner's thinking</b>, often in enactive or iconic form first.</li>
+<li>Contrast: the “wait until a set age” view (closer to Piaget's stage readiness) is the position Bruner disagrees with.</li>
+</ul>
+<h3>The spiral curriculum</h3>
+<ul>
+<li>Big ideas are <b>revisited</b> again and again across the grades.</li>
+<li>Each time, they come back at a <b>higher level of complexity</b>, so understanding grows <b>deeper</b>.</li>
+<li>It is <b>not</b> just repeating the same activities, and <b>not</b> just memorising more details. The concept is the same; the depth increases.</li>
+</ul>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">ARALING PANLIPUNAN</span>The Quiz 3 governance case: classroom responsibilities (early grades) → community leaders → local government → the Constitution and national institutions. Same concept of governance, deeper each time.</li>
+<li><span class="subj">SCIENCE</span>Grade 3: living things need food. Grade 6: food chains. Grade 9: energy flow in ecosystems. Grade 11: photosynthesis and cellular respiration in detail.</li>
+<li><span class="subj">MATHS</span>Sharing sweets equally (Grade 1) → fractions (Grade 3) → ratios (Grade 6) → proportions in algebra (Grade 8).</li>
+<li><span class="subj">ICT</span>Algorithms: Year 3 writes steps for making a sandwich → Year 6 uses block coding → Year 8 writes Python with loops and conditions.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>“Any subject… any child… in an intellectually honest form.” Spiral = same big idea, <b>revisited at increasing complexity</b>.</div>
+</section>
+
+<section class="lesson" id="b4" data-t="Discovery learning">
+<div class="num">MODULE 4 · PART 4</div><h2>Discovery learning</h2>
+<p class="what">In <b>discovery learning</b>, students <b>construct understanding</b> by exploring examples, examining evidence and finding the underlying principle themselves, with the teacher <b>guiding</b> through questions.</p>
+<ul>
+<li>The teacher gives examples, problems or materials, then asks <b>guiding questions</b> instead of announcing the rule first.</li>
+<li>Learners form and test their own explanations (going “beyond the information given”).</li>
+<li>Benefits: deeper understanding, better memory of what was discovered, problem-solving skills and <b>intrinsic</b> motivation.</li>
+<li>It is <b>guided</b>, not “figure it out alone”. Appropriate guidance is part of it.</li>
+</ul>
+<div class="tw"><table><tr><th>Discovery (Bruner)</th><th>Expository / reception (Ausubel, direct instruction)</th></tr>
+<tr><td>Examples first; learners find the rule</td><td>Teacher presents the organised rule first</td></tr>
+<tr><td>Inductive: specific → general</td><td>Deductive: general → specific</td></tr>
+<tr><td>Teacher as guide and questioner</td><td>Teacher as organiser and presenter</td></tr></table></div>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">ENGLISH</span>The Quiz 3 case: students study several written arguments, spot how evidence supports conclusions, and with guiding questions state the principles themselves. That's <b>discovery</b>, not expository, direct or programmed instruction.</li>
+<li><span class="subj">MATHS</span>Students measure the angles of many triangles and discover that they always add up to 180°.</li>
+<li><span class="subj">SCIENCE</span>Groups test which objects float or sink, then explain the pattern.</li>
+<li><span class="subj">FILIPINO</span>Learners sort a list of words and discover the rule for using “ng” and “nang”.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>Discovery = <b>learners find the principle</b>, with the teacher's <b>guiding questions</b>. Bruner = discovery; Ausubel = reception (expository).</div>
+</section>
+
+<section class="lesson" id="b5" data-t="Bruner's theory of instruction: 4 principles">
+<div class="num">MODULE 4 · PART 5</div><h2>Bruner's theory of instruction: the four principles</h2>
+<p class="what">Bruner said a theory of instruction should address four things. These were the heart of Quiz 3.</p>
+<div class="tw"><table><tr><th>Principle</th><th>Meaning</th><th>Quiz-style example</th></tr>
+<tr><td><b>1 Predisposition to learn</b></td><td>The learner's <b>willingness and readiness</b> to learn: curiosity, motivation, past experiences</td><td>A student who failed before gets engaging, success-friendly activities first, instead of harder lessons</td></tr>
+<tr><td><b>2 Structure of knowledge</b></td><td>Organising the subject so its <b>relationships</b> are clear and easy to grasp</td><td>Teaching literary criticism through how elements, approaches and principles relate, not a long list of terms</td></tr>
+<tr><td><b>3 Effective sequencing</b></td><td>Presenting material in the <b>order</b> that makes it easiest to learn</td><td>Statistics: foundations → guided application → complex problems works better than the reverse</td></tr>
+<tr><td><b>4 Reinforcement (rewards and punishments)</b></td><td>The <b>nature and pacing</b> of rewards and punishments. <b>Intrinsic interest</b> should be the main drive; external rewards are chosen and paced carefully</td><td>A teacher shifts focus from rankings and grades to curiosity and the satisfaction of solving problems, while still giving feedback</td></tr></table></div>
+<ul>
+<li>Structure is about <b>how the content is organised</b>; sequencing is about <b>what order it comes in</b>. Don't mix them up.</li>
+<li>Bruner doesn't say rewards should be <b>eliminated</b>. He says <b>intrinsic</b> motivation should lead, and external rewards should be <b>appropriately selected and paced</b>.</li>
+</ul>
+<div class="ex"><h4>In the classroom</h4><ul>
+<li><span class="subj">MAPEH</span>A student who hates singing gets to try a fun rhythm game where everyone succeeds first: building <b>predisposition</b>.</li>
+<li><span class="subj">SCIENCE</span>A concept map showing how the parts of the cell work together, instead of a vocabulary list: <b>structure of knowledge</b>.</li>
+<li><span class="subj">TLE</span>Basic knife safety and cuts before a full recipe: <b>effective sequencing</b>.</li>
+<li><span class="subj">HOMEROOM</span>Praising effort and curiosity, with a class shout-out board, instead of ranking test scores: <b>reinforcement</b> led by intrinsic interest.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4>The 4 principles: <b>Predisposition · Structure · Sequencing · Reinforcement</b>. Intrinsic interest first; external rewards <b>selected and paced</b>, not banned.</div>
+</section>
+
+<section class="lesson" id="b6" data-t="Putting Bruner together, and quiz patterns">
+<div class="num">MODULE 4 · PART 6</div><h2>Putting it together, and the patterns in Quiz 3</h2>
+<p class="what">A curriculum that uses age-appropriate representations, lets students investigate, revisits big concepts at deeper levels and encourages independent problem-solving is applying <b>Bruner's constructivist principles</b> as a whole.</p>
+<h3>How to spot the right answer</h3>
+<div class="tw"><table><tr><th>If the case shows…</th><th>The answer is…</th></tr>
+<tr><td>Objects → pictures → symbols</td><td>Enactive → iconic → symbolic</td></tr>
+<tr><td>Scientific language lets a student explain the unseen</td><td>Language as a symbolic system for abstract thinking</td></tr>
+<tr><td>Teaching a complex idea early, in a fitting form</td><td>Readiness: any subject, intellectually honest form</td></tr>
+<tr><td>Same concept revisited, deeper each year</td><td>Spiral curriculum</td></tr>
+<tr><td>Students find the rule with guiding questions</td><td>Discovery learning</td></tr>
+<tr><td>Building curiosity and willingness first</td><td>Predisposition to learn</td></tr>
+<tr><td>Organising how ideas relate</td><td>Structure of knowledge</td></tr>
+<tr><td>Simple → guided → complex order</td><td>Effective sequencing</td></tr>
+<tr><td>Intrinsic interest first, rewards paced</td><td>Reinforcement (Bruner's view)</td></tr></table></div>
+<h3>Common trap options</h3>
+<ul>
+<li>Reversed order (symbolic → iconic → enactive).</li>
+<li>“Wait until a set age” or “master prerequisites first”: that's not Bruner's readiness.</li>
+<li>“Repeat the same activities” or “memorise more details”: that's not the spiral curriculum.</li>
+<li>“Eliminate rewards”: Bruner says pace them, not remove them.</li>
+<li>Programmed instruction, mastery learning, pure direct instruction: those belong to other theories (behaviourist or expository).</li>
+</ul>
+<h3>Bruner beside your earlier theorists</h3>
+<div class="tw"><table><tr><th>Theorist</th><th>Key idea</th></tr>
+<tr><td><b>Bruner</b></td><td>Discovery, spiral curriculum, enactive-iconic-symbolic</td></tr>
+<tr><td><b>Ausubel</b></td><td>Meaningful <b>reception</b> learning, advance organisers, subsumption</td></tr>
+<tr><td><b>Piaget</b></td><td>Fixed stages of cognitive development; readiness tied to stage</td></tr>
+<tr><td><b>Skinner</b></td><td>Reinforcement, programmed instruction</td></tr></table></div>
+<div class="rem"><h4>Remember</h4>Bruner's whole package: <b>construct · discover · represent (E-I-S) · spiral · the 4 principles</b>.</div>
+</section>
+
+<div class="modhead m5"><small>Module 5</small><h2>Group presentation: theory in recent research</h2></div>
+
+<section class="lesson" id="g1" data-t="Group presentation and group output">
+<div class="num">MODULE 5</div><h2>Group presentation and group output</h2>
+<p class="what">Each group finds and presents a <b>recent research article</b> that uses its assigned learning theory, connecting what you learned in class to real studies.</p>
+<h3>What the task asks</h3>
+<ul>
+<li>Find and read a research article from a <b>reputable, peer-reviewed journal</b>, published in the <b>last five years (2022 to 2026)</b>.</li>
+<li>Your assigned topic must be either the <b>theoretical lens</b> of the study or its <b>main subject</b>.</li>
+<li>Complete the group form together (linked on Canvas). The group list and topics are in a separate Google Doc.</li>
+<li>Present in the next meeting: <b>5 to 10 minutes only</b>.</li>
+<li>Every member needs a <b>clear role</b>, and individual contributions must be visible.</li>
+<li><b>Submission of Group Output (20 pts)</b> is due <b>18 December, 11:59 pm</b>. <b>Every member uploads the file</b>, not just one person.</li>
+</ul>
+<h3>Tips for a strong 5 to 10 minutes</h3>
+<ol>
+<li>One slide on the theory in plain words (with the key terms from the module).</li>
+<li>The study: authors, year, journal, aim, participants, method.</li>
+<li>How the theory is used: as the lens, or as the main subject.</li>
+<li>Findings, in two or three points.</li>
+<li>So what for teachers: one classroom application.</li>
+<li>APA 7th reference on the last slide.</li>
+</ol>
+<div class="ex"><h4>Example of a good fit</h4><ul>
+<li>If your topic were <b>Bruner</b>, a study testing guided discovery or a spiral curriculum in a science class, published 2022 or later, would fit. A 2015 study, or a blog post, would not.</li>
+<li>Check the journal is peer-reviewed: look for it on the publisher's site, Google Scholar, ERIC or DOAJ.</li>
+</ul></div>
+<div class="rem"><h4>Remember</h4><b>2022 to 2026</b> · <b>peer-reviewed</b> · theory as lens or subject · <b>5 to 10 minutes</b> · <b>everyone uploads</b> by <b>18 December</b>.</div>
+</section>
+
+<a class="quest" href="./#pck"><b>🎯 Ready to practise?</b><br><span style="color:var(--muted)">Open the PCK review path in the app for Module 4 questions</span></a>
+<p class="foot">Built from the Canvas Module 4 and 5 materials and your Quiz 3 review. Your ticks are saved in this browser.</p>
+</div>
+<script>
+const L=[...document.querySelectorAll('.lesson')];
+const get=k=>{try{return JSON.parse(localStorage.getItem('pckfl_'+k))}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem('pckfl_'+k,JSON.stringify(v))}catch(e){}};
+let done=get('done')||{};
+const toc=document.getElementById('tocl');let mod='';
+L.forEach(s=>{const m=s.id.startsWith('g')?'Module 5':'Module 4';
+ if(m!==mod){mod=m;const d=document.createElement('div');d.className='mod';d.textContent=m;toc.append(d)}
+ const a=document.createElement('a');a.href='#'+s.id;a.dataset.id=s.id;const t=document.createElement('span');t.className='t';t.textContent=s.dataset.t;const ok=document.createElement('span');ok.className='ok';ok.textContent='✓';a.append(t,ok);toc.append(a);
+ const row=document.createElement('div');row.className='row';
+ const sp=document.createElement('button');sp.className='btn';sp.textContent='🔊 Listen';
+ sp.onclick=()=>{try{if(speechSynthesis.speaking){speechSynthesis.cancel();sp.textContent='🔊 Listen';return}const c=s.cloneNode(true);c.querySelectorAll('.row,.subj').forEach(x=>x.remove());const u=new SpeechSynthesisUtterance(c.innerText.replace(/[→·]/g,', '));u.rate=1.02;u.onend=()=>sp.textContent='🔊 Listen';speechSynthesis.speak(u);sp.textContent='⏹ Stop'}catch(e){}};
+ const dn=document.createElement('button');dn.className='btn';const paint=()=>{dn.classList.toggle('done',!!done[s.id]);dn.textContent=done[s.id]?'✅ Covered':'☐ Mark as covered'};paint();
+ dn.onclick=()=>{done[s.id]=!done[s.id];set('done',done);paint();upd()};
+ const tp=document.createElement('a');tp.className='btn top';tp.href='#toc';tp.textContent='↑ Contents';
+ row.append(sp,dn,tp);s.append(row)});
+function upd(){const n=L.filter(s=>done[s.id]).length;document.getElementById('pb').style.width=(n/L.length*100)+'%';document.getElementById('pc').textContent=n+'/'+L.length;
+ toc.querySelectorAll('a').forEach(a=>a.classList.toggle('done',!!done[a.dataset.id]))}
+upd();
+</script>
+</body></html>
